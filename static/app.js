@@ -37,7 +37,7 @@ const state = {
   group: "all",
   sort: "",
   role: 0,
-  dir: 0,
+  dir: null,
   focus: "",
   error: "",
   saved: false,
@@ -604,10 +604,15 @@ function heroCompass() {
   const dirs = state.content.dirs || [];
   if (!roles.length) return "";
   state.role = Math.min(Math.max(state.role || 0, 0), roles.length - 1);
-  state.dir = Math.min(Math.max(state.dir || 0, 0), Math.max(dirs.length - 1, 0));
   const r = roles[state.role];
+  // before anyone has touched the dial the needle sits on the course that seat would pick
+  if (state.dir === null || state.dir === undefined) {
+    const dk0 = dirs.findIndex((d) => d.id === r.dir);
+    state.dir = dk0 >= 0 ? dk0 : 0;
+  }
+  state.dir = Math.min(Math.max(state.dir, 0), Math.max(dirs.length - 1, 0));
   const bearing = dirs.length ? dirs[state.dir].bearing : 0;
-  return `<div class="cmp">
+  return `<div class="cmp invite">
     ${compassArt(bearing)}
     <div class="cmp-hint">${t("compass_role_hint")}</div>
     <div class="cmp-tabs" role="tablist" aria-label="${esc(t("compass_role_hint"))}">
@@ -631,7 +636,7 @@ function turnNeedle(to) {
   const from = Number(g.dataset.angle || 0);
   const delta = ((to - from + 540) % 360) - 180;   // shortest way round
   const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const dur = still ? 0 : 620;
+  const dur = still ? 0 : 1100;
   const draw = (a) => g.setAttribute("transform", `rotate(${a.toFixed(2)} 130 130)`);
   if (!dur) { draw(to); g.dataset.angle = String(((to % 360) + 360) % 360); return; }
   const t0 = Date.now();
@@ -664,6 +669,11 @@ function setRole(id, fromUser) {
   });
   const panel = document.getElementById("cmp-panel");
   if (panel) panel.innerHTML = compassPanel(r);
+  // the seat decides the course: CEO holds the north star, the CTO drifts east, the CFO drags
+  // something old west, the first hire learns the hard way that it is going south
+  const dirs = state.content.dirs || [];
+  const dk = dirs.findIndex((d) => d.id === r.dir);
+  if (dk >= 0 && dk !== state.dir) setDir(dk, false);
 }
 
 function setDir(k, fromUser) {
@@ -688,13 +698,16 @@ function setDir(k, fromUser) {
 
 function startRoles() {
   stopRoles();
+  setTimeout(() => document.querySelectorAll(".cmp").forEach((el) => el.classList.remove("invite")), 4200);
   const dirs = state.content.dirs || [];
   if (dirs.length < 2) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   roleTimer = setInterval(() => {
     if (document.hidden || !document.getElementById("cmp-needle")) return;
-    setDir(state.dir + 1, false);
-  }, 6500);
+    const roles = state.content.roles || [];
+    if (!roles.length) return;
+    setRole(roles[(state.role + 1) % roles.length].id, false);
+  }, 7000);
 }
 
 /* The decision tree is a picture, not a form. It is drawn once from content.journey and nothing

@@ -179,7 +179,7 @@
       "static_hint": "Static demo — the account lives in this browser only. Clearing site data deletes it.",
       "invite_local_only": "This is a browser-only build: the link only works in this browser and no email is sent.",
       "feedback_stored_local": "Saved. This build has no server, so the note stays in this browser.",
-      "compass_role_hint": "Choose your hat",
+      "compass_role_hint": "Pick a seat — the compass follows",
       "report_kicker": "Progress report",
       "report_lede": "Read-only. It updates itself as the team ticks controls off — nothing here is written by hand.",
       "report_updated": "Last change",
@@ -405,7 +405,7 @@
       "static_hint": "Statisk demo — kontoen findes kun i denne browser. Rydder du webstedsdata, er den væk.",
       "invite_local_only": "Det er en browser-only udgave: linket virker kun i denne browser, og der sendes ingen mail.",
       "feedback_stored_local": "Gemt. Denne udgave har ingen server, så noten bliver i denne browser.",
-      "compass_role_hint": "Vælg din hat",
+      "compass_role_hint": "Vælg en stol — kompasset følger med",
       "report_kicker": "Statusrapport",
       "report_lede": "Kun læsning. Den opdaterer sig selv, efterhånden som teamet markerer kontroller — intet her er skrevet i hånden.",
       "report_updated": "Seneste ændring",
@@ -4394,7 +4394,8 @@
           "s": "Du opdager i måned ni, at ingen ville betale. Det er en kontrol du sprang over i måned et, ikke uheld.",
           "w": "Du bliver hos kunden du allerede har, fordi at miste den er utænkeligt, og produktet der vinder bliver aldrig bygget."
         }
-      }
+      },
+      "dir": "n"
     },
     {
       "id": "cto",
@@ -4424,7 +4425,8 @@
           "s": "Produktion kører på én bærbar og et løfte, og personen der vidste hvorfor, er stoppet.",
           "w": "Tjenesten ingen tør røre, freelanceren der skrev den er væk, og hver ny funktion betaler husleje til den."
         }
-      }
+      },
+      "dir": "e"
     },
     {
       "id": "cfo",
@@ -4454,7 +4456,8 @@
           "s": "Årsregnskabet lander efter fristen, og boden er det mindste af dine problemer.",
           "w": "Du bliver ved med at finansiere gårsdagens beslutning, fordi den allerede har kostet, ikke fordi den vil tjene."
         }
-      }
+      },
+      "dir": "w"
     },
     {
       "id": "team",
@@ -4484,7 +4487,8 @@
           "s": "Ved exit'et opdager du, at aktierne blev lovet, aldrig udstedt, og at løftet ikke havde en underskrift.",
           "w": "Du holder fast i en rolle der stoppede for otte måneder siden, fordi at gå føles som at svigte dem."
         }
-      }
+      },
+      "dir": "s"
     }
   ],
   "dirs": [
