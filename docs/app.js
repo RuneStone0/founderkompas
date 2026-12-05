@@ -1485,7 +1485,12 @@ function openFeedback() {
     host.innerHTML = feedbackDialog();
     sheet = host.firstElementChild;
     document.body.appendChild(sheet);
-    sheet.addEventListener("click", (e) => { if (e.target === sheet) closeFeedback(); });
+    /* The sheet lives on <body>, outside #app, so the app's delegated [data-action] handler never
+       sees these clicks — the ✕ and the Close button need their own listener. */
+    sheet.addEventListener("click", (e) => {
+      if (e.target.closest("[data-action='close-feedback']")) { closeFeedback(); return; }
+      if (e.target === sheet) closeFeedback();
+    });
     sheet.querySelector("#feedbackform").addEventListener("submit", submitFeedback);
   }
   sheet.hidden = false;
@@ -1495,9 +1500,10 @@ function openFeedback() {
 
 function closeFeedback() {
   const sheet = document.getElementById("feedback-sheet");
-  if (!sheet) return;
+  if (!sheet || sheet.hidden) return;
   sheet.hidden = true;
   document.body.classList.remove("sheet-open");
+  document.querySelector(".fab")?.focus();   // back where the user came from
 }
 
 async function submitFeedback(ev) {
@@ -1904,7 +1910,10 @@ app.addEventListener("submit", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !document.getElementById("feedback-sheet")?.hidden) closeFeedback();
+  if ((e.key === "Escape" || e.key === "Esc") && document.getElementById("feedback-sheet")?.hidden === false) {
+    e.preventDefault();
+    closeFeedback();
+  }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".jcard")) {
     e.preventDefault();
     e.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
