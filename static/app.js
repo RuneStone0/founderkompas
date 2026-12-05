@@ -38,7 +38,7 @@ const state = {
   sort: "",
   role: 0,
   dir: null,
-  dirRecent: [],
+  seatDirs: {},
   focus: "",
   error: "",
   saved: false,
@@ -655,18 +655,20 @@ function turnNeedle(to) {
 
 function stopRoles() { if (roleTimer) { clearInterval(roleTimer); roleTimer = null; } }
 
-/* Switching seats has to feel like the dial moved. The seat's own bearing is preferred, but if that
-   bearing is already showing, or was the one before it, the next unused direction is taken instead —
-   so no two switches in a row land on the same course. */
+/* Switching seats has to feel like the dial moved, and coming back to a seat has to feel like a new
+   read of it: each seat remembers the courses it has already shown, prefers its own bearing the first
+   time, and then refuses to repeat until it has used all four. */
 function pickDirFor(role) {
   const dirs = state.content.dirs || [];
   if (!dirs.length) return null;
   const pref = dirs.findIndex((d) => d.id === role.dir);
-  const recent = state.dirRecent || [];
-  const free = dirs.map((_, i) => i).filter((i) => i !== state.dir && !recent.includes(i));
-  if (free.length) return free.includes(pref) ? pref : free[0];
-  const any = dirs.map((_, i) => i).filter((i) => i !== state.dir);
-  return any.length ? any[0] : pref;
+  const all = dirs.map((_, i) => i);
+  let used = (state.seatDirs && state.seatDirs[role.id]) || [];
+  if (used.length >= all.length) used = [];
+  let cands = all.filter((i) => i !== state.dir && !used.includes(i));
+  if (!cands.length) cands = all.filter((i) => i !== state.dir);
+  if (!cands.length) return pref;
+  return cands.includes(pref) ? pref : cands[0];
 }
 
 function setRole(id, fromUser) {
@@ -685,11 +687,14 @@ function setRole(id, fromUser) {
   });
   const panel = document.getElementById("cmp-panel");
   if (panel) panel.innerHTML = compassPanel(r);
+  const dirs = state.content.dirs || [];
   // only a real switch turns the dial — clicking the seat you are already in keeps the course
   if (changed) {
     const dk = pickDirFor(r);
     if (dk !== null && dk !== state.dir) {
-      state.dirRecent = [...(state.dirRecent || []).slice(-2), dk];
+      state.seatDirs = state.seatDirs || {};
+      const seen = (state.seatDirs[id] || []).filter((x) => x !== dk);
+      state.seatDirs[id] = seen.length >= dirs.length ? [dk] : [...seen, dk];
       setDir(dk, false);
     }
   }
