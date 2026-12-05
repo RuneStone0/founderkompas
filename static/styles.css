@@ -630,7 +630,7 @@ body p, body li{text-wrap: pretty}
 .cmp-link:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
 
 /* a control page: the guide is the product, the tick is the receipt */
-.guide{max-width:760px}
+.guide{max-width:760px;padding-bottom:96px}
 .back{display:inline-block;margin-bottom:14px;font-size:12.4px;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--teal-ink)}
 .g-top{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
@@ -639,6 +639,7 @@ body p, body li{text-wrap: pretty}
 .guide p{color:var(--body-2);font-size:14.2px;line-height:1.62;margin:0 0 12px;max-width:64ch}
 .gh{font-size:10.6px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   margin:34px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.g-top + .gh{margin-top:40px}
 .tick.big{display:inline-flex;align-items:center;gap:7px;width:auto;height:auto;border-radius:999px;
   padding:8px 14px;font:600 12.4px/1 inherit;color:var(--body-2);background:var(--panel);
   border:1px solid var(--line-mid);cursor:pointer;white-space:nowrap}
