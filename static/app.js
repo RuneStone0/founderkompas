@@ -30,6 +30,8 @@ const state = {
   cat: "all",
   group: "all",
   sort: "",
+  role: 0,
+  focus: "",
   error: "",
   saved: false,
 };
@@ -395,6 +397,7 @@ function readUrl() {
   state.cat = q.get("cat") || "all";
   state.group = q.get("group") || "all";
   state.sort = q.get("sort") || "";
+  state.focus = q.get("focus") || "";
 }
 
 /* ─────────────────────────────── helpers ─────────────────────────────── */
@@ -498,36 +501,127 @@ function wrapLabel(text, max = TREE.perLine) {
   return lines;
 }
 
-function compassArt() {
+/* The compass is the hero's one interactive thing: four bearings, four hats. It advances on its
+   own until someone touches it, then it stays where they put it — a carousel that keeps moving
+   after the visitor has made a choice is just a distraction. */
+function compassArt(bearing) {
   const C = 130;
   const ticks = Array.from({ length: 48 }, (_, i) => {
     const a = (i * 7.5 * Math.PI) / 180, major = i % 6 === 0;
     const r1 = major ? 84 : 90, r2 = 96;
-    const x1 = C + Math.sin(a) * r1, y1 = C - Math.cos(a) * r1;
-    const x2 = C + Math.sin(a) * r2, y2 = C - Math.cos(a) * r2;
-    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="tick${major ? " major" : ""}"/>`;
+    return `<line x1="${(C + Math.sin(a) * r1).toFixed(1)}" y1="${(C - Math.cos(a) * r1).toFixed(1)}"
+      x2="${(C + Math.sin(a) * r2).toFixed(1)}" y2="${(C - Math.cos(a) * r2).toFixed(1)}" class="tick${major ? " major" : ""}"/>`;
   }).join("");
-  const pts = t("compass_points");
-  const card = [[pts[0].k, C, 17], [pts[1].k, 243, C], [pts[2].k, C, 243], [pts[3].k, 17, C]]
-    .map(([k, x, y], i) => `<text x="${x}" y="${y}" class="cardinal${i === 0 ? " n" : ""}" text-anchor="middle" dominant-baseline="middle">${esc(k)}</text>`).join("");
-  return `<svg viewBox="0 0 260 260" class="compass-art" role="img" aria-label="${t("compass_alt")}">
+  const roles = state.content.roles || [];
+  const dots = roles.map((r, k) => {
+    const a = (r.bearing * Math.PI) / 180;
+    const x = (C + Math.sin(a) * 112).toFixed(1), y = (C - Math.cos(a) * 112).toFixed(1);
+    return `<circle id="cmp-dot-${esc(r.id)}" class="cmp-dot${k === (state.role || 0) ? " on" : ""}" cx="${x}" cy="${y}" r="${k === (state.role || 0) ? 5.2 : 3.4}"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 260 260" class="compass-art" role="img" aria-label="${esc(t("compass_alt"))}">
     <circle cx="${C}" cy="${C}" r="104" class="ring outer"/>
     <circle cx="${C}" cy="${C}" r="68" class="ring inner"/>
     ${ticks}
+    ${dots}
     <path class="rose cross" d="M52 130 130 114 208 130 130 146Z"/>
     <path class="rose" d="M130 52 146 130 130 208 114 130Z"/>
-    <path class="needle" d="M130 72 139 130 130 188 121 130Z"/>
-    <path class="needle bright" d="M130 72 139 130 130 130Z"/>
+    <g id="cmp-needle" class="cmp-needle" data-angle="${bearing}" transform="rotate(${bearing} 130 130)">
+      <path class="needle" d="M130 72 139 130 130 188 121 130Z"/>
+      <path class="needle bright" d="M130 72 139 130 130 130Z"/>
+    </g>
     <circle cx="${C}" cy="${C}" r="4.6" class="hub"/>
-    ${card}
   </svg>`;
 }
 
-function compassLegend() {
-  const rows = t("compass_points").map((p, i) => `<li>
-      <span class="cl-key${i === 0 ? " n" : ""}">${esc(p.k)}</span>
-      <span class="cl-text"><b>${esc(p.w)}</b><em>${esc(p.g)}</em></span></li>`).join("");
-  return `<ul class="clegend">${rows}</ul>`;
+function compassPanel(r) {
+  const x = r[state.lang] || r.en;
+  const links = (r.controls || []).map((id) => {
+    const c = controls().find((k) => k.id === id);
+    return `<a class="cmp-link" href="#/controls?focus=${id}" title="${esc(c ? c[state.lang].title : id)}">${id}</a>`;
+  }).join("");
+  return `<p class="cmp-line">${esc(x.line)}</p>
+    <div class="cmp-foot"><span class="cmp-links">${links}</span></div>`;
+}
+
+function heroCompass() {
+  const roles = state.content.roles || [];
+  if (!roles.length) return "";
+  state.role = Math.min(Math.max(state.role || 0, 0), roles.length - 1);
+  const r = roles[state.role];
+  return `<div class="cmp">
+    ${compassArt(r.bearing)}
+    <div class="cmp-hint">${t("compass_role_hint")}</div>
+    <div class="cmp-tabs" role="tablist" aria-label="${esc(t("compass_role_hint"))}">
+      ${roles.map((x, k) => `<button class="cmp-tab ${k === state.role ? "on" : ""}" data-role="${x.id}"
+        role="tab" aria-selected="${k === state.role}"><b>${esc((x[state.lang] || x.en).label)}</b></button>`).join("")}
+    </div>
+    <div class="cmp-panel" id="cmp-panel" role="tabpanel">${compassPanel(r)}</div>
+  </div>`;
+}
+
+let roleTimer = null;
+let needleTimer = 0;
+
+/* Chrome ignores a CSS transform on an inner <g>, so the needle is turned with the SVG
+   transform attribute. A plain interval rather than requestAnimationFrame: rAF is throttled
+   hard in background and headless tabs, and a compass that sticks halfway looks broken. */
+function turnNeedle(to) {
+  const g = document.getElementById("cmp-needle");
+  if (!g) return;
+  clearInterval(needleTimer);
+  const from = Number(g.dataset.angle || 0);
+  const delta = ((to - from + 540) % 360) - 180;   // shortest way round
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dur = still ? 0 : 620;
+  const draw = (a) => g.setAttribute("transform", `rotate(${a.toFixed(2)} 130 130)`);
+  if (!dur) { draw(to); g.dataset.angle = String(((to % 360) + 360) % 360); return; }
+  const t0 = Date.now();
+  needleTimer = setInterval(() => {
+    const p = Math.min(1, (Date.now() - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    draw(from + delta * e);
+    if (p === 1) {
+      clearInterval(needleTimer);
+      needleTimer = 0;
+      g.dataset.angle = String(((to % 360) + 360) % 360);
+    }
+  }, 16);
+}
+
+function stopRoles() { if (roleTimer) { clearInterval(roleTimer); roleTimer = null; } }
+
+function setRole(id, fromUser) {
+  const roles = state.content.roles || [];
+  const k = roles.findIndex((r) => r.id === id);
+  if (k < 0) return;
+  state.role = k;
+  if (fromUser) stopRoles();
+  const r = roles[k];
+  // update in place: re-rendering the page would throw away scroll position and focus
+  turnNeedle(r.bearing);
+  document.querySelectorAll(".cmp-tab").forEach((b) => {
+    const on = b.dataset.role === id;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  roles.forEach((x, i) => {
+    const dot = document.getElementById("cmp-dot-" + x.id);
+    if (dot) { dot.classList.toggle("on", i === k); dot.setAttribute("r", i === k ? "5.2" : "3.4"); }
+  });
+  const panel = document.getElementById("cmp-panel");
+  if (panel) panel.innerHTML = compassPanel(r);
+}
+
+function startRoles() {
+  stopRoles();
+  const roles = state.content.roles || [];
+  if (roles.length < 2) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  roleTimer = setInterval(() => {
+    if (document.hidden || !document.getElementById("cmp-needle")) return;
+    const next = roles[(state.role + 1) % roles.length];
+    setRole(next.id, false);
+  }, 6500);
 }
 
 /* The decision tree is a picture, not a form. It is drawn once from content.journey and nothing
@@ -791,7 +885,7 @@ function pageHome() {
         <span class="hero-note">${t("hero_note")}</span>
       </div>
      </div>
-     <div class="hero-art">${compassArt()}${compassLegend()}</div>
+     <div class="hero-art">${heroCompass()}</div>
     </section>
 
     ${controlBoard()}
@@ -833,7 +927,7 @@ function pageHome() {
 function controlCard(c) {
   const on = !!state.progress[c.id];
   const x = c[state.lang];
-  return `<article class="control ${on ? "done" : ""}">
+  return `<article class="control ${on ? "done" : ""}" id="fk-${esc(c.id)}">
     <span class="cid">${c.id}</span>
     <div>
       <h3>${esc(x.title)}</h3>
@@ -1260,6 +1354,21 @@ function render() {
   app.innerHTML = header() + body + footer() +
     `<button class="fab" data-action="feedback" aria-label="${t("feedback_open")}">${t("feedback_open")}</button>`;
   window.scrollTo(0, 0);
+
+  // the compass carousel only exists on the landing page, and stops the moment it is touched
+  if (r === "home") startRoles(); else stopRoles();
+
+  // a role's three controls deep-link into the board; flash the one that was asked for
+  if (r === "controls" && state.focus) {
+    const want = document.getElementById("fk-" + state.focus);
+    if (want) {
+      requestAnimationFrame(() => {
+        want.scrollIntoView({ behavior: "smooth", block: "center" });
+        want.classList.add("flash");
+        setTimeout(() => want.classList.remove("flash"), 2200);
+      });
+    }
+  }
 }
 
 /* ─────────────────────────────── actions ─────────────────────────────── */
@@ -1442,6 +1551,9 @@ async function doLogout() {
 
 /* ─────────────────────────────── events ─────────────────────────────── */
 
+app.addEventListener("mouseover", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
+app.addEventListener("focusin", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
+
 app.addEventListener("click", (e) => {
   const langBtn = e.target.closest("[data-lang]");
   if (langBtn) { setLang(langBtn.dataset.lang); return; }
@@ -1465,6 +1577,9 @@ app.addEventListener("click", (e) => {
     render();
     return;
   }
+
+  const roleTab = e.target.closest("[data-role]");
+  if (roleTab) { setRole(roleTab.dataset.role, true); return; }
 
   const scroller = e.target.closest("[data-scroll]");
   if (scroller) {

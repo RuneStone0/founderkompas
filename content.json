@@ -188,7 +188,8 @@
       "tree_caption": "The drawing stops here on purpose. Every answer you take opens two new questions, and nobody ever reaches the last branch.",
       "static_hint": "Static demo — the account lives in this browser only. Clearing site data deletes it.",
       "invite_local_only": "This is a browser-only build: the link only works in this browser and no email is sent.",
-      "feedback_stored_local": "Saved. This build has no server, so the note stays in this browser."
+      "feedback_stored_local": "Saved. This build has no server, so the note stays in this browser.",
+      "compass_role_hint": "Choose your hat"
     },
     "da": {
       "brand": "Founderkompas",
@@ -378,7 +379,8 @@
       "tree_caption": "Tegningen stopper her med vilje. Hvert svar, I tager, åbner to nye spørgsmål, og ingen når nogensinde den sidste gren.",
       "static_hint": "Statisk demo — kontoen findes kun i denne browser. Rydder du webstedsdata, er den væk.",
       "invite_local_only": "Det er en browser-only udgave: linket virker kun i denne browser, og der sendes ingen mail.",
-      "feedback_stored_local": "Gemt. Denne udgave har ingen server, så noten bliver i denne browser."
+      "feedback_stored_local": "Gemt. Denne udgave har ingen server, så noten bliver i denne browser.",
+      "compass_role_hint": "Vælg din hat"
     }
   },
   "groups": [
@@ -1214,5 +1216,83 @@
       }
     }
   ],
-  "maze": "<svg class=\"maze-svg\" viewBox=\"0 0 422 302\" role=\"img\" aria-label=\"A maze: one route through, three dead ends\"><path class=\"mz-wall\" d=\"M16,16H46M16,16V46M46,16H76M46,16V46M76,16H106M76,16V46M106,16H136M136,16H166M166,16H196M196,16H226M226,16H256M226,16V46M256,16H286M256,16V46M286,16H316M316,16H346M346,16H376M346,16V46M376,16H406M406,16V46M16,46V76M46,46V76M106,46H136M136,46H166M166,46V76M196,46V76M226,46V76M286,46V76M316,46V76M346,46V76M376,46V76M406,46V76M16,76V106M46,76H76M46,76V106M76,76H106M106,76H136M106,76V106M136,76H166M196,76V106M226,76H256M256,76V106M286,76V106M316,76V106M346,76V106M376,76V106M406,76V106M16,106V136M76,106V136M136,106H166M136,106V136M166,106H196M196,106H226M226,106V136M256,106H286M286,106V136M316,106V136M346,106H376M376,106V136M406,106V136M16,136H46M16,136V166M46,136H76M76,136H106M106,136H136M106,136V166M166,136H196M166,136V166M196,136H226M226,136H256M256,136V166M316,136H346M316,136V166M346,136V166M406,136V166M16,166V196M46,166V196M76,166H106M106,166V196M136,166V196M196,166V196M226,166H256M256,166H286M286,166H316M346,166H376M346,166V196M406,166V196M16,196V226M46,196H76M76,196V226M136,196H166M136,196V226M166,196H196M196,196H226M226,196H256M256,196H286M286,196H316M316,196V226M376,196H406M376,196V226M406,196V226M16,226H46M16,226V256M46,226V256M76,226H106M106,226H136M136,226H166M166,226H196M196,226H226M226,226V256M256,226H286M256,226V256M316,226H346M316,226V256M346,226H376M406,226V256M16,256V286M16,286H46M46,256H76M46,286H76M76,256H106M76,286H106M106,256H136M106,286H136M136,256H166M136,286H166M166,256H196M166,286H196M196,286H226M226,256H256M226,286H256M256,286H286M286,256V286M286,286H316M316,286H346M346,256H376M346,256V286M346,286H376M406,256V286M376,286H406\"/><path class=\"mz-dead\" d=\"M31.0,31.0L31.0,61.0L31.0,91.0L31.0,121.0L61.0,121.0L61.0,91.0L91.0,91.0L91.0,121.0L121.0,121.0L121.0,91.0L151.0,91.0L181.0,91.0L181.0,61.0L181.0,31.0M361.0,91.0L361.0,61.0L361.0,31.0L391.0,31.0M211.0,121.0L181.0,121.0L151.0,121.0L151.0,151.0\"/><path class=\"mz-route\" d=\"M31.0,271.0L61.0,271.0L91.0,271.0L121.0,271.0L151.0,271.0L181.0,271.0L211.0,271.0L211.0,241.0L181.0,241.0L151.0,241.0L121.0,241.0L91.0,241.0L61.0,241.0L61.0,211.0L31.0,211.0L31.0,181.0L31.0,151.0L61.0,151.0L61.0,181.0L91.0,181.0L91.0,211.0L121.0,211.0L121.0,181.0L121.0,151.0L151.0,151.0L151.0,181.0L181.0,181.0L181.0,151.0L211.0,151.0L211.0,181.0L241.0,181.0L271.0,181.0L301.0,181.0L331.0,181.0L331.0,211.0L361.0,211.0L361.0,181.0L391.0,181.0L391.0,151.0L391.0,121.0L391.0,91.0L391.0,61.0L391.0,31.0\"/><circle class=\"mz-start\" cx=\"31.0\" cy=\"271.0\" r=\"6\"/><g class=\"mz-goal\"><circle cx=\"391.0\" cy=\"31.0\" r=\"9\"/><circle cx=\"391.0\" cy=\"31.0\" r=\"4\"/></g></svg>"
+  "maze": "<svg class=\"maze-svg\" viewBox=\"0 0 422 302\" role=\"img\" aria-label=\"A maze: one route through, three dead ends\"><path class=\"mz-wall\" d=\"M16,16H46M16,16V46M46,16H76M46,16V46M76,16H106M76,16V46M106,16H136M136,16H166M166,16H196M196,16H226M226,16H256M226,16V46M256,16H286M256,16V46M286,16H316M316,16H346M346,16H376M346,16V46M376,16H406M406,16V46M16,46V76M46,46V76M106,46H136M136,46H166M166,46V76M196,46V76M226,46V76M286,46V76M316,46V76M346,46V76M376,46V76M406,46V76M16,76V106M46,76H76M46,76V106M76,76H106M106,76H136M106,76V106M136,76H166M196,76V106M226,76H256M256,76V106M286,76V106M316,76V106M346,76V106M376,76V106M406,76V106M16,106V136M76,106V136M136,106H166M136,106V136M166,106H196M196,106H226M226,106V136M256,106H286M286,106V136M316,106V136M346,106H376M376,106V136M406,106V136M16,136H46M16,136V166M46,136H76M76,136H106M106,136H136M106,136V166M166,136H196M166,136V166M196,136H226M226,136H256M256,136V166M316,136H346M316,136V166M346,136V166M406,136V166M16,166V196M46,166V196M76,166H106M106,166V196M136,166V196M196,166V196M226,166H256M256,166H286M286,166H316M346,166H376M346,166V196M406,166V196M16,196V226M46,196H76M76,196V226M136,196H166M136,196V226M166,196H196M196,196H226M226,196H256M256,196H286M286,196H316M316,196V226M376,196H406M376,196V226M406,196V226M16,226H46M16,226V256M46,226V256M76,226H106M106,226H136M136,226H166M166,226H196M196,226H226M226,226V256M256,226H286M256,226V256M316,226H346M316,226V256M346,226H376M406,226V256M16,256V286M16,286H46M46,256H76M46,286H76M76,256H106M76,286H106M106,256H136M106,286H136M136,256H166M136,286H166M166,256H196M166,286H196M196,286H226M226,256H256M226,286H256M256,286H286M286,256V286M286,286H316M316,286H346M346,256H376M346,256V286M346,286H376M406,256V286M376,286H406\"/><path class=\"mz-dead\" d=\"M31.0,31.0L31.0,61.0L31.0,91.0L31.0,121.0L61.0,121.0L61.0,91.0L91.0,91.0L91.0,121.0L121.0,121.0L121.0,91.0L151.0,91.0L181.0,91.0L181.0,61.0L181.0,31.0M361.0,91.0L361.0,61.0L361.0,31.0L391.0,31.0M211.0,121.0L181.0,121.0L151.0,121.0L151.0,151.0\"/><path class=\"mz-route\" d=\"M31.0,271.0L61.0,271.0L91.0,271.0L121.0,271.0L151.0,271.0L181.0,271.0L211.0,271.0L211.0,241.0L181.0,241.0L151.0,241.0L121.0,241.0L91.0,241.0L61.0,241.0L61.0,211.0L31.0,211.0L31.0,181.0L31.0,151.0L61.0,151.0L61.0,181.0L91.0,181.0L91.0,211.0L121.0,211.0L121.0,181.0L121.0,151.0L151.0,151.0L151.0,181.0L181.0,181.0L181.0,151.0L211.0,151.0L211.0,181.0L241.0,181.0L271.0,181.0L301.0,181.0L331.0,181.0L331.0,211.0L361.0,211.0L361.0,181.0L391.0,181.0L391.0,151.0L391.0,121.0L391.0,91.0L391.0,61.0L391.0,31.0\"/><circle class=\"mz-start\" cx=\"31.0\" cy=\"271.0\" r=\"6\"/><g class=\"mz-goal\"><circle cx=\"391.0\" cy=\"31.0\" r=\"9\"/><circle cx=\"391.0\" cy=\"31.0\" r=\"4\"/></g></svg>",
+  "roles": [
+    {
+      "id": "ceo",
+      "bearing": 0,
+      "controls": [
+        "FK-3",
+        "FK-5",
+        "FK-7"
+      ],
+      "en": {
+        "label": "CEO",
+        "hint": "who carries it",
+        "line": "You carry all of it, including the parts you delegated. Three things only you can own: is anyone actually paying, how long can we afford to be wrong, and are we a company yet."
+      },
+      "da": {
+        "label": "CEO",
+        "hint": "den der bærer det",
+        "line": "Du bærer det hele, også det du har delegeret. Tre ting kun du kan eje: betaler nogen faktisk, hvor længe har vi råd til at tage fejl, og er vi et selskab endnu."
+      }
+    },
+    {
+      "id": "cto",
+      "bearing": 90,
+      "controls": [
+        "FK-1",
+        "FK-2",
+        "FK-11"
+      ],
+      "en": {
+        "label": "CTO",
+        "hint": "who builds it",
+        "line": "You build it, so you inherit every licence, every line a contractor wrote, and every question a customer's security team will eventually ask."
+      },
+      "da": {
+        "label": "CTO",
+        "hint": "den der bygger det",
+        "line": "Du bygger det, og arver derfor hver licens, hver linje en freelancer skrev, og hvert spørgsmål en kundes sikkerhedsfolk før eller siden stiller."
+      }
+    },
+    {
+      "id": "cfo",
+      "bearing": 180,
+      "controls": [
+        "FK-5",
+        "FK-9",
+        "FK-15"
+      ],
+      "en": {
+        "label": "CFO",
+        "hint": "who counts it",
+        "line": "You make the numbers survive contact with reality: VAT and OSS before the first foreign invoice, books closed every month, and a runway number nobody has to guess."
+      },
+      "da": {
+        "label": "CFO",
+        "hint": "den der tæller det",
+        "line": "Du får tallene til at overleve mødet med virkeligheden: moms og OSS før den første udenlandske faktura, bøgerne lukket hver måned, og en runway ingen skal gætte."
+      }
+    },
+    {
+      "id": "team",
+      "bearing": 270,
+      "controls": [
+        "FK-1",
+        "FK-10",
+        "FK-14"
+      ],
+      "en": {
+        "label": "First hire",
+        "hint": "who joins it",
+        "line": "You are about to bet a year on someone else's idea. Check that the ownership is written down, that your own contract is real, and that the company treats data carefully."
+      },
+      "da": {
+        "label": "Ansat",
+        "hint": "den der kommer til",
+        "line": "Du er ved at satse et år på en andens idé. Tjek at ejerskabet står skrevet ned, at din egen kontrakt er rigtig, og at selskabet behandler data ordentligt."
+      }
+    }
+  ]
 }

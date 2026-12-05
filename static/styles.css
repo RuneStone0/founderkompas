@@ -573,21 +573,44 @@ body p, body li{text-wrap: pretty}
   .section,.board{scroll-margin-top:150px}
 }
 
-/* ── compass key: the four points explained ─────────────── */
+/* ── compass: four bearings, four hats ─────────────────── */
 .hero-art{justify-items:center}
-.compass-art{max-width:222px;margin:0 auto}
-.clegend{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);
-  display:grid;gap:9px;width:100%}
-.clegend li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
-.cl-key{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--body);line-height:1.5;text-align:center}
-.cl-key.n{color:var(--teal)}
-.cl-text{display:grid;gap:1px}
-.cl-text b{font-size:12.2px;font-weight:700;color:var(--ink);letter-spacing:-.005em;line-height:1.35}
-.cl-text em{font-size:11px;font-style:normal;color:var(--muted);line-height:1.4}
+.cmp{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:330px}
+.compass-art{max-width:222px;margin:0 auto;display:block}
+.cmp-dot{fill:var(--line-mid);transition:r .35s ease,fill .35s ease}
+.cmp-dot.on{fill:var(--teal)}
+/* the needle is turned with the SVG transform attribute from app.js (a CSS transform on an
+   inner <g> is ignored by Chrome), so there is nothing to animate here */
+
+/* two by two: at the hero-art width a single row of four wraps one tab onto its own line */
+.cmp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%;max-width:238px}
+.cmp-tab{appearance:none;text-align:center;cursor:pointer;border:1px solid var(--line);background:var(--panel);
+  color:var(--body-2);border-radius:999px;padding:7px 9px;font:600 11.6px/1.15 inherit;letter-spacing:.01em;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s,border-color .18s,color .18s}
+.cmp-tab b{font-weight:700}
+.cmp-tab:hover{border-color:var(--line-strong);color:var(--ink)}
+.cmp-tab.on{background:var(--teal-soft);border-color:var(--teal-line);color:var(--teal-ink)}
+.cmp-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+.cmp-panel{width:100%;text-align:left}
+.cmp-line{margin:0;font-size:12.8px;line-height:1.52;color:var(--body-2);min-height:3.1em}
+.cmp-foot{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:8px;flex-wrap:wrap}
+.cmp-hint{font-size:10.2px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cap);
+  margin:2px 0 -2px}
+.cmp-links{display:flex;gap:5px}
+.cmp-link{font:700 10.8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none;
+  color:var(--teal-ink);background:var(--teal-soft);border:1px solid var(--teal-line);
+  border-radius:5px;padding:3px 6px;letter-spacing:.02em}
+.cmp-link:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* a control reached from the compass arrives highlighted */
+@keyframes flashring{0%{box-shadow:0 0 0 0 rgba(14,154,171,.55)}100%{box-shadow:0 0 0 14px rgba(14,154,171,0)}}
+.control.flash{animation:flashring 1.1s ease-out 2;border-color:var(--teal-line)}
+@media (prefers-reduced-motion: reduce){ .control.flash{animation:none;border-color:var(--teal)} }
 
 @media (max-width:940px){
-  .hero-art{grid-template-columns:auto;max-width:320px;margin:10px auto 0}
-  .clegend{margin-top:14px}
+  .hero-art{grid-template-columns:auto;max-width:340px;margin:10px auto 0}
 }
 
 .auth-demo{margin:8px 0 0;font-size:12.4px;color:var(--muted);line-height:1.5}
