@@ -10,6 +10,7 @@ same act as giving them your checklist.
 
 import hashlib
 import hmac
+import json
 import re
 import secrets
 import sqlite3
@@ -305,6 +306,52 @@ def set_progress(uid: int, control_id: str, done: bool) -> dict:
     return {"control_id": control_id, "done": done, "updated_at": stamp}
 
 
+def sheets_for(uid: int) -> dict:
+    """Every worksheet answer and note on the project, keyed by control id.
+
+    One call on boot keeps the controls page a single render, and two members editing different
+    controls never race each other because the row is per (project, control)."""
+    project = project_for(uid)
+    if not project:
+        return {}
+    with db.connect() as conn:
+        rows = conn.execute(
+            "SELECT control_id, answers, notes, updated_at FROM worksheets WHERE project_id = ?",
+            (project["id"],),
+        ).fetchall()
+    out = {}
+    for r in rows:
+        try:
+            answers = json.loads(r["answers"] or "{}")
+        except ValueError:
+            answers = {}
+        out[r["control_id"]] = {
+            "answers": answers if isinstance(answers, dict) else {},
+            "notes": r["notes"] or "",
+            "updated_at": r["updated_at"],
+        }
+    return out
+
+
+def save_sheet(uid: int, control_id: str, answers: dict, notes: str) -> dict:
+    if control_id not in CONTROL_IDS:
+        raise DomainError("unknown_control")
+    project = project_for(uid)
+    if not project:
+        raise DomainError("not_signed_in")
+    stamp = now()
+    payload = json.dumps(answers, separators=(",", ":"))
+    with db.connect() as conn:
+        conn.execute(
+            "INSERT INTO worksheets (project_id, control_id, answers, notes, updated_at, updated_by) "
+            "VALUES (?,?,?,?,?,?) ON CONFLICT(project_id, control_id) DO UPDATE SET "
+            "answers = excluded.answers, notes = excluded.notes, "
+            "updated_at = excluded.updated_at, updated_by = excluded.updated_by",
+            (project["id"], control_id, payload, notes, stamp, uid),
+        )
+    return {"sheet": {"answers": answers, "notes": notes, "updated_at": stamp}}
+
+
 def export_payload(uid: int) -> dict:
     user = get_user(uid)
     if not user:
@@ -318,6 +365,7 @@ def export_payload(uid: int) -> dict:
         "account": {"email": user["email"], "lang": user["lang"]},
         "framework": "Founderkompas v1.0",
         "passing": [{"control_id": k, "since": v} for k, v in passing.items()],
+        "sheets": sheets_for(uid),
         "score": f"{len(passing)}/{len(CONTROL_IDS)}",
     }
 

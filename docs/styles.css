@@ -656,9 +656,10 @@ svg.tn{width:100%;height:auto;display:block;overflow:visible}
 .tree-legend{list-style:none;display:flex;flex-wrap:wrap;gap:16px;margin:13px 0 0;padding:0;
   font-size:12px;color:var(--muted)}
 .tree-legend li{display:flex;align-items:center;gap:7px}
-.tree-legend i{width:11px;height:11px;border-radius:3px;display:block}
-.tree-legend .safe i{background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
-.tree-legend .dead i{background:var(--amber-soft);box-shadow:inset 0 0 0 1px var(--amber)}
-.tree-legend .decision i{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-mid)}
+/* filled dots, not squares: a 11px outlined square reads as an unticked checkbox */
+.tree-legend i{width:11px;height:11px;border-radius:50%;display:block}
+.tree-legend .safe i{background:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.tree-legend .dead i{background:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.tree-legend .decision i{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
 
 .tn-lattice path{fill:none;stroke:var(--line-mid);stroke-width:.85;opacity:.42}

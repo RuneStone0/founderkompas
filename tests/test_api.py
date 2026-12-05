@@ -129,3 +129,32 @@ def test_feedback_honeypot_is_silent(client):
 
 def test_legacy_alias(client):
     assert client.get("/api/me").status_code == 200
+
+
+def test_sheets_round_trip_and_are_shared_with_members(client, auth):
+    r = client.put("/api/v1/sheets/FK-4", json={"answers": {"0": 1, "1": 2}, "notes": "Leaning ApS if we hire."})
+    assert r.status_code == 200 and r.json()["ok"]
+    got = client.get("/api/v1/sheets").json()["sheets"]["FK-4"]
+    assert got["answers"] == {"0": 1, "1": 2}
+    assert got["notes"] == "Leaning ApS if we hire."
+
+    # an invitee reads and writes the same worksheet — progress is the project's, not the person's
+    other = TestClient(client.app)
+    assert other.post("/api/v1/signup", json={"email": "sheet@example.com", "password": "password1"}).status_code == 200
+    client.post("/api/v1/project/invite", json={"email": "sheet@example.com"})
+    assert other.get("/api/v1/sheets").json()["sheets"]["FK-4"]["notes"] == "Leaning ApS if we hire."
+    other.put("/api/v1/sheets/FK-4", json={"answers": {"0": 1}, "notes": "Second opinion: stay ENK."})
+    assert client.get("/api/v1/sheets").json()["sheets"]["FK-4"]["notes"] == "Second opinion: stay ENK."
+
+
+def test_sheets_reject_unknown_control_and_clean_input(client, auth):
+    assert client.put("/api/v1/sheets/FK-999", json={"answers": {}, "notes": ""}).status_code == 404
+    r = client.put("/api/v1/sheets/FK-1", json={"answers": {"0": 99, "x": 1, "1": 2}, "notes": "  hi  "})
+    assert r.json()["sheet"]["answers"] == {"1": 2}
+    assert r.json()["sheet"]["notes"] == "hi"
+
+
+def test_sheets_require_auth(client):
+    anon = TestClient(client.app)  # its own cookie jar: no session
+    assert anon.get("/api/v1/sheets").json()["sheets"] == {}
+    assert anon.put("/api/v1/sheets/FK-1", json={"answers": {}, "notes": ""}).status_code == 401

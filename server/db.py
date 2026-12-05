@@ -60,6 +60,15 @@ CREATE TABLE IF NOT EXISTS progress (
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, control_id)
 );
+CREATE TABLE IF NOT EXISTS worksheets (
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    control_id TEXT NOT NULL,
+    answers    TEXT NOT NULL DEFAULT '{}',
+    notes      TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL,
+    updated_by INTEGER,
+    PRIMARY KEY (project_id, control_id)
+);
 CREATE TABLE IF NOT EXISTS feedback (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     created_at TEXT NOT NULL,

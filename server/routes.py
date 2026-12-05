@@ -7,7 +7,9 @@ from fastapi.responses import JSONResponse
 from . import ratelimit, service, session
 from .content import CONTENT, GROUPS, version
 from .errors import DomainError
-from .models import FeedbackIn, InviteIn, LoginIn, ProgressIn, ProjectIn, SignupIn, UpdateMeIn
+from .models import (
+    FeedbackIn, InviteIn, LoginIn, ProgressIn, ProjectIn, SheetIn, SignupIn, UpdateMeIn,
+)
 
 # Prefixes are applied in app.py, which mounts this router at /api/v1 and (for older clients)
 # at /api — the versioned path is the contract, the unversioned one is a courtesy alias.
@@ -147,6 +149,22 @@ async def get_progress(request: Request):
 @router.put("/progress/{control_id}", tags=["progress"])
 async def put_progress(control_id: str, body: ProgressIn, request: Request):
     out = service.set_progress(_signed_in(request), control_id, body.done)
+    return {"ok": True, **out}
+
+
+# ------------------------------------------------------------------ worksheets
+@router.get("/sheets", tags=["progress"])
+async def get_sheets(request: Request):
+    """Answers and notes per control for the caller's project. Empty object when signed out."""
+    uid = session.user_id(request)
+    if uid is None or service.get_user(uid) is None:
+        return {"ok": True, "user": None, "sheets": {}}
+    return {"ok": True, "sheets": service.sheets_for(uid)}
+
+
+@router.put("/sheets/{control_id}", tags=["progress"])
+async def put_sheet(control_id: str, body: SheetIn, request: Request):
+    out = service.save_sheet(_signed_in(request), control_id, body.answers, body.notes)
     return {"ok": True, **out}
 
 

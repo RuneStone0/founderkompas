@@ -785,7 +785,6 @@ function pageHome() {
       <div class="kicker"><span class="d"></span>${t("hero_kicker")}</div>
       <h1>${t("hero_title")}</h1>
       <p>${t("hero_sub")}</p>
-      <blockquote class="tagline">${t("hero_tagline")}</blockquote>
       <div class="ctas">
         <a class="btn btn-primary" href="#/controls">${t("hero_cta")} →</a>
         <button class="btn btn-ghost" data-scroll="tree">${t("hero_cta2")}</button>
@@ -796,23 +795,6 @@ function pageHome() {
     </section>
 
     ${controlBoard()}
-
-    <section class="section who">
-      <h2>${t("who_title")}</h2>
-      <p class="lede">${t("who_sub")}</p>
-    </section>
-
-    <section class="section" id="maze">
-      <div class="maze-wrap">
-        <div class="maze">${state.content.maze || ""}</div>
-        <div class="maze-copy">
-          <h2>${t("maze_title")}</h2>
-          <p class="lede">${t("maze_sub")}</p>
-          <p class="maze-cap">${t("maze_caption")}</p>
-          <button class="btn btn-ghost btn-sm" data-scroll="tree">${t("hero_cta2")} ↓</button>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="tree">
       <h2>${t("tree_title")}</h2>
