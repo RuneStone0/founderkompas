@@ -1326,6 +1326,14 @@ function vendorSection(controlId) {
 /* Majority vote across the questions. Ties go to whichever path was named by the earliest
    question — the first question is the one that frames the decision, the later ones qualify it. */
 function pathHtml(g, answers) {
+  // some forms are decided by a combination, not by one answer: FK-4 only reaches I/S when you are
+  // bootstrapping, will carry the liability, and have co-founders. A rule table beats voting there.
+  for (const r of g.rules || []) {
+    const ks = Object.keys(r.when || {});
+    if (ks.length && ks.every((k) => answers[Number(k)] === r.when[k])) {
+      return renderPath(g.paths[r.path]);
+    }
+  }
   const votes = {}, firstSeen = {};
   (g.questions || []).forEach((q, i) => {
     const a = q.a && q.a[answers[i]];
@@ -1335,7 +1343,10 @@ function pathHtml(g, answers) {
     }
   });
   const best = Object.keys(votes).sort((a, b) => (votes[b] - votes[a]) || (firstSeen[a] - firstSeen[b]))[0];
-  const path = best ? g.paths[best] : null;
+  return renderPath(best ? g.paths[best] : null);
+}
+
+function renderPath(path) {
   if (!path) return `<div id="g-path" class="g-path"><p class="gp-empty">${t("guide_no_path")}</p></div>`;
   return `<div id="g-path" class="g-path on">
     <div class="gp-kicker">${t("guide_path_kicker")}</div>
@@ -1370,12 +1381,13 @@ function pageControl(id) {
       <td data-l="${t("guide_col_for")}">${esc(o.for)}</td>
       <td data-l="${t("guide_col_cost")}">${esc(o.cost)}</td></tr>`).join("");
 
-  const qs = (g.questions || []).map((q, i) => `<fieldset class="q">
-      <legend><span class="qn">${i + 1}</span>${esc(q.q)}</legend>
+  const qs = (g.questions || []).map((q, i) => `<div class="q" role="group" aria-labelledby="q-${c.id}-${i}">
+      <div class="qh"><span class="qn" aria-hidden="true">${i + 1}</span>
+        <span class="qt" id="q-${c.id}-${i}">${esc(q.q)}</span></div>
       <div class="qopts">${q.a.map((a, j) => `<label class="qopt ${answers[i] === j ? "on" : ""}">
         <input type="radio" name="${c.id}-q${i}" value="${j}" data-q="${c.id}:${i}:${j}" ${answers[i] === j ? "checked" : ""}>
         <span>${esc(a.label)}</span></label>`).join("")}</div>
-    </fieldset>`).join("");
+    </div>`).join("");
 
   const tpl = (g.templates || []).map((tp) => `<div class="tpl">
       <div class="tpl-head"><b>${esc(tp.name)}</b>

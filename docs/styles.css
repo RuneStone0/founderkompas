@@ -663,16 +663,25 @@ main.wrap{padding-bottom:84px}
 .opts td{color:var(--muted);line-height:1.45}
 .opts tr:last-child th,.opts tr:last-child td{border-bottom:none}
 
-.q{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 14px;margin:0 0 10px}
-.q legend{display:flex;align-items:center;gap:9px;font-size:13.4px;font-weight:600;color:var(--ink);padding:0}
+/* a question card: number and text on one line, answers underneath. Deliberately not a
+   <fieldset>/<legend> — the legend sits on the border and drags 20px of dead space with it. */
+.q{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 15px 14px;margin:0 0 9px}
+.qh{display:flex;align-items:flex-start;gap:9px}
 .qn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;
-  background:var(--soft);color:var(--muted);font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;flex:none}
-.qopts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.qopt{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line-mid);
-  border-radius:999px;font-size:12.4px;color:var(--body-2);cursor:pointer;background:var(--panel)}
+  background:var(--soft);color:var(--muted);font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  flex:none;margin-top:1px}
+.qt{font-size:13.6px;font-weight:600;line-height:1.4;color:var(--ink);letter-spacing:-.005em}
+.qopts{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+/* the global label rule is for form fields: uppercase, 10px, block. Answers are neither. */
+.qopt{display:inline-flex;align-items:center;padding:7px 12px;margin:0;border:1px solid var(--line-mid);
+  border-radius:999px;background:var(--panel);color:var(--body-2);cursor:pointer;
+  font-family:inherit;font-size:12.6px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
 .qopt input{position:absolute;opacity:0;width:0;height:0}
-.qopt:hover{border-color:var(--teal-line);background:var(--teal-soft)}
-.qopt.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-ink);font-weight:600}
+.qopt:hover{border-color:var(--teal-line);background:var(--teal-soft);color:var(--teal-ink)}
+.qopt.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink);
+  box-shadow:inset 0 0 0 1px var(--teal)}
+.qopt:focus-within{outline:2px solid var(--teal);outline-offset:2px}
 
 .g-path{margin-top:14px;border:1px dashed var(--line-strong);border-radius:12px;padding:16px;background:var(--soft)}
 .g-path.on{border:1px solid var(--teal-line);border-left:3px solid var(--teal);background:var(--teal-soft)}

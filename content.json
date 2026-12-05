@@ -1120,7 +1120,7 @@
                   "path": "aps"
                 },
                 {
-                  "label": "Yes, for now — it is only me",
+                  "label": "Yes, for now",
                   "path": "enk"
                 }
               ]
@@ -1129,7 +1129,7 @@
               "q": "Are there co-founders?",
               "a": [
                 {
-                  "label": "Yes",
+                  "label": "Yes, two or three of us",
                   "path": "aps"
                 },
                 {
@@ -1166,6 +1166,15 @@
                 "FK-13",
                 "FK-18"
               ]
+            },
+            "is": {
+              "title": "Start an I/S — the partnership that needs no capital",
+              "body": "Two or three founders who will not raise money yet, and who accept that each of you is liable for the whole debt, not just your share. Registration is free. Write the partnership agreement before the first invoice: it is the only document that says what happens when someone leaves, and the one nobody writes until it is too late.",
+              "next": [
+                "FK-1",
+                "FK-6",
+                "FK-9"
+              ]
             }
           },
           "templates": [
@@ -1177,6 +1186,16 @@
           "pitfalls": [
             "Choosing ApS because it sounds serious, then discovering the annual report and bookkeeping obligations.",
             "Assuming an ENK can be converted — it cannot; the business is transferred into a new company."
+          ],
+          "rules": [
+            {
+              "when": {
+                "0": 1,
+                "1": 1,
+                "2": 0
+              },
+              "path": "is"
+            }
           ]
         }
       },
@@ -1237,7 +1256,7 @@
                   "path": "aps"
                 },
                 {
-                  "label": "Ja, foreløbig — det er kun mig",
+                  "label": "Ja, foreløbig",
                   "path": "enk"
                 }
               ]
@@ -1246,7 +1265,7 @@
               "q": "Er der medstiftere?",
               "a": [
                 {
-                  "label": "Ja",
+                  "label": "Ja, vi er to eller tre",
                   "path": "aps"
                 },
                 {
@@ -1283,6 +1302,15 @@
                 "FK-13",
                 "FK-18"
               ]
+            },
+            "is": {
+              "title": "Start et I/S — interessentskabet der ikke kræver kapital",
+              "body": "To eller tre stiftere, der ikke skal rejse kapital lige nu, og som accepterer, at I hæfter solidarisk for hele gælden — ikke kun jeres andel. Registreringen er gratis. Skriv interessentskabskontrakten før den første faktura: det er det eneste dokument, der siger, hvad der sker, når en af jer forlader selskabet.",
+              "next": [
+                "FK-1",
+                "FK-6",
+                "FK-9"
+              ]
             }
           },
           "templates": [
@@ -1294,6 +1322,16 @@
           "pitfalls": [
             "At vælge ApS fordi det lyder seriøst, og først derefter opdage årsrapport og bogføringspligt.",
             "At tro at en ENK kan konverteres — det kan den ikke; forretningen overføres til et nyt selskab."
+          ],
+          "rules": [
+            {
+              "when": {
+                "0": 1,
+                "1": 1,
+                "2": 0
+              },
+              "path": "is"
+            }
           ]
         }
       }
