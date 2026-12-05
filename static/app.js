@@ -40,6 +40,7 @@ const state = {
   dir: null,
   seatDirs: {},
   dirPinned: null,
+  rolePicked: false,
   dirTouched: (typeof localStorage !== "undefined" && localStorage.getItem("sc_dir_touched") === "1"),
   focus: "",
   error: "",
@@ -693,7 +694,7 @@ function setRole(id, fromUser) {
   if (k < 0) return;
   const changed = k !== state.role;
   state.role = k;
-  if (fromUser) stopRoles();
+  if (fromUser) { stopRoles(); state.rolePicked = true; }
   const r = roles[k];
   // update in place: re-rendering the page would throw away scroll position and focus
   document.querySelectorAll(".cmp-tab").forEach((b) => {
@@ -1960,7 +1961,15 @@ app.addEventListener("keydown", (e) => {
   const i = (state.content.dirs || []).findIndex((d) => d.id === hit.dataset.dir);
   if (i >= 0) setDir(i, true);
 });
+/* Hovering pauses the carousel rather than killing it: exploring the dial should not be the same
+   decision as picking a course. Once anything has actually been chosen, it stays stopped. */
 app.addEventListener("mouseover", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
+app.addEventListener("mouseout", (e) => {
+  if (!e.target.closest(".cmp")) return;
+  const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".cmp") : null;
+  if (to) return;
+  if (!state.dirTouched && !state.rolePicked && route() === "home") startRoles();
+});
 app.addEventListener("pointerover", (e) => {
   const hit = e.target.closest && e.target.closest("[data-dir]");
   if (!hit || !e.target.closest(".cmp")) return;
