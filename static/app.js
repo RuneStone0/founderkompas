@@ -38,6 +38,7 @@ const state = {
   sort: "",
   role: 0,
   dir: null,
+  dirRecent: [],
   focus: "",
   error: "",
   saved: false,
@@ -654,10 +655,25 @@ function turnNeedle(to) {
 
 function stopRoles() { if (roleTimer) { clearInterval(roleTimer); roleTimer = null; } }
 
+/* Switching seats has to feel like the dial moved. The seat's own bearing is preferred, but if that
+   bearing is already showing, or was the one before it, the next unused direction is taken instead —
+   so no two switches in a row land on the same course. */
+function pickDirFor(role) {
+  const dirs = state.content.dirs || [];
+  if (!dirs.length) return null;
+  const pref = dirs.findIndex((d) => d.id === role.dir);
+  const recent = state.dirRecent || [];
+  const free = dirs.map((_, i) => i).filter((i) => i !== state.dir && !recent.includes(i));
+  if (free.length) return free.includes(pref) ? pref : free[0];
+  const any = dirs.map((_, i) => i).filter((i) => i !== state.dir);
+  return any.length ? any[0] : pref;
+}
+
 function setRole(id, fromUser) {
   const roles = state.content.roles || [];
   const k = roles.findIndex((r) => r.id === id);
   if (k < 0) return;
+  const changed = k !== state.role;
   state.role = k;
   if (fromUser) stopRoles();
   const r = roles[k];
@@ -669,11 +685,14 @@ function setRole(id, fromUser) {
   });
   const panel = document.getElementById("cmp-panel");
   if (panel) panel.innerHTML = compassPanel(r);
-  // the seat decides the course: CEO holds the north star, the CTO drifts east, the CFO drags
-  // something old west, the first hire learns the hard way that it is going south
-  const dirs = state.content.dirs || [];
-  const dk = dirs.findIndex((d) => d.id === r.dir);
-  if (dk >= 0 && dk !== state.dir) setDir(dk, false);
+  // only a real switch turns the dial — clicking the seat you are already in keeps the course
+  if (changed) {
+    const dk = pickDirFor(r);
+    if (dk !== null && dk !== state.dir) {
+      state.dirRecent = [...(state.dirRecent || []).slice(-2), dk];
+      setDir(dk, false);
+    }
+  }
 }
 
 function setDir(k, fromUser) {
