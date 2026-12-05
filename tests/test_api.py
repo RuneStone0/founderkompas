@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 
+from app import app
+
 
 def test_health(client):
     r = client.get("/health")
@@ -158,3 +160,60 @@ def test_sheets_require_auth(client):
     anon = TestClient(client.app)  # its own cookie jar: no session
     assert anon.get("/api/v1/sheets").json()["sheets"] == {}
     assert anon.put("/api/v1/sheets/FK-1", json={"answers": {}, "notes": ""}).status_code == 401
+
+
+def _fresh(email: str, project: str | None = None):
+    """A brand-new browser: its own cookie jar, its own account."""
+    c = TestClient(app)
+    r = c.post("/api/v1/signup", json={"email": email, "password": "password1"})
+    assert r.status_code == 200, r.text
+    if project:
+        assert c.post("/api/v1/project", json={"name": project}).status_code == 200
+    return c
+
+
+def test_investor_link_round_trip():
+    me = _fresh("link@example.com", "Link Co")
+    assert me.get("/api/v1/me").json()["share"] is None
+    me.put("/api/v1/progress/FK-2", json={"done": True})
+
+    made = me.post("/api/v1/share").json()
+    assert made["ok"] and len(made["token"]) >= 30
+    token = made["token"]
+    assert me.get("/api/v1/me").json()["share"]["token"] == token
+
+    anon = TestClient(app)
+    rep = anon.get(f"/api/v1/public/{token}").json()
+    assert rep["ok"] and rep["project"] == "Link Co" and rep["total"] == 18
+    assert [c["id"] for c in rep["controls"]] == ["FK-2"]
+    assert "@" not in str(rep) and "notes" not in str(rep)
+
+    # rotating kills the old link in the same call
+    second = me.post("/api/v1/share").json()["token"]
+    assert second != token
+    assert anon.get(f"/api/v1/public/{token}").status_code == 404
+    assert anon.get(f"/api/v1/public/{second}").json()["ok"]
+
+    # revoking ends it for good
+    assert me.delete("/api/v1/share").status_code == 200
+    assert me.get("/api/v1/me").json()["share"] is None
+    assert anon.get(f"/api/v1/public/{second}").status_code == 404
+
+
+def test_investor_link_is_per_project():
+    hers = _fresh("hers@example.com", "Hers")
+    assert hers.post("/api/v1/share").json()["ok"]
+    mine = hers.get("/api/v1/me").json()["share"]["token"]
+
+    his = _fresh("his@example.com", "His")
+    assert his.get("/api/v1/me").json()["share"] is None
+    assert his.get(f"/api/v1/public/{mine}").json()["project"] == "Hers"
+    assert his.post("/api/v1/share").status_code == 200
+    assert his.get("/api/v1/me").json()["share"]["token"] != mine
+
+
+def test_share_requires_auth():
+    anon = TestClient(app)
+    assert anon.post("/api/v1/share").status_code == 401
+    assert anon.delete("/api/v1/share").status_code == 401
+    assert anon.get("/api/v1/public/nope").status_code == 404

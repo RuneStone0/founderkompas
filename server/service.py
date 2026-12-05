@@ -147,6 +147,7 @@ def account(uid: int) -> dict:
         "user": user,
         "project": {**project, "members": members_of(project["id"])} if project else None,
         "invites": pending_invites(project["id"]) if project else [],
+        "share": share_for(uid),
     }
 
 
@@ -304,6 +305,80 @@ def set_progress(uid: int, control_id: str, done: bool) -> dict:
                 (project["id"], control_id),
             )
     return {"control_id": control_id, "done": done, "updated_at": stamp}
+
+
+def share_for(uid: int) -> dict | None:
+    """The project's live read-only link, if one exists. Old tokens stay revoked, not deleted, so
+    a link that was shared once cannot quietly start working again."""
+    project = project_for(uid)
+    if not project:
+        return None
+    with db.connect() as conn:
+        row = conn.execute(
+            "SELECT token, created_at FROM shares WHERE project_id = ? AND revoked_at IS NULL "
+            "ORDER BY created_at DESC LIMIT 1",
+            (project["id"],),
+        ).fetchone()
+    return {"token": row["token"], "created_at": row["created_at"]} if row else None
+
+
+def rotate_share(uid: int) -> dict:
+    """Create a link, revoking any previous one. Rotation is the only way to un-share."""
+    project = project_for(uid)
+    if not project:
+        raise DomainError("not_signed_in")
+    token = secrets.token_urlsafe(24)
+    stamp = now()
+    with db.connect() as conn:
+        conn.execute(
+            "UPDATE shares SET revoked_at = ? WHERE project_id = ? AND revoked_at IS NULL",
+            (stamp, project["id"]),
+        )
+        conn.execute(
+            "INSERT INTO shares (token, project_id, created_by, created_at) VALUES (?,?,?,?)",
+            (token, project["id"], uid, stamp),
+        )
+    return {"token": token, "created_at": stamp}
+
+
+def revoke_share(uid: int) -> dict:
+    project = project_for(uid)
+    if not project:
+        raise DomainError("not_signed_in")
+    with db.connect() as conn:
+        conn.execute(
+            "UPDATE shares SET revoked_at = ? WHERE project_id = ? AND revoked_at IS NULL",
+            (now(), project["id"]),
+        )
+    return {"revoked": True}
+
+
+def public_report(token: str) -> dict:
+    """What an investor sees: the score, which controls are passed and when. No emails, no notes,
+    no feedback, nothing that is not already on the checklist page."""
+    with db.connect() as conn:
+        share = conn.execute(
+            "SELECT s.project_id, s.created_at, p.name FROM shares s JOIN projects p ON p.id = s.project_id "
+            "WHERE s.token = ? AND s.revoked_at IS NULL",
+            (token,),
+        ).fetchone()
+        if not share:
+            raise DomainError("share_not_found")
+        rows = conn.execute(
+            "SELECT control_id, updated_at FROM project_progress WHERE project_id = ? AND done = 1",
+            (share["project_id"],),
+        ).fetchall()
+    passed = sorted(
+        ({"id": r["control_id"], "at": r["updated_at"]} for r in rows), key=lambda x: x["id"]
+    )
+    return {
+        "ok": True,
+        "project": share["name"],
+        "created_at": share["created_at"],
+        "controls": passed,
+        "total": len(CONTROL_IDS),
+        "updated_at": passed[-1]["at"] if passed else share["created_at"],
+    }
 
 
 def sheets_for(uid: int) -> dict:

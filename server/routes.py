@@ -21,6 +21,7 @@ WRITE_LIMITS = {
     "feedback": (5, 3600),
     "invite": (30, 3600),
     "join": (20, 900),
+    "public": (120, 900),
 }
 
 
@@ -150,6 +151,25 @@ async def get_progress(request: Request):
 async def put_progress(control_id: str, body: ProgressIn, request: Request):
     out = service.set_progress(_signed_in(request), control_id, body.done)
     return {"ok": True, **out}
+
+
+# ------------------------------------------------------------------ investor link
+@router.post("/share", tags=["share"])
+async def create_share(request: Request):
+    """Create or rotate the project's read-only link. The old token dies in the same statement."""
+    return {"ok": True, **service.rotate_share(_signed_in(request))}
+
+
+@router.delete("/share", tags=["share"])
+async def revoke_share(request: Request):
+    return {"ok": True, **service.revoke_share(_signed_in(request))}
+
+
+@router.get("/public/{token}", tags=["share"])
+async def public_report(token: str, request: Request):
+    """What an investor opens. No session, no account, no email addresses."""
+    _limit("public", request)
+    return service.public_report(token)
 
 
 # ------------------------------------------------------------------ worksheets

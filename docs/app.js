@@ -21,6 +21,12 @@ const state = {
   user: null,
   project: null,
   invites: [],
+  share: null,
+  report: null,
+  answers: {},
+  reportToken: "",
+  reportError: "",
+  reportLoading: false,
   pendingInvite: null,
   inviteResult: null,
   copied: false,
@@ -31,6 +37,7 @@ const state = {
   group: "all",
   sort: "",
   role: 0,
+  dir: 0,
   focus: "",
   error: "",
   saved: false,
@@ -97,6 +104,19 @@ const api = {
   },
   async acceptInvite(token) {
     const r = await fetch(`${base}/invite/${encodeURIComponent(token)}/accept`, { method: "POST" });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    return j;
+  },
+  async share() {
+    const r = await fetch(`${base}/share`, { method: "POST" });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    return j;
+  },
+  async unshare() { await fetch(`${base}/share`, { method: "DELETE" }); },
+  async publicReport(token) {
+    const r = await fetch(`${base}/public/${encodeURIComponent(token)}`, { cache: "no-cache" });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error);
     return j;
@@ -224,6 +244,10 @@ const demo = {
     this.write(this.K.session, email);
     return this.account();
   },
+
+  async share() { throw new Error("no_server"); },
+  async unshare() {},
+  async publicReport() { throw new Error("no_server"); },
 
   async logout() { localStorage.removeItem(this.K.session); },
 
@@ -409,6 +433,20 @@ const countAll = () => controls().length;
 const doneCount = () => Object.keys(state.progress).filter((k) => state.progress[k]).length;
 const nextControl = () => controls().find((c) => !state.progress[c.id]);
 
+function ago(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+  if (s < 90) return t("time_now");
+  const m = Math.round(s / 60);
+  if (m < 60) return m === 1 ? t("time_min1") : `${m} ${t("time_min")}`;
+  const h = Math.round(m / 60);
+  if (h < 24) return h === 1 ? t("time_hour1") : `${h} ${t("time_hour")}`;
+  const days = Math.round(h / 24);
+  if (days < 31) return days === 1 ? t("time_day1") : `${days} ${t("time_day")}`;
+  return d.toLocaleDateString(state.lang === "da" ? "da-DK" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
 function toast(msg) {
   let el = document.querySelector(".toast");
   if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); }
@@ -501,7 +539,8 @@ function wrapLabel(text, max = TREE.perLine) {
   return lines;
 }
 
-/* The compass is the hero's one interactive thing: four bearings, four hats. It advances on its
+/* The compass is the hero's one interactive thing. Two axes in one dial: the needle points at a
+   direction (N on course, E/W drifting, S going south) and the tabs say whose problem it is.
    own until someone touches it, then it stays where they put it — a carousel that keeps moving
    after the visitor has made a choice is just a distraction. */
 function compassArt(bearing) {
@@ -512,17 +551,26 @@ function compassArt(bearing) {
     return `<line x1="${(C + Math.sin(a) * r1).toFixed(1)}" y1="${(C - Math.cos(a) * r1).toFixed(1)}"
       x2="${(C + Math.sin(a) * r2).toFixed(1)}" y2="${(C - Math.cos(a) * r2).toFixed(1)}" class="tick${major ? " major" : ""}"/>`;
   }).join("");
-  const roles = state.content.roles || [];
-  const dots = roles.map((r, k) => {
-    const a = (r.bearing * Math.PI) / 180;
-    const x = (C + Math.sin(a) * 112).toFixed(1), y = (C - Math.cos(a) * 112).toFixed(1);
-    return `<circle id="cmp-dot-${esc(r.id)}" class="cmp-dot${k === (state.role || 0) ? " on" : ""}" cx="${x}" cy="${y}" r="${k === (state.role || 0) ? 5.2 : 3.4}"/>`;
+  const dirs = state.content.dirs || [];
+  /* The letters are not decoration: the needle points at one of them, and each one has a
+     meaning of its own. North is where you want to be, south is where it went wrong. */
+  const marks = dirs.map((d, k) => {
+    const x = d[state.lang] || d.en;
+    const a = (d.bearing * Math.PI) / 180, on = k === (state.dir || 0);
+    const px = (C + Math.sin(a) * 114).toFixed(1), py = (C - Math.cos(a) * 114).toFixed(1);
+    const ly = (Number(py) + 3.9).toFixed(1);
+    return `<g class="cmp-mark ${d.id}${on ? " on" : ""}" data-dir="${d.id}" role="button" tabindex="0"
+        aria-label="${esc(x.label)}: ${esc(x.sense)}">
+      <circle class="cmp-hit" cx="${px}" cy="${py}" r="17"/>
+      <circle id="cmp-dot-${d.id}" class="cmp-halo ${d.id}${on ? " on" : ""}" cx="${px}" cy="${py}" r="${on ? 11 : 0}"/>
+      <text x="${px}" y="${ly}" class="cmp-letter ${d.id}${on ? " on" : ""}">${esc(x.letter)}</text>
+    </g>`;
   }).join("");
   return `<svg viewBox="0 0 260 260" class="compass-art" role="img" aria-label="${esc(t("compass_alt"))}">
     <circle cx="${C}" cy="${C}" r="104" class="ring outer"/>
     <circle cx="${C}" cy="${C}" r="68" class="ring inner"/>
     ${ticks}
-    ${dots}
+    ${marks}
     <path class="rose cross" d="M52 130 130 114 208 130 130 146Z"/>
     <path class="rose" d="M130 52 146 130 130 208 114 130Z"/>
     <g id="cmp-needle" class="cmp-needle" data-angle="${bearing}" transform="rotate(${bearing} 130 130)">
@@ -535,21 +583,33 @@ function compassArt(bearing) {
 
 function compassPanel(r) {
   const x = r[state.lang] || r.en;
+  const dirs = state.content.dirs || [];
+  const d = dirs[state.dir || 0] || dirs[0];
+  const dx = d ? (d[state.lang] || d.en) : { letter: "", label: "", sense: "" };
+  const line = (x.lines || {})[d ? d.id : ""] || x.line || "";
   const links = (r.controls || []).map((id) => {
     const c = controls().find((k) => k.id === id);
     return `<a class="cmp-link" href="#/controls?focus=${id}" title="${esc(c ? c[state.lang].title : id)}">${id}</a>`;
   }).join("");
-  return `<p class="cmp-line">${esc(x.line)}</p>
+  return `<div class="cmp-head">
+      <span class="cmp-badge ${d ? d.id : ""}">${esc(dx.letter)}</span>
+      <span class="cmp-dirlabel">${esc(dx.label)}</span>
+      <span class="cmp-sense ${d ? d.id : ""}">${esc(dx.sense)}</span>
+    </div>
+    <p class="cmp-line">${esc(line)}</p>
     <div class="cmp-foot"><span class="cmp-links">${links}</span></div>`;
 }
 
 function heroCompass() {
   const roles = state.content.roles || [];
+  const dirs = state.content.dirs || [];
   if (!roles.length) return "";
   state.role = Math.min(Math.max(state.role || 0, 0), roles.length - 1);
+  state.dir = Math.min(Math.max(state.dir || 0, 0), Math.max(dirs.length - 1, 0));
   const r = roles[state.role];
+  const bearing = dirs.length ? dirs[state.dir].bearing : 0;
   return `<div class="cmp">
-    ${compassArt(r.bearing)}
+    ${compassArt(bearing)}
     <div class="cmp-hint">${t("compass_role_hint")}</div>
     <div class="cmp-tabs" role="tablist" aria-label="${esc(t("compass_role_hint"))}">
       ${roles.map((x, k) => `<button class="cmp-tab ${k === state.role ? "on" : ""}" data-role="${x.id}"
@@ -598,29 +658,43 @@ function setRole(id, fromUser) {
   if (fromUser) stopRoles();
   const r = roles[k];
   // update in place: re-rendering the page would throw away scroll position and focus
-  turnNeedle(r.bearing);
   document.querySelectorAll(".cmp-tab").forEach((b) => {
     const on = b.dataset.role === id;
     b.classList.toggle("on", on);
     b.setAttribute("aria-selected", String(on));
   });
-  roles.forEach((x, i) => {
-    const dot = document.getElementById("cmp-dot-" + x.id);
-    if (dot) { dot.classList.toggle("on", i === k); dot.setAttribute("r", i === k ? "5.2" : "3.4"); }
-  });
   const panel = document.getElementById("cmp-panel");
   if (panel) panel.innerHTML = compassPanel(r);
 }
 
+function setDir(k, fromUser) {
+  const dirs = state.content.dirs || [];
+  const roles = state.content.roles || [];
+  if (!dirs.length) return;
+  state.dir = ((k % dirs.length) + dirs.length) % dirs.length;
+  if (fromUser) stopRoles();
+  turnNeedle(dirs[state.dir].bearing);
+  dirs.forEach((d, i) => {
+    const on = i === state.dir;
+    const dot = document.getElementById("cmp-dot-" + d.id);
+    const mark = dot ? dot.closest(".cmp-mark") : null;
+    if (dot) { dot.classList.toggle("on", on); dot.setAttribute("r", on ? 11 : 0); }
+    if (mark) mark.classList.toggle("on", on);
+    const letter = mark ? mark.querySelector(".cmp-letter") : null;
+    if (letter) letter.classList.toggle("on", on);
+  });
+  const panel = document.getElementById("cmp-panel");
+  if (panel && roles.length) panel.innerHTML = compassPanel(roles[state.role] || roles[0]);
+}
+
 function startRoles() {
   stopRoles();
-  const roles = state.content.roles || [];
-  if (roles.length < 2) return;
+  const dirs = state.content.dirs || [];
+  if (dirs.length < 2) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   roleTimer = setInterval(() => {
     if (document.hidden || !document.getElementById("cmp-needle")) return;
-    const next = roles[(state.role + 1) % roles.length];
-    setRole(next.id, false);
+    setDir(state.dir + 1, false);
   }, 6500);
 }
 
@@ -934,8 +1008,8 @@ function controlCard(c) {
       <div class="meta">
         <div><b>${t("progress_intent")}</b>${esc(x.intent)}</div>
         <div><b>${t("progress_evidence")}</b>${esc(x.evidence)}</div>
-        <div class="dk"><b>${t("progress_dk")}</b>${esc(x.dk)}</div>
       </div>
+      ${x.guide ? `<a class="guide-link" href="#/control/${c.id}">${t("guide_open")} <span aria-hidden="true">→</span></a>` : ""}
     </div>
     <button class="tick ${on ? "on" : ""}" data-toggle="${c.id}" aria-pressed="${on}"
       title="${on ? t("progress_done") : t("progress_mark")}" aria-label="${esc(x.title)}">
@@ -1171,6 +1245,151 @@ function pageJoin(token) {
     </section></main>`;
 }
 
+/* A read-only page for people who are not users: one link, no account, nothing to click but
+   the checklist they already know. It shows what is passed and when, and it never shows who or
+   what was written — an investor needs movement, not the team's notes. */
+function pagePublic() {
+  const d = state.report;
+  const head = `<div class="kicker"><span class="d"></span>${t("report_kicker")}</div>`;
+  if (state.reportError) {
+    return `<main class="wrap"><section class="section" style="padding-top:52px;max-width:620px">
+      ${head}
+      <h1>${t("report_missing")}</h1>
+      <p class="lede">${t("report_missing_sub")}</p>
+      <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#/">${t("report_cta")} →</a></div>
+    </section></main>`;
+  }
+  if (!d) {
+    return `<main class="wrap"><section class="section" style="padding-top:52px;max-width:620px">
+      ${head}<p class="lede">${t("report_loading")}</p></section></main>`;
+  }
+  const passed = new Set((d.controls || []).map((c) => c.id));
+  const at = Object.fromEntries((d.controls || []).map((c) => [c.id, c.at]));
+  const done = passed.size;
+  const pct = Math.round((done / d.total) * 100);
+  const recent = (d.controls || []).filter((c) => Date.now() - new Date(c.at).getTime() < 30 * 864e5).length;
+
+  const groups = state.content.groups.map((g) => {
+    const items = controls().filter((c) => c.group === g.id);
+    const n = items.filter((c) => passed.has(c.id)).length;
+    return `<section class="tier ${g.id}">
+      <div class="tier-head"><h2><i></i>${g.name}<span class="stage"> · ${esc(g[state.lang].stage)}</span></h2>
+        <span class="gate">${n}/${items.length}</span></div>
+      <ul class="report-list">${items.map((c) => `<li class="${passed.has(c.id) ? "on" : ""}">
+        <span class="cid">${c.id}</span>
+        <span class="rt">${esc(c[state.lang].title)}</span>
+        <span class="rs">${passed.has(c.id) ? `<b>✓</b> ${esc(ago(at[c.id]))}` : `<span class="dash">—</span>`}</span>
+      </li>`).join("")}</ul>
+    </section>`;
+  }).join("");
+
+  return `<main class="wrap"><section class="section" style="padding-top:34px">
+    ${head}
+    <h1>${esc(d.project || t("project_label"))}</h1>
+    <p class="lede">${t("report_lede")}</p>
+    <div class="progress-bar">
+      <div class="pb-track"><div class="pb-fill" style="width:${pct}%"></div></div>
+      <span class="pb-label"><strong>${done}/${d.total}</strong> ${t("progress_passed")}</span>
+    </div>
+    <p class="pb-label">${t("report_updated")} ${esc(ago(d.updated_at))}${recent ? ` · <strong>${recent}</strong> ${t("report_recent")}` : ""}</p>
+    ${groups}
+    <p class="hint">${t("report_note")}</p>
+    <div class="row" style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="#/">${t("report_cta")}</a></div>
+  </section></main>`;
+}
+
+/* Majority vote across the questions. Ties go to whichever path was named by the earliest
+   question — the first question is the one that frames the decision, the later ones qualify it. */
+function pathHtml(g, answers) {
+  const votes = {}, firstSeen = {};
+  (g.questions || []).forEach((q, i) => {
+    const a = q.a && q.a[answers[i]];
+    if (a && a.path) {
+      votes[a.path] = (votes[a.path] || 0) + 1;
+      if (firstSeen[a.path] === undefined) firstSeen[a.path] = i;
+    }
+  });
+  const best = Object.keys(votes).sort((a, b) => (votes[b] - votes[a]) || (firstSeen[a] - firstSeen[b]))[0];
+  const path = best ? g.paths[best] : null;
+  if (!path) return `<div id="g-path" class="g-path"><p class="gp-empty">${t("guide_no_path")}</p></div>`;
+  return `<div id="g-path" class="g-path on">
+    <div class="gp-kicker">${t("guide_path_kicker")}</div>
+    <h3>${esc(path.title)}</h3>
+    <p>${esc(path.body)}</p>
+    ${(path.next || []).length ? `<div class="gp-next">${path.next.map((n) => {
+      const nc = controls().find((k) => k.id === n);
+      return `<a class="cmp-link" href="#/control/${n}" title="${esc(nc ? nc[state.lang].title : n)}">${n}</a>`;
+    }).join("")}</div>` : ""}
+  </div>`;
+}
+
+/* A control page is a decision, not a checklist row: what it costs you to get wrong, the
+   realistic options with prices, three questions, and a path that changes as you answer them. */
+function pageControl(id) {
+  const c = controls().find((k) => k.id === id);
+  if (!c) return pageNotFound();
+  const x = c[state.lang] || c.en;
+  const g = x.guide;
+  const on = !!state.progress[c.id];
+  const back = `<a class="back" href="#/controls">← ${t("guide_back")}</a>`;
+
+  if (!g) {
+    return `<main class="wrap"><section class="section" style="padding-top:40px;max-width:720px">
+      ${back}<h1>${esc(x.title)}</h1><p class="lede">${esc(x.intent)}</p>
+      <p class="hint">${t("guide_missing")}</p></section></main>`;
+  }
+  const answers = state.answers[c.id] || [];
+
+  const opts = (g.options || []).map((o) => `<tr>
+      <th scope="row">${esc(o.name)}</th>
+      <td data-l="${t("guide_col_for")}">${esc(o.for)}</td>
+      <td data-l="${t("guide_col_cost")}">${esc(o.cost)}</td></tr>`).join("");
+
+  const qs = (g.questions || []).map((q, i) => `<fieldset class="q">
+      <legend><span class="qn">${i + 1}</span>${esc(q.q)}</legend>
+      <div class="qopts">${q.a.map((a, j) => `<label class="qopt ${answers[i] === j ? "on" : ""}">
+        <input type="radio" name="${c.id}-q${i}" value="${j}" data-q="${c.id}:${i}:${j}" ${answers[i] === j ? "checked" : ""}>
+        <span>${esc(a.label)}</span></label>`).join("")}</div>
+    </fieldset>`).join("");
+
+  const tpl = (g.templates || []).map((tp) => `<div class="tpl">
+      <div class="tpl-head"><b>${esc(tp.name)}</b>
+        <button class="btn btn-ghost btn-sm" data-copy="${esc(tp.body)}">${t("guide_copy")}</button></div>
+      <pre>${esc(tp.body)}</pre></div>`).join("");
+
+  return `<main class="wrap"><section class="section guide" style="padding-top:34px">
+    ${back}
+    <div class="g-top">
+      <div>
+        <div class="kicker"><span class="d"></span>${esc(c.id)} · ${esc(x.title)}</div>
+        <h1>${esc(x.intent)}</h1>
+        <p class="lede">${esc(x.evidence)}</p>
+      </div>
+      <button class="tick big ${on ? "on" : ""}" data-toggle="${c.id}" aria-pressed="${on}">
+        <svg width="13" height="11" viewBox="0 0 11 9" fill="none" aria-hidden="true"><path d="M1 4.4l3 3L10 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>${on ? t("progress_done") : t("progress_mark")}</span>
+      </button>
+    </div>
+
+    <h2 class="gh">${t("guide_why")}</h2>
+    ${(g.why || []).map((para) => `<p>${esc(para)}</p>`).join("")}
+
+    <h2 class="gh">${t("guide_options")}</h2>
+    <table class="opts"><thead><tr><th>${t("guide_col_opt")}</th><th>${t("guide_col_for")}</th><th>${t("guide_col_cost")}</th></tr></thead>
+      <tbody>${opts}</tbody></table>
+
+    <h2 class="gh">${t("guide_questions")}</h2>
+    ${qs}
+    ${pathHtml(g, answers)}
+
+    <h2 class="gh">${t("guide_template")}</h2>
+    ${tpl}
+
+    <h2 class="gh">${t("guide_mistakes")}</h2>
+    <ul class="pits">${(g.pitfalls || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+  </section></main>`;
+}
+
 function pageAccount() {
   if (!state.user) return pageAuth("login");
   const u = state.user;
@@ -1221,6 +1440,19 @@ function pageAccount() {
           <button class="btn btn-ghost btn-sm" data-lang="da">Dansk</button>
         </div>
       </div>
+      <div class="panel">
+        <h3>${t("share_title")}</h3>
+        <p class="panel-sub">${t("share_sub")}</p>
+        ${state.demo ? `<p class="hint">${t("share_needs_server")}</p>`
+          : state.share
+          ? `<div class="row"><code class="link">${esc(shareUrl())}</code>
+              <button class="btn btn-ghost btn-sm" data-action="copy-share">${state.copied ? t("account_copied") : t("share_copy")}</button></div>
+            <p class="muted">${t("share_created")} ${esc(ago(state.share.created_at))}</p>
+            <div class="row"><button class="btn btn-ghost btn-sm" data-action="create-share">${t("share_rotate")}</button>
+              <button class="btn btn-ghost btn-sm danger" data-action="revoke-share">${t("share_revoke")}</button></div>`
+          : `<div class="row"><button class="btn btn-ghost" data-action="create-share">${t("share_create")}</button></div>`}
+      </div>
+
       <div class="panel">
         <h3>${t("account_export")}</h3>
         <p>JSON · ${doneCount()}/${countAll()}</p>
@@ -1337,7 +1569,24 @@ function render() {
     privacy: t("privacy_title"), notfound: t("nf_title"),
     project: t("project_title"),
   };
+  const controlId = r.startsWith("control/") ? r.slice(8) : null;
   const joinToken = r.startsWith("join/") ? r.slice(5) : null;
+  const publicToken = r.startsWith("p/") ? r.slice(2) : null;
+  if (publicToken) {
+    if (state.reportToken !== publicToken && !state.reportLoading) {
+      state.reportLoading = true;
+      state.report = null;
+      state.reportError = "";
+      store.publicReport(publicToken)
+        .then((d) => { state.report = d; state.reportToken = publicToken; })
+        .catch((e) => { state.reportError = e.message || "error"; })
+        .finally(() => { state.reportLoading = false; render(); });
+    }
+    document.documentElement.lang = state.lang;
+    document.title = `${t("report_kicker")} · ${t("brand")}`;
+    app.innerHTML = pagePublic();
+    return;
+  }
   if (joinToken && state.joinInfo?.token !== joinToken && !state.joinLoading) {
     state.joinLoading = true;
     state.joinKnown = false;
@@ -1347,10 +1596,14 @@ function render() {
       .finally(() => { state.joinLoading = false; state.joinKnown = true; render(); });
   }
   document.documentElement.lang = state.lang;
-  document.title = joinToken
+  document.title = controlId
+    ? `${controlId} · ${esc((controls().find((k) => k.id === controlId) || { [state.lang]: { title: "" } })[state.lang].title)} · ${t("brand")}`
+    : joinToken
     ? `${t("join_title")} · ${t("brand")}`
     : r === "home" ? titles.home : `${titles[r] || t("nf_title")} · ${t("brand")}`;
-  const body = joinToken ? pageJoin(joinToken) : (pages[r] || pageNotFound)();
+  const body = joinToken ? pageJoin(joinToken)
+    : controlId ? pageControl(controlId)
+    : (pages[r] || pageNotFound)();
   app.innerHTML = header() + body + footer() +
     `<button class="fab" data-action="feedback" aria-label="${t("feedback_open")}">${t("feedback_open")}</button>`;
   window.scrollTo(0, 0);
@@ -1403,6 +1656,7 @@ function applyAccount(res) {
   if (res.user) state.user = res.user;
   state.project = res.project || null;
   state.invites = res.invites || [];
+  state.share = res.share || null;
   if (state.user?.lang && state.user.lang !== state.lang) {
     state.lang = state.user.lang;
     localStorage.setItem("sc_lang", state.lang);
@@ -1495,6 +1749,28 @@ async function doInvite(email) {
   }
 }
 
+const shareUrl = () => `${location.origin}${location.pathname}#/p/${state.share?.token || ""}`;
+
+async function doShare() {
+  try {
+    const out = await store.share();
+    state.share = { token: out.token, created_at: out.created_at };
+    state.copied = false;
+    render();
+  } catch (e) {
+    toast(e.message === "no_server" ? t("share_needs_server") : t("share_failed"));
+  }
+}
+
+async function doUnshare() {
+  try {
+    await store.unshare();
+    state.share = null;
+    render();
+    toast(t("share_revoked"));
+  } catch { toast(t("share_failed")); }
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -1551,6 +1827,14 @@ async function doLogout() {
 
 /* ─────────────────────────────── events ─────────────────────────────── */
 
+app.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const hit = e.target.closest && e.target.closest("[data-dir]");
+  if (!hit) return;
+  e.preventDefault();
+  const i = (state.content.dirs || []).findIndex((d) => d.id === hit.dataset.dir);
+  if (i >= 0) setDir(i, true);
+});
 app.addEventListener("mouseover", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
 app.addEventListener("focusin", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
 
@@ -1578,6 +1862,28 @@ app.addEventListener("click", (e) => {
     return;
   }
 
+  const qHit = e.target.closest("[data-q]");
+  if (qHit) {
+    const [cid, qi, oi] = qHit.dataset.q.split(":");
+    const arr = state.answers[cid] || [];
+    arr[Number(qi)] = Number(oi);
+    state.answers[cid] = arr;
+    const label = qHit.closest(".qopts");
+    if (label) label.querySelectorAll(".qopt").forEach((l) => l.classList.toggle("on", !!l.querySelector("input:checked")));
+    const c = controls().find((k) => k.id === cid);
+    const g = c && (c[state.lang] || c.en).guide;
+    const box = document.getElementById("g-path");
+    if (g && box) box.outerHTML = pathHtml(g, arr);
+    return;
+  }
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
+  const dirHit = e.target.closest("[data-dir]");
+  if (dirHit) {
+    const i = (state.content.dirs || []).findIndex((d) => d.id === dirHit.dataset.dir);
+    if (i >= 0) setDir(i, true);
+    return;
+  }
   const roleTab = e.target.closest("[data-role]");
   if (roleTab) { setRole(roleTab.dataset.role, true); return; }
 
@@ -1591,6 +1897,9 @@ app.addEventListener("click", (e) => {
   if (!act) return;
   const a = act.dataset.action;
   if (a === "copy-link") copyText(state.inviteResult?.link || "");
+  if (a === "copy-share") copyText(shareUrl());
+  if (a === "create-share") doShare();
+  if (a === "revoke-share") doUnshare();
   if (a === "copy-invite") copyText(`${location.origin}/#/join/${act.dataset.token}`);
   if (a === "accept-invite") doAcceptInvite(act.dataset.token);
   if (a === "export") doExport();

@@ -576,9 +576,34 @@ body p, body li{text-wrap: pretty}
 /* ── compass: four bearings, four hats ─────────────────── */
 .hero-art{justify-items:center}
 .cmp{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:330px}
-.compass-art{max-width:222px;margin:0 auto;display:block}
-.cmp-dot{fill:var(--line-mid);transition:r .35s ease,fill .35s ease}
-.cmp-dot.on{fill:var(--teal)}
+.compass-art{max-width:244px;margin:0 auto;display:block}
+.cmp-halo{fill:transparent;transition:r .3s ease,fill .3s ease}
+.cmp-halo.on.n{fill:var(--teal-soft)}
+.cmp-halo.on.e,.cmp-halo.on.w{fill:var(--amber-soft)}
+.cmp-halo.on.s{fill:var(--danger-soft)}
+.cmp-mark{cursor:pointer}
+.cmp-hit{fill:transparent}
+.cmp-mark:focus-visible .cmp-hit{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1}
+.cmp-letter{font:700 12.2px/1 inherit;fill:var(--muted);text-anchor:middle;
+  letter-spacing:.02em;transition:fill .3s ease;pointer-events:none;user-select:none}
+.cmp-mark:hover .cmp-letter{fill:var(--body-2)}
+.cmp-mark.n.on .cmp-letter{fill:var(--teal-ink)}
+.cmp-mark.e.on .cmp-letter,.cmp-mark.w.on .cmp-letter{fill:var(--amber)}
+.cmp-mark.s.on .cmp-letter{fill:var(--danger)}
+.cmp-mark.on .cmp-letter{font-weight:800}
+
+/* the direction the needle is on, above the line it explains */
+.cmp-head{display:flex;align-items:baseline;gap:7px;margin:0 0 7px;flex-wrap:wrap}
+.cmp-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;
+  border-radius:5px;background:var(--neutral-soft,#EEF1F5);color:var(--body-2);
+  font:800 9.6px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;transform:translateY(-1px)}
+.cmp-badge.n{background:var(--teal-soft);color:var(--teal-ink)}
+.cmp-badge.e,.cmp-badge.w{background:var(--amber-soft);color:var(--amber)}
+.cmp-badge.s{background:var(--danger-soft);color:var(--danger)}
+.cmp-dirlabel{font-size:11.4px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.cmp-sense{font-size:11px;font-weight:600;color:var(--muted)}
+.cmp-sense.e,.cmp-sense.w{color:var(--amber)}
+.cmp-sense.s{color:var(--danger)}
 /* the needle is turned with the SVG transform attribute from app.js (a CSS transform on an
    inner <g> is ignored by Chrome), so there is nothing to animate here */
 
@@ -603,6 +628,87 @@ body p, body li{text-wrap: pretty}
   color:var(--teal-ink);background:var(--teal-soft);border:1px solid var(--teal-line);
   border-radius:5px;padding:3px 6px;letter-spacing:.02em}
 .cmp-link:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* a control page: the guide is the product, the tick is the receipt */
+.guide{max-width:760px}
+.back{display:inline-block;margin-bottom:14px;font-size:12.4px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--teal-ink)}
+.g-top{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.guide h1{font-size:clamp(22px,2.6vw,29px);line-height:1.2;margin:6px 0 10px;letter-spacing:-.015em}
+.guide .lede{margin:0 0 6px}
+.guide p{color:var(--body-2);font-size:14.2px;line-height:1.62;margin:0 0 12px;max-width:64ch}
+.gh{font-size:10.6px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cap);
+  margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.tick.big{display:inline-flex;align-items:center;gap:7px;width:auto;height:auto;border-radius:999px;
+  padding:8px 14px;font:600 12.4px/1 inherit;color:var(--body-2);background:var(--panel);
+  border:1px solid var(--line-mid);cursor:pointer;white-space:nowrap}
+.tick.big.on{background:var(--teal-soft);border-color:var(--teal-line);color:var(--teal-ink)}
+.tick.big svg{opacity:.35}
+.tick.big.on svg{opacity:1}
+
+.opts{width:100%;border-collapse:collapse;font-size:13.2px;margin-bottom:6px}
+.opts th,.opts td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.opts thead th{font-size:9.8px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--cap);
+  border-bottom:1px solid var(--line-mid);padding-bottom:8px}
+.opts tbody th{font-weight:700;color:var(--ink);width:34%}
+.opts td{color:var(--muted);line-height:1.45}
+.opts tr:last-child th,.opts tr:last-child td{border-bottom:none}
+
+.q{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 14px;margin:0 0 10px}
+.q legend{display:flex;align-items:center;gap:9px;font-size:13.4px;font-weight:600;color:var(--ink);padding:0}
+.qn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:6px;
+  background:var(--soft);color:var(--muted);font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;flex:none}
+.qopts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.qopt{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line-mid);
+  border-radius:999px;font-size:12.4px;color:var(--body-2);cursor:pointer;background:var(--panel)}
+.qopt input{position:absolute;opacity:0;width:0;height:0}
+.qopt:hover{border-color:var(--teal-line);background:var(--teal-soft)}
+.qopt.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-ink);font-weight:600}
+
+.g-path{margin-top:14px;border:1px dashed var(--line-strong);border-radius:12px;padding:16px;background:var(--soft)}
+.g-path.on{border:1px solid var(--teal-line);border-left:3px solid var(--teal);background:var(--teal-soft)}
+.gp-kicker{font-size:9.8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:6px}
+.g-path h3{margin:0 0 6px;font-size:15.5px;color:var(--ink);letter-spacing:-.01em}
+.g-path p{margin:0;font-size:13.4px;line-height:1.55;color:var(--body-2)}
+.gp-empty{margin:0;font-size:12.8px;color:var(--muted)}
+.gp-next{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
+
+.tpl{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--panel)}
+.tpl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;
+  border-bottom:1px solid var(--line);background:var(--soft);font-size:12.4px}
+.tpl pre{margin:0;padding:12px;font:12.2px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:var(--body);white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+
+.pits{margin:0;padding-left:18px}
+.pits li{font-size:13.6px;line-height:1.55;color:var(--body-2);margin-bottom:7px}
+.guide-link{display:inline-block;margin-top:10px;font-size:11.8px;font-weight:700;color:var(--teal-ink);
+  text-decoration:none;letter-spacing:.01em}
+.guide-link:hover{text-decoration:underline}
+@media (max-width:600px){
+  .opts thead{display:none}
+  .opts,.opts tbody,.opts tr,.opts th,.opts td{display:block;width:auto}
+  .opts tr{border-bottom:1px solid var(--line);padding:4px 0}
+  .opts tbody th{width:auto;padding:8px 0 3px}
+  .opts td{padding:1px 0 3px}
+  .opts tr:last-child{border-bottom:none}
+  .opts td::before{content:attr(data-l);color:var(--cap);font-size:10px;text-transform:uppercase;letter-spacing:.07em;display:block}
+}
+
+/* the investor page: a checklist you read, not one you tick */
+.report-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.report-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:9px 12px;border-top:1px solid var(--line);font-size:13px}
+.report-list .cid{font:700 9.6px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cap);letter-spacing:.04em}
+.report-list .rt{color:var(--muted);line-height:1.35}
+.report-list .rs{font-size:11.4px;color:var(--cap);white-space:nowrap}
+.report-list li.on{background:var(--done-bg)}
+.report-list li.on .rt{color:var(--ink);font-weight:600}
+.report-list li.on .rs b{color:var(--teal);margin-right:3px}
+.report-list .dash{opacity:.5}
+@media (max-width:560px){
+  .report-list li{grid-template-columns:38px minmax(0,1fr);gap:8px}
+  .report-list .rs{grid-column:2;font-size:10.8px}
+}
 
 /* a control reached from the compass arrives highlighted */
 @keyframes flashring{0%{box-shadow:0 0 0 0 rgba(14,154,171,.55)}100%{box-shadow:0 0 0 14px rgba(14,154,171,0)}}

@@ -60,6 +60,14 @@ CREATE TABLE IF NOT EXISTS progress (
     updated_at TEXT NOT NULL,
     PRIMARY KEY (user_id, control_id)
 );
+CREATE TABLE IF NOT EXISTS shares (
+    token      TEXT PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    created_by INTEGER,
+    created_at TEXT NOT NULL,
+    revoked_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_shares_project ON shares(project_id);
 CREATE TABLE IF NOT EXISTS worksheets (
     project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
     control_id TEXT NOT NULL,
