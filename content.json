@@ -230,7 +230,7 @@
       "og_desc": "The 18 controls, decision tree and vendor stack for launching a Danish startup. Free, in English and Danish.",
       "offline_not_saved": "Offline — not saved",
       "maze_alt": "A maze: one route through, three dead ends",
-      "compass_set_hint": "Hover a letter to preview · click to set the course"
+      "compass_set_hint": "Hover to preview · click to set"
     },
     "da": {
       "brand": "Founderkompas",
@@ -462,7 +462,7 @@
       "og_desc": "De 18 kontroller, beslutningstræet og leverandøroversigten til at starte en dansk virksomhed. Gratis, på dansk og engelsk.",
       "offline_not_saved": "Offline — ikke gemt",
       "maze_alt": "En labyrint: én rute igennem, tre blindgyder",
-      "compass_set_hint": "Hold musen over et bogstav · klik for at sætte kursen"
+      "compass_set_hint": "Hold over for at se · klik for at sætte"
     }
   },
   "groups": [
