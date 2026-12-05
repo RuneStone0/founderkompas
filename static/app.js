@@ -486,7 +486,6 @@ function footer() {
     <span class="foot-links">
       ${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener">${t("footer_github")}</a>` : ""}
       ${state.user ? "" : `<a class="foot-signin" href="#/login">${t("nav_login")}</a>`}
-      <a href="#/privacy">${t("privacy_title")}</a>
       <button class="linkish" data-action="feedback">${t("footer_feedback")}</button>
       <span>${t("brand")} · © ${new Date().getFullYear()}</span>
     </span>
@@ -891,21 +890,6 @@ function pageNotFound() {
       <h1>${t("nf_title")}</h1>
       <p class="lede">${t("nf_sub")}</p>
       <a class="btn btn-primary" href="#/">${t("nf_cta")} →</a>
-    </section>
-  </main>`;
-}
-
-function pagePrivacy() {
-  const items = ["a", "b", "c", "d", "e"]
-    .map((k) => `<li>${t("privacy_" + k)}</li>`).join("");
-  return `<main class="wrap">
-    <section class="section" style="padding-top:40px;max-width:720px">
-      <h1>${t("privacy_title")}</h1>
-      <p class="lede">${t("privacy_lede")}</p>
-      <ul class="priv">${items}</ul>
-      <p class="priv-contact">${t("privacy_contact")}
-        <a href="mailto:rtk@rtk-cv.dk">rtk@rtk-cv.dk</a></p>
-      <p class="priv-fine">${t("privacy_legal")}</p>
     </section>
   </main>`;
 }
@@ -1560,13 +1544,12 @@ function render() {
     signup: () => pageAuth("signup"),
     account: pageAccount,
     project: pageProject,
-    privacy: pagePrivacy,
   };
   const titles = {
     home: `${t("brand")} — ${t("title_home")}`,
     controls: t("nav_controls"), vendors: t("nav_vendors"), entity: t("nav_entity"),
     login: t("auth_signin"), signup: t("auth_signup"), account: t("account_title"),
-    privacy: t("privacy_title"), notfound: t("nf_title"),
+    notfound: t("nf_title"),
     project: t("project_title"),
   };
   const controlId = r.startsWith("control/") ? r.slice(8) : null;
