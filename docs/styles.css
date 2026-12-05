@@ -694,6 +694,17 @@ body p, body li{text-wrap: pretty}
   .opts td::before{content:attr(data-l);color:var(--cap);font-size:10px;text-transform:uppercase;letter-spacing:.07em;display:block}
 }
 
+/* the shortlist under a control: a few rows, no cards, no ranking theatre */
+.vmini{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vmini-row{display:block;background:var(--panel);padding:11px 13px;text-decoration:none}
+.vmini-row:hover{background:var(--soft)}
+.vn{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.vw{display:block;font-size:12.4px;line-height:1.5;color:var(--muted)}
+.vmore{margin:10px 0 0;font-size:12.4px}
+.vmore a{color:var(--teal-ink);font-weight:600;text-decoration:none}
+.vmore a:hover{text-decoration:underline}
+.vfeedback{margin:10px 0 0;font-size:12.6px;color:var(--muted)}
+
 /* the investor page: a checklist you read, not one you tick */
 .report-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .report-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;

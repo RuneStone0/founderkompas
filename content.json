@@ -219,7 +219,12 @@
       "guide_template": "Template",
       "guide_copy": "Copy",
       "guide_mistakes": "The two mistakes people make",
-      "guide_missing": "The in-depth guide for this control is still being written."
+      "guide_missing": "The in-depth guide for this control is still being written.",
+      "guide_tools": "Who can do this",
+      "vendors_all": "The full list",
+      "vendors_free": "Nobody on this list pays us.",
+      "vendors_disclosure_none": "Nothing on this page pays us: no affiliate links, no sponsorship, no referral fees. The order is our own, and if that ever changes the card will say so.",
+      "vendors_no_reviews": "No founder reviews yet — these are our picks, not a consensus."
     },
     "da": {
       "brand": "Founderkompas",
@@ -440,7 +445,12 @@
       "guide_template": "Skabelon",
       "guide_copy": "Kopiér",
       "guide_mistakes": "De to fejl folk laver",
-      "guide_missing": "Den dybdegående guide til denne kontrol er stadig under udarbejdelse."
+      "guide_missing": "Den dybdegående guide til denne kontrol er stadig under udarbejdelse.",
+      "guide_tools": "Hvem kan gøre det",
+      "vendors_all": "Hele listen",
+      "vendors_free": "Ingen på listen betaler os.",
+      "vendors_disclosure_none": "Intet på denne side betaler os: ingen affiliate-links, ingen sponsorater, ingen henvisningshonorarer. Rækkefølgen er vores egen, og hvis det ændrer sig, står det på kortet.",
+      "vendors_no_reviews": "Ingen anmeldelser fra founders endnu — det er vores valg, ikke en konsensus."
     }
   },
   "groups": [

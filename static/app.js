@@ -468,7 +468,7 @@ function header() {
     : `<a class="btn btn-ghost btn-sm" href="#/login">${t("nav_login")}</a><a class="btn btn-primary btn-sm" href="#/signup">${t("nav_signup")}</a>`;
   return `<header class="topbar"><div class="wrap">
     <a class="brand" href="#/">${mark}<span>${t("brand")}</span></a>
-    <nav class="main">${link("controls", "nav_controls", "controls")}${link("vendors", "nav_vendors", "vendors")}${link("entity", "nav_entity", "entity")}</nav>
+    <nav class="main">${link("controls", "nav_controls", "controls")}${link("entity", "nav_entity", "entity")}</nav>
     <div class="spacer"></div>
     ${state.demo ? `<span class="pill" title="No backend — data stays in this browser">Demo</span>` : ""}
     <div class="lang" role="group" aria-label="Language">
@@ -1048,6 +1048,7 @@ function pageControls() {
 }
 
 function pageVendors() {
+  const anyAff = state.content.vendors.some((v) => v.affiliate);
   const cats = ["all", ...new Set(state.content.vendors.map((v) => v.cat))];
   const chips = cats
     .map((c) => `<button class="chip ${state.cat === c ? "on" : ""}" data-cat="${c}" aria-pressed="${state.cat === c}">${c === "all" ? (state.lang === "da" ? "Alle" : "All") : CAT[c][state.lang]}</button>`)
@@ -1068,7 +1069,7 @@ function pageVendors() {
         </div>
         <p class="vwhy">${esc(x.why)}</p>
         <p class="vnote">${esc(x.note)}</p>
-        <a class="vlink" href="${esc(href)}" target="_blank" rel="noopener sponsored">${t("vendors_visit")} →</a>
+        <a class="vlink" href="${esc(href)}" target="_blank" rel="${v.affiliate ? "noopener sponsored" : "noopener"}">${t("vendors_visit")} →</a>
       </article>`;
     })
     .join("");
@@ -1077,7 +1078,9 @@ function pageVendors() {
     <section class="section" style="padding-top:34px">
       <h1>${t("vendors_title")}</h1>
       <p class="lede">${t("vendors_sub")}</p>
-      <div class="notice">${t("vendors_disclosure")}</div>
+      <div class="notice">${anyAff ? t("vendors_disclosure") : t("vendors_disclosure_none")}</div>
+      <p class="vfeedback">${t("vendors_no_reviews")}
+        <button class="linkish" data-action="feedback">${t("footer_feedback")}</button></p>
       <div class="chips">${chips}</div>
       <div class="vgrid">${cards}</div>
     </section>
@@ -1282,6 +1285,31 @@ function pagePublic() {
   </section></main>`;
 }
 
+/* Vendors are context for a control, not a destination. The same shortlist shows up on the
+   control where the choice actually has to be made, and the full list is one click away. */
+const VENDOR_FOR = {
+  banking: ["FK-7"],
+  payments: ["FK-9"],
+  accounting: ["FK-15"],
+  legal: ["FK-1", "FK-4", "FK-6"],
+  insurance: ["FK-13"],
+};
+
+function vendorSection(controlId) {
+  const cats = Object.keys(VENDOR_FOR).filter((k) => VENDOR_FOR[k].includes(controlId));
+  const vs = state.content.vendors.filter((v) => cats.includes(v.cat));
+  if (!vs.length) return "";
+  return `<h2 class="gh">${t("guide_tools")}</h2>
+    <div class="vmini">${vs.map((v) => {
+      const x = v[state.lang];
+      const href = v.affiliate && v.ref ? v.ref : v.url;
+      return `<a class="vmini-row" href="${esc(href)}" target="_blank" rel="${v.affiliate ? "noopener sponsored" : "noopener"}">
+        <span class="vn">${esc(x.name)}${v.affiliate ? ` <span class="badge-aff">${t("vendors_affiliate")}</span>` : ""}</span>
+        <span class="vw">${esc(x.why)}</span></a>`;
+    }).join("")}</div>
+    <p class="vmore"><a href="#/vendors">${t("vendors_all")} →</a> <span class="hint">${t("vendors_free")}</span></p>`;
+}
+
 /* Majority vote across the questions. Ties go to whichever path was named by the earliest
    question — the first question is the one that frames the decision, the later ones qualify it. */
 function pathHtml(g, answers) {
@@ -1371,6 +1399,8 @@ function pageControl(id) {
 
     <h2 class="gh">${t("guide_mistakes")}</h2>
     <ul class="pits">${(g.pitfalls || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+
+    ${vendorSection(c.id)}
   </section></main>`;
 }
 
