@@ -585,18 +585,18 @@ function compassArt(bearing) {
   return `<svg viewBox="0 0 260 260" class="compass-art" role="img" aria-label="${esc(t("compass_alt"))}">
     <defs>
       <radialGradient id="cmp-g-n" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
-        <stop offset="0" style="stop-color:var(--teal-soft);stop-opacity:0"/>
-        <stop offset=".55" style="stop-color:var(--teal-soft);stop-opacity:.45"/>
+        <stop offset="0" style="stop-color:var(--teal-soft);stop-opacity:.18"/>
+        <stop offset=".55" style="stop-color:var(--teal-soft);stop-opacity:.5"/>
         <stop offset="1" style="stop-color:var(--teal-soft);stop-opacity:1"/>
       </radialGradient>
       <radialGradient id="cmp-g-ew" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
-        <stop offset="0" style="stop-color:var(--amber-soft);stop-opacity:0"/>
-        <stop offset=".55" style="stop-color:var(--amber-soft);stop-opacity:.45"/>
+        <stop offset="0" style="stop-color:var(--amber-soft);stop-opacity:.18"/>
+        <stop offset=".55" style="stop-color:var(--amber-soft);stop-opacity:.5"/>
         <stop offset="1" style="stop-color:var(--amber-soft);stop-opacity:1"/>
       </radialGradient>
       <radialGradient id="cmp-g-s" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
-        <stop offset="0" style="stop-color:var(--danger-soft);stop-opacity:0"/>
-        <stop offset=".55" style="stop-color:var(--danger-soft);stop-opacity:.45"/>
+        <stop offset="0" style="stop-color:var(--danger-soft);stop-opacity:.18"/>
+        <stop offset=".55" style="stop-color:var(--danger-soft);stop-opacity:.5"/>
         <stop offset="1" style="stop-color:var(--danger-soft);stop-opacity:1"/>
       </radialGradient>
     </defs>
