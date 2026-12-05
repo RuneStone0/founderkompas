@@ -41,7 +41,8 @@ const state = {
   seatDirs: {},
   dirPinned: null,
   rolePicked: false,
-  dirTouched: (typeof localStorage !== "undefined" && localStorage.getItem("sc_dir_touched") === "1"),
+  dirTouched: false,                       // this visit: has a course been chosen by hand?
+  hintHidden: (typeof localStorage !== "undefined" && localStorage.getItem("sc_hint_hidden") === "1"),
   focus: "",
   error: "",
   saved: false,
@@ -631,7 +632,7 @@ function heroCompass() {
   const bearing = dirs.length ? dirs[state.dir].bearing : 0;
   return `<div class="cmp invite">
     ${compassArt(bearing)}
-    <div class="cmp-sethint${state.dirTouched ? " off" : ""}">${t("compass_set_hint")}</div>
+    <div class="cmp-sethint${state.hintHidden ? " off" : ""}">${t("compass_set_hint")}</div>
     <div class="cmp-hint">${t("compass_role_hint")}</div>
     <div class="cmp-tabs" role="tablist" aria-label="${esc(t("compass_role_hint"))}">
       ${roles.map((x, k) => `<button class="cmp-tab ${k === state.role ? "on" : ""}" data-role="${x.id}"
@@ -724,7 +725,12 @@ function setDir(k, fromUser, preview) {
   state.dir = ((k % dirs.length) + dirs.length) % dirs.length;
   // a hover only previews: the pinned course is what the dial falls back to when the pointer leaves
   if (!preview) state.dirPinned = state.dir;
-  if (fromUser) { stopRoles(); state.dirTouched = true; localStorage.setItem("sc_dir_touched", "1"); }
+  if (fromUser) {
+    stopRoles();
+    state.dirTouched = true;                 // stops the carousel for the rest of the visit
+    state.hintHidden = true;                 // the hint has done its job, and stays gone
+    localStorage.setItem("sc_hint_hidden", "1");
+  }
   turnNeedle(dirs[state.dir].bearing);
   dirs.forEach((d, i) => {
     const on = i === state.dir;
@@ -746,13 +752,13 @@ function previewDir(id) {
   if (i < 0) return;
   state.dirPreview = i;
   setDir(i, false, true);
-  document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.toggle("hov", m.dataset.dir === id));
+  document.querySelectorAll("[data-dir]").forEach((m) => m.classList.toggle("hov", m.dataset.dir === id));
 }
 
 function clearPreview() {
   if (state.dirPreview === null || state.dirPreview === undefined) return;
   state.dirPreview = null;
-  document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.remove("hov"));
+  document.querySelectorAll("[data-dir]").forEach((m) => m.classList.remove("hov"));
   setDir(state.dirPinned ?? state.dir, false, true);
   const panel = document.getElementById("cmp-panel");
   if (panel) panel.innerHTML = compassPanel(state.content.roles[state.role] || state.content.roles[0]);
@@ -2035,7 +2041,7 @@ app.addEventListener("click", (e) => {
   if (dirHit) {
     const i = (state.content.dirs || []).findIndex((d) => d.id === dirHit.dataset.dir);
     state.dirPreview = null;
-    document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.remove("hov"));
+    document.querySelectorAll("[data-dir]").forEach((m) => m.classList.remove("hov"));
     if (i >= 0) setDir(i, true);
     const hint = document.querySelector(".cmp-sethint");
     if (hint) hint.classList.add("off");

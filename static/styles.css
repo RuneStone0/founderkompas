@@ -585,7 +585,7 @@ body p, body li{text-wrap: pretty}
 /* The 90° band that owns each direction: invisible, but the whole sector is a target and a
    preview surface, so the dial does not require lining up a 34px dot. */
 .cmp-wedge{fill:transparent;pointer-events:all;cursor:pointer;transition:fill .15s ease,fill-opacity .15s ease}
-.cmp-wedge:hover,.cmp-wedge:focus-visible{fill:var(--soft);fill-opacity:.55}
+.cmp-wedge:hover,.cmp-wedge:focus-visible,.cmp-wedge.hov{fill:var(--soft);fill-opacity:.55}
 .cmp-sethint{margin-top:10px;font-size:10.4px;font-weight:600;letter-spacing:.02em;color:var(--cap);
   text-align:center;transition:opacity .3s ease}
 .cmp-sethint.off{opacity:0}
