@@ -590,8 +590,8 @@ body p, body li{text-wrap: pretty}
 .cmp-mark:hover .cmp-halo:not(.on),.cmp-mark:focus-visible .cmp-halo:not(.on){fill:var(--soft)}
 .cmp-mark:active .cmp-halo{fill:var(--teal-soft)}
 /* one slow breath on arrival: the dial is a thing you can turn, not a logo */
-@keyframes cmp-pulse{0%,100%{opacity:.18}50%{opacity:.85}}
-.cmp.invite .cmp-halo{fill:var(--soft);animation:cmp-pulse 1.9s ease-in-out 2}
+@keyframes cmp-pulse{0%,100%{opacity:0;fill:var(--soft)}50%{opacity:.9;fill:var(--soft)}}
+.cmp.invite .cmp-halo:not(.on){animation:cmp-pulse 1.9s ease-in-out 2}
 @media (prefers-reduced-motion: reduce){.cmp.invite .cmp-halo{animation:none}}
 .cmp-mark.n.on .cmp-letter{fill:var(--teal-ink)}
 .cmp-mark.e.on .cmp-letter,.cmp-mark.w.on .cmp-letter{fill:var(--amber)}
