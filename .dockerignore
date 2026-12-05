@@ -1,0 +1,9 @@
+data.db
+data.db-*
+__pycache__/
+*.pyc
+preview.html
+tools/
+README.md
+server.log
+.git

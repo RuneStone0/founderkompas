@@ -1,0 +1,1218 @@
+{
+  "ui": {
+    "en": {
+      "brand": "Founderkompas",
+      "nav_controls": "Controls",
+      "nav_vendors": "Vendors",
+      "nav_entity": "Entity",
+      "nav_login": "Sign in",
+      "nav_signup": "Create account",
+      "nav_logout": "Sign out",
+      "hero_kicker": "Founderkompas · Denmark",
+      "hero_title": "Most startups die from decisions nobody warned them about.",
+      "hero_sub": "Not from a bad idea. From a company formed too early, code nobody owns, a contract signed before anyone read the liability clause. Founderkompas is the checklist, the step-by-step guide and the templates that walk a Danish team past the dead ends.",
+      "hero_cta": "Start the checklist",
+      "hero_cta2": "See the decision tree",
+      "hero_note": "100% free · English and Danish · no card",
+      "stat_controls": "controls",
+      "stat_groups": "stages",
+      "stat_cost": "to start",
+      "how_title": "How it works",
+      "how_sub": "Three stages, five gates, eighteen controls. You move forward when the evidence exists, not when the calendar says so.",
+      "step1": "Pick the stage you are in",
+      "step1d": "Idea, first revenue, or first hires. Each stage has its own controls and its own failure modes.",
+      "step2": "Run the evidence test",
+      "step2d": "Every control is pass or fail. No partial credit, no \"mostly done\". If you cannot show the artefact, it is not done.",
+      "step3": "Fix the cheapest blocker first",
+      "step3d": "The site shows the next control that matters, not the list of everything. One at a time.",
+      "step4": "Do the expensive things once",
+      "step4d": "Entity, contracts, insurance: decided once, with the actual cost in front of you, instead of three times in a panic.",
+      "step5": "Keep the record",
+      "step5d": "Progress is stored per account and exportable, so a co-founder, an advisor or an investor sees the same picture you do.",
+      "progress_title": "Your progress",
+      "progress_signed_out": "Sign in to keep your progress across devices.",
+      "progress_passed": "passing",
+      "progress_next": "Next control",
+      "progress_intent": "Why it matters",
+      "progress_evidence": "Evidence required",
+      "progress_dk": "Denmark",
+      "progress_mark": "Mark as passing",
+      "progress_done": "Passing",
+      "progress_all": "All controls passing. Re-audit quarterly.",
+      "vendors_title": "The stack",
+      "vendors_sub": "What Danish founders actually use to get from zero to first invoice. We list what we would use ourselves.",
+      "vendors_disclosure": "Disclosure: some links are affiliate links. They never change the order of this list, they cost you nothing, and each one is labelled.",
+      "vendors_visit": "Visit",
+      "vendors_affiliate": "Affiliate",
+      "entity_title": "ENK, I/S or ApS?",
+      "entity_sub": "The cheapest form is not the best form. It depends on one thing: who carries the liability.",
+      "entity_triggers": "Convert the week that…",
+      "auth_signin": "Sign in",
+      "auth_signup": "Create your account",
+      "auth_email": "Email",
+      "auth_password": "Password",
+      "auth_org": "Startup name",
+      "auth_submit_signin": "Sign in",
+      "auth_submit_signup": "Create account",
+      "auth_switch_signin": "Already have an account? Sign in",
+      "auth_switch_signup": "No account yet? Create one",
+      "auth_error": "That did not work. Check the email and the password.",
+      "account_title": "Account",
+      "account_org": "Startup name",
+      "account_lang": "Language",
+      "account_save": "Save",
+      "account_saved": "Saved.",
+      "account_export": "Export my data",
+      "account_delete": "Delete account",
+      "account_delete_confirm": "Delete this account and all progress? This cannot be undone.",
+      "footer": "Founderkompas is an educational framework, not legal or tax advice.",
+      "lang": "DA",
+      "auth_demo_hint": "Demo deployment — sign in with",
+      "feedback_open": "Feedback",
+      "feedback_title": "Send feedback",
+      "feedback_sub": "Wrong price, dead link, or a control that is missing? Write to us — it goes straight to the people maintaining this list.",
+      "feedback_placeholder": "What should change?",
+      "feedback_email": "Your email (optional, so we can reply)",
+      "feedback_send": "Send",
+      "feedback_sending": "Sending…",
+      "feedback_thanks": "Thanks — your feedback is on its way.",
+      "feedback_stored": "Saved. Email is not configured here, so it stays in the database.",
+      "feedback_failed": "Could not send just now. Try again in a minute.",
+      "feedback_need_text": "Write a few words first.",
+      "feedback_close": "Close",
+      "table_sort": "Sort by",
+      "footer_github": "Open source on GitHub",
+      "footer_feedback": "Send feedback",
+      "hero_tagline": "Building a startup is difficult enough as it is. We hope to make the process easier.",
+      "who_title": "Who this is for",
+      "who_sub": "Two or three people, an idea you believe in, and no lawyer on speed dial. You do not need a business degree — you need to know which decisions are expensive to undo.",
+      "offer_title": "Three things you get",
+      "offer_sub": "The same three artefacts a good advisor would hand you in the first week.",
+      "offer1_t": "A checklist that passes or fails",
+      "offer1_d": "18 controls in three stages. Each one has an evidence test: not \"do you have a contract\" but \"can you show the signed PDF to a buyer\". Done means done.",
+      "offer1_cta": "Open the checklist",
+      "offer2_t": "A guide in the right order",
+      "offer2_d": "Evidence before money, money before structure, structure before scale. The order is the advice: forming a company is step four, not step one.",
+      "offer2_cta": "Read the stages",
+      "offer3_t": "Templates and a vendor stack",
+      "offer3_d": "Entity comparison with real Danish numbers, and the bank, payment, accounting, legal and insurance vendors that get a team from first invoice to first year.",
+      "offer3_cta": "Compare entities",
+      "tree_title": "The decision tree",
+      "tree_sub": "Every startup walks the same forks, in some order: does anyone pay, is the ownership written down, and can you afford to be wrong while you find out. Every branch here has cost someone their company.",
+      "tree_safe": "Keeps options open",
+      "tree_dead": "Dead end",
+      "tree_decision": "Decision",
+      "tree_root": "Start",
+      "tree_cta": "Open the matching controls",
+      "mistakes_title": "The five that catch almost everyone",
+      "mistakes_sub": "Each of these is cheap to avoid while you are still three people and a laptop, and expensive after the first customer.",
+      "mistake1": "Incorporating before anyone has paid you. 20.000 DKK of capital, an annual report and 670 DKK of fees, for a company with no revenue.",
+      "mistake2": "Code written by a contractor or a former employer, with nothing assigned in writing. Due diligence ends the deal, not the argument.",
+      "mistake3": "An I/S with no partnership agreement. Unlimited, joint and several liability means one partner's debt is everybody's debt.",
+      "mistake4": "Treating Wise as a NemKonto. It is an e-money account; Danish VAT refunds need a Danish bank account behind the CVR.",
+      "mistake5": "Signing the first big customer's terms unread. Unlimited liability, no DPA, payment at 90 days — accepted once, it becomes your standard.",
+      "maze_title": "Every maze has a route through it",
+      "maze_sub": "The walls never move. What changes is whether anyone tells you where they are — and three of these are the ones that end most Danish startups before the first customer.",
+      "maze_caption": "One route, three dead ends. The tree below is the same maze drawn as decisions.",
+      "compass_alt": "Compass: N is your north star, E is expenses, S is sunk cost, W is a wrong turn.",
+      "title_home": "fewer dead ends on the way to your first customer",
+      "nf_title": "That page does not exist",
+      "nf_sub": "The link is broken or the page moved. Start from the checklist, or from the top.",
+      "nf_cta": "Back to the start",
+      "privacy_title": "Privacy",
+      "privacy_lede": "Founderkompas stores the minimum needed to run the checklist. No analytics, no advertising, no third-party scripts.",
+      "privacy_a": "Your email and a salted password hash (PBKDF2-SHA256). The password itself is never stored.",
+      "privacy_b": "Which controls you have ticked, and when. That is the product.",
+      "privacy_c": "Feedback you send: the message, the page it came from and the email address you optionally leave.",
+      "privacy_d": "One cookie: a signed session cookie that remembers you are signed in. No tracking cookies.",
+      "privacy_e": "Data sits in a SQLite database on a server we operate. Deleting your account removes your progress with it.",
+      "privacy_contact": "Questions about your data, or a deletion you cannot do yourself:",
+      "privacy_legal": "This page describes what the software does. It is not a substitute for your own records if you run a modified copy.",
+      "auth_signup_sub": "Free, no card. Email and password now — you name the project on the next screen.",
+      "board_title": "All 18 controls",
+      "board_sub": "No account, no email. Every control and its evidence test is readable right now — an account only adds remembering which ones you passed.",
+      "board_cta": "Open the checklist with the evidence tests",
+      "compass_points": [
+        {
+          "k": "N",
+          "w": "North star",
+          "g": "where you are going"
+        },
+        {
+          "k": "E",
+          "w": "Expenses",
+          "g": "what runs out first"
+        },
+        {
+          "k": "S",
+          "w": "Sunk cost",
+          "g": "what you keep paying for"
+        },
+        {
+          "k": "W",
+          "w": "Wrong turn",
+          "g": "the road that looked right"
+        }
+      ],
+      "auth_error_signup": "That did not work. The password needs at least 8 characters.",
+      "project_kicker": "One last thing",
+      "project_title": "What is your project called?",
+      "project_sub": "It sits at the top of every page and is what your team will see. You can rename it whenever you like.",
+      "project_label": "Project name",
+      "project_ph": "e.g. Bluebird",
+      "project_cta": "Save and start",
+      "account_project": "Project",
+      "account_project_sub": "Everyone on the project sees this name.",
+      "account_members": "People on this project",
+      "account_members_sub": "Everyone you add is an admin — same rights as you, not a viewer.",
+      "account_invite": "Invite someone",
+      "account_invite_ph": "name@company.dk",
+      "account_invite_btn": "Send invite",
+      "account_invite_added": "added — they can sign in with that address now.",
+      "account_invite_link": "Invite link — send it yourself:",
+      "account_invite_emailed": "Invitation emailed.",
+      "account_copy": "Copy link",
+      "account_copied": "Copied",
+      "account_pending": "Invites waiting to be accepted",
+      "admin_badge": "admin",
+      "join_title": "You have been invited",
+      "join_sub": "You have been added to",
+      "join_rights": "You get the same rights as everyone else on the project.",
+      "join_cta": "Join the project",
+      "join_signin": "Sign in — or create an account — to join",
+      "join_invalid": "This invite link is no longer valid.",
+      "account_you": "you",
+      "invite_failed": "Could not send that invite.",
+      "already_member": "That person is already on this project.",
+      "bad_email": "That does not look like an email address.",
+      "tree_caption": "The drawing stops here on purpose. Every answer you take opens two new questions, and nobody ever reaches the last branch.",
+      "static_hint": "Static demo — the account lives in this browser only. Clearing site data deletes it.",
+      "invite_local_only": "This is a browser-only build: the link only works in this browser and no email is sent.",
+      "feedback_stored_local": "Saved. This build has no server, so the note stays in this browser."
+    },
+    "da": {
+      "brand": "Founderkompas",
+      "nav_controls": "Kontroller",
+      "nav_vendors": "Leverandører",
+      "nav_entity": "Selskabsform",
+      "nav_login": "Log ind",
+      "nav_signup": "Opret konto",
+      "nav_logout": "Log ud",
+      "hero_kicker": "Founderkompas · Danmark",
+      "hero_title": "De fleste startups dør af beslutninger, ingen advarede dem om.",
+      "hero_sub": "Ikke af en dårlig idé. Men af et selskab stiftet for tidligt, kode ingen ejer, en kontrakt underskrevet før nogen læste ansvarsklausulen. Founderkompas er tjeklisten, trin-for-trin-guiden og skabelonerne, der leder et dansk team uden om blindgyderne.",
+      "hero_cta": "Start tjeklisten",
+      "hero_cta2": "Se beslutningstræet",
+      "hero_note": "100% gratis · engelsk og dansk · intet kort",
+      "stat_controls": "kontroller",
+      "stat_groups": "faser",
+      "stat_cost": "at starte",
+      "how_title": "Rækkefølgen",
+      "how_sub": "Tre faser, fem gates, atten kontroller. I rykker frem, når evidensen findes — ikke når kalenderen siger det.",
+      "step1": "Vælg den fase, I er i",
+      "step1d": "Idé, første omsætning eller første ansatte. Hver fase har sine egne kontroller og sine egne måder at fejle på.",
+      "step2": "Kør evidensprøven",
+      "step2d": "Hver kontrol er bestået eller ikke bestået. Ingen delvis credit, ingen \"næsten færdig\". Kan I ikke vise artefaktet, er den ikke i hus.",
+      "step3": "Løs den billigste blokering først",
+      "step3d": "Siden viser den næste kontrol, der betyder noget — ikke hele listen. Én ad gangen.",
+      "step4": "Gør de dyre ting én gang",
+      "step4d": "Selskabsform, kontrakter, forsikring: besluttet én gang, med den faktiske pris foran jer, i stedet for tre gange i panik.",
+      "step5": "Bevar dokumentationen",
+      "step5d": "Fremdriften gemmes pr. konto og kan eksporteres, så en medstifter, rådgiver eller investor ser samme billede som jer.",
+      "progress_title": "Jeres fremgang",
+      "progress_signed_out": "Log ind for at gemme fremgang på tværs af enheder.",
+      "progress_passed": "klaret",
+      "progress_next": "Næste kontrol",
+      "progress_intent": "Hvorfor det betyder noget",
+      "progress_evidence": "Påkrævet bevis",
+      "progress_dk": "Danmark",
+      "progress_mark": "Marker som klaret",
+      "progress_done": "Klaret",
+      "progress_all": "Alle kontroller er klaret. Revider hvert kvartal.",
+      "vendors_title": "Stacken",
+      "vendors_sub": "Det danske founders faktisk bruger fra nul til første faktura. Vi lister det, vi selv ville bruge.",
+      "vendors_disclosure": "Oplysning: nogle links er affiliate-links. De ændrer aldrig rækkefølgen, de koster jer intet, og hvert enkelt er markeret.",
+      "vendors_visit": "Besøg",
+      "vendors_affiliate": "Affiliate",
+      "entity_title": "ENK, I/S eller ApS?",
+      "entity_sub": "Den billigste form er ikke den bedste. Det afhænger af én ting: hvem bærer ansvaret.",
+      "entity_triggers": "Skift selskabsform den uge, hvor…",
+      "auth_signin": "Log ind",
+      "auth_signup": "Opret jeres konto",
+      "auth_email": "E-mail",
+      "auth_password": "Adgangskode",
+      "auth_org": "Startup-navn",
+      "auth_submit_signin": "Log ind",
+      "auth_submit_signup": "Opret konto",
+      "auth_switch_signin": "Har I allerede en konto? Log ind",
+      "auth_switch_signup": "Ingen konto? Opret en",
+      "auth_error": "Det virkede ikke. Tjek e-mail og adgangskode.",
+      "account_title": "Konto",
+      "account_org": "Startup-navn",
+      "account_lang": "Sprog",
+      "account_save": "Gem",
+      "account_saved": "Gemt.",
+      "account_export": "Eksportér mine data",
+      "account_delete": "Slet konto",
+      "account_delete_confirm": "Slet denne konto og al fremgang? Det kan ikke fortrydes.",
+      "footer": "Founderkompas er et læringsrammeværk, ikke juridisk eller skattemæssig rådgivning.",
+      "lang": "EN",
+      "auth_demo_hint": "Demoopsætning — log ind med",
+      "feedback_open": "Feedback",
+      "feedback_title": "Send feedback",
+      "feedback_sub": "Forkert pris, dødt link eller en kontrol der mangler? Skriv til os — det går direkte til dem, der vedligeholder listen.",
+      "feedback_placeholder": "Hvad skal ændres?",
+      "feedback_email": "Din e-mail (valgfri, så vi kan svare)",
+      "feedback_send": "Send",
+      "feedback_sending": "Sender…",
+      "feedback_thanks": "Tak — din feedback er sendt.",
+      "feedback_stored": "Gemt. E-mail er ikke sat op her, så den bliver i databasen.",
+      "feedback_failed": "Kunne ikke sende lige nu. Prøv igen om et øjeblik.",
+      "feedback_need_text": "Skriv først et par ord.",
+      "feedback_close": "Luk",
+      "table_sort": "Sortér efter",
+      "footer_github": "Open source på GitHub",
+      "footer_feedback": "Send feedback",
+      "hero_tagline": "Det er svært nok at bygge en startup i forvejen. Vi håber at gøre processen lettere.",
+      "who_title": "Hvem er det til",
+      "who_sub": "To eller tre personer, en idé I tror på, og ingen advokat på speed dial. I har ikke brug for en business-uddannelse — I har brug for at vide, hvilke beslutninger der er dyre at fortryde.",
+      "offer_title": "Tre ting I får",
+      "offer_sub": "De samme tre ting, en god rådgiver ville give jer i den første uge.",
+      "offer1_t": "En tjekliste med bestået eller ikke bestået",
+      "offer1_d": "18 kontroller i tre faser. Hver har en evidensprøve: ikke \"har I en kontrakt\", men \"kan I vise den underskrevne PDF til en køber\". Bestået er bestået.",
+      "offer1_cta": "Åbn tjeklisten",
+      "offer2_t": "En guide i den rigtige rækkefølge",
+      "offer2_d": "Evidens før penge, penge før struktur, struktur før skala. Rækkefølgen er rådet: at stifte selskab er trin fire, ikke trin et.",
+      "offer2_cta": "Læs faserne",
+      "offer3_t": "Skabeloner og en leverandørstak",
+      "offer3_d": "Sammenligning af selskabsformer med rigtige danske tal, og de banker, betalings-, bogholderi-, jura- og forsikringsleverandører, der får et team fra første faktura til første år.",
+      "offer3_cta": "Sammenlign selskaber",
+      "tree_title": "Beslutningstræet",
+      "tree_sub": "Alle startups går gennem de samme skilleveje, i en eller anden rækkefølge: betaler nogen, er ejerskabet skrevet ned, og har I råd til at tage fejl, mens I finder ud af det. Hver gren her har kostet nogen deres selskab.",
+      "tree_safe": "Holder mulighederne åbne",
+      "tree_dead": "Blindgyde",
+      "tree_decision": "Beslutning",
+      "tree_root": "Start",
+      "tree_cta": "Åbn de tilhørende kontroller",
+      "mistakes_title": "De fem, der fanger næsten alle",
+      "mistakes_sub": "Hver af dem er billig at undgå, mens I stadig er tre personer og en laptop — og dyr efter den første kunde.",
+      "mistake1": "At stifte selskab før nogen har betalt. 20.000 kr. i kapital, årsrapport og 670 kr. i gebyr for et selskab uden omsætning.",
+      "mistake2": "Kode skrevet af en freelancer eller en tidligere arbejdsgiver, uden noget overdraget skriftligt. Due diligence stopper handlen, ikke diskussionen.",
+      "mistake3": "Et I/S uden interessentskabskontrakt. Ubegrænset, solidarisk hæftelse betyder, at én partners gæld er alles gæld.",
+      "mistake4": "At behandle Wise som NemKonto. Det er en e-pengekonto; dansk momsrefusion kræver en dansk bankkonto bag CVR-nummeret.",
+      "mistake5": "At underskrive den første store kundes vilkår ulæst. Ubegrænset ansvar, ingen databehandleraftale, betaling efter 90 dage — accepteret én gang bliver det jeres standard.",
+      "maze_title": "Enhver labyrint har en vej igennem",
+      "maze_sub": "Væggene flytter sig aldrig. Det, der ændrer sig, er, om nogen fortæller dig, hvor de er — og tre af dem er dem, der stopper de fleste danske startups før den første kunde.",
+      "maze_caption": "Én rute, tre blindgyder. Træet nedenfor er samme labyrint, tegnet som beslutninger.",
+      "compass_alt": "Kompas: N er nordstjernen, Ø er økonomien, S er sunk cost, V er et vildspor.",
+      "title_home": "færre blindgyder på vejen til den første kunde",
+      "nf_title": "Den side findes ikke",
+      "nf_sub": "Linket er brudt, eller siden er flyttet. Start ved tjeklisten — eller fra toppen.",
+      "nf_cta": "Tilbage til start",
+      "privacy_title": "Persondata",
+      "privacy_lede": "Founderkompas gemmer det minimum, der skal til for at drive tjeklisten. Ingen analyse, ingen reklamer, ingen tredjepartsscripts.",
+      "privacy_a": "Din e-mail og et saltet password-hash (PBKDF2-SHA256). Selve passwordet gemmes aldrig.",
+      "privacy_b": "Hvilke kontroller du har markeret, og hvornår. Det er selve produktet.",
+      "privacy_c": "Feedback du sender: beskeden, siden den kom fra, og den e-mailadresse du eventuelt efterlader.",
+      "privacy_d": "Én cookie: en signeret sessionscookie, der husker at du er logget ind. Ingen sporingscookies.",
+      "privacy_e": "Data ligger i en SQLite-database på en server, vi selv driver. Sletter du din konto, forsvinder fremdriften med.",
+      "privacy_contact": "Spørgsmål om dine data, eller en sletning du ikke selv kan lave:",
+      "privacy_legal": "Siden beskriver, hvad softwaren gør. Den erstatter ikke dine egne noter, hvis du kører en ændret kopi.",
+      "auth_signup_sub": "Gratis, intet kort. E-mail og adgangskode nu — I navngiver projektet på næste skærm.",
+      "board_title": "Alle 18 kontroller",
+      "board_sub": "Ingen konto, ingen e-mail. Hver kontrol og dens evidensprøve kan læses lige nu — en konto gør kun én ting: husker, hvad I har bestået.",
+      "board_cta": "Åbn tjeklisten med evidensprøverne",
+      "compass_points": [
+        {
+          "k": "N",
+          "w": "Nordstjerne",
+          "g": "hvor I er på vej hen"
+        },
+        {
+          "k": "Ø",
+          "w": "Økonomi",
+          "g": "det, der løber tør først"
+        },
+        {
+          "k": "S",
+          "w": "Sunk cost",
+          "g": "det, I bliver ved at betale for"
+        },
+        {
+          "k": "V",
+          "w": "Vildspor",
+          "g": "vejen, der så rigtig ud"
+        }
+      ],
+      "auth_error_signup": "Det virkede ikke. Adgangskoden skal være mindst 8 tegn.",
+      "project_kicker": "Sidste ting",
+      "project_title": "Hvad hedder jeres projekt?",
+      "project_sub": "Navnet står øverst på hver side, og det er det, jeres team ser. I kan altid ændre det.",
+      "project_label": "Projektnavn",
+      "project_ph": "fx Blåfugl",
+      "project_cta": "Gem og start",
+      "account_project": "Projekt",
+      "account_project_sub": "Alle på projektet ser dette navn.",
+      "account_members": "Personer på projektet",
+      "account_members_sub": "Alle I tilføjer er admin — samme rettigheder som jer, ikke en læser.",
+      "account_invite": "Inviter en person",
+      "account_invite_ph": "navn@virksomhed.dk",
+      "account_invite_btn": "Send invitation",
+      "account_invite_added": "tilføjet — de kan logge ind med den adresse nu.",
+      "account_invite_link": "Invitationslink — send det selv:",
+      "account_invite_emailed": "Invitationen er sendt på mail.",
+      "account_copy": "Kopiér link",
+      "account_copied": "Kopieret",
+      "account_pending": "Invitationer der venter",
+      "admin_badge": "admin",
+      "join_title": "Du er inviteret",
+      "join_sub": "Du er blevet tilføjet til",
+      "join_rights": "Du får samme rettigheder som alle andre på projektet.",
+      "join_cta": "Deltag i projektet",
+      "join_signin": "Log ind — eller opret en konto — for at deltage",
+      "join_invalid": "Dette invitationslink virker ikke længere.",
+      "account_you": "dig",
+      "invite_failed": "Kunne ikke sende invitationen.",
+      "already_member": "Den person er allerede på projektet.",
+      "bad_email": "Det ligner ikke en e-mailadresse.",
+      "tree_caption": "Tegningen stopper her med vilje. Hvert svar, I tager, åbner to nye spørgsmål, og ingen når nogensinde den sidste gren.",
+      "static_hint": "Statisk demo — kontoen findes kun i denne browser. Rydder du webstedsdata, er den væk.",
+      "invite_local_only": "Det er en browser-only udgave: linket virker kun i denne browser, og der sendes ingen mail.",
+      "feedback_stored_local": "Gemt. Denne udgave har ingen server, så noten bliver i denne browser."
+    }
+  },
+  "groups": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "en": {
+        "stage": "Before you spend money",
+        "gate": "6/6 before you incorporate"
+      },
+      "da": {
+        "stage": "Før I bruger penge",
+        "gate": "6/6 før I stifter selskab"
+      }
+    },
+    {
+      "id": "found",
+      "name": "Foundational",
+      "en": {
+        "stage": "First paying customers",
+        "gate": "6/6 before the first enterprise contract"
+      },
+      "da": {
+        "stage": "De første betalende kunder",
+        "gate": "6/6 før den første enterprise-kontrakt"
+      }
+    },
+    {
+      "id": "org",
+      "name": "Organizational",
+      "en": {
+        "stage": "Repeatable revenue",
+        "gate": "18/18 within 12 months of a hire or a raise"
+      },
+      "da": {
+        "stage": "Gentagelig omsætning",
+        "gate": "18/18 inden for 12 måneder efter ansættelse eller finansiering"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "FK-1",
+      "group": "basic",
+      "en": {
+        "title": "Ownership and IP are written down",
+        "intent": "Equity and IP are the only assets a pre-revenue startup owns.",
+        "evidence": "Signed founder agreement with vesting, plus an IP assignment covering code, designs, brand and domains.",
+        "dk": "Vedtægter cannot express vesting — that lives in a separate ejeraftale. Solo founders need the IP assignment too."
+      },
+      "da": {
+        "title": "Ejerskab og IP er skrevet ned",
+        "intent": "Kapitalandele og IP er de eneste aktiver, en virksomhed uden omsætning har.",
+        "evidence": "Underskrevet ejeraftale med vesting, plus en IP-overdragelse der dækker kode, design, brand og domæner.",
+        "dk": "Vedtægter kan ikke rumme vesting — det hører i en separat ejeraftale. Også solo-founders har brug for IP-overdragelsen."
+      }
+    },
+    {
+      "id": "FK-2",
+      "group": "basic",
+      "en": {
+        "title": "Employment IP is cleared",
+        "intent": "If you are employed while building, part of what you build may not be yours.",
+        "evidence": "Written confirmation from your employer that the product falls outside your IP, confidentiality and non-compete scope.",
+        "dk": "Danish copyright and employee-invention rules can reach into work made in the course of employment. Get it in writing first."
+      },
+      "da": {
+        "title": "Arbejdsgiverens IP er afklaret",
+        "intent": "Hvis I er ansat, mens I bygger, er en del af det ikke nødvendigvis jeres.",
+        "evidence": "Skriftlig bekræftelse fra arbejdsgiveren på, at produktet ligger uden for IP-, fortroligheds- og konkurrenceklausuler.",
+        "dk": "Ophavsret og lov om arbejdsgiveres ret til opfindelser kan række ind i arbejde udført i tjenesten. Få det skriftligt først."
+      }
+    },
+    {
+      "id": "FK-3",
+      "group": "basic",
+      "en": {
+        "title": "Demand proven by signed LOIs",
+        "intent": "Replace opinion with evidence you can bank.",
+        "evidence": "Three signed LOIs naming a price and a start date, from five design partners and twenty interviews.",
+        "dk": "LOIs are binding only on confidentiality — keep them to two pages, no exclusivity, no IP transfer."
+      },
+      "da": {
+        "title": "Efterspørgsel bevist med underskrevne LOIs",
+        "intent": "Erstat holdninger med beviser, I kan tage i banken.",
+        "evidence": "Tre underskrevne LOIs med pris og startdato, fra fem designpartnere og tyve interviews.",
+        "dk": "LOIs er kun bindende for fortrolighed — hold dem på to sider, ingen eksklusivitet, ingen IP-overdragelse."
+      }
+    },
+    {
+      "id": "FK-4",
+      "group": "basic",
+      "en": {
+        "title": "Minimum viable legal form chosen",
+        "intent": "Match the structure to the evidence, not to the ambition.",
+        "evidence": "A one-page memo: chosen form, the trigger that would change it, and the modelled cost of both paths.",
+        "dk": "The IVS was abolished in 2019 — the choice is ENK, I/S or ApS. All three can convert later."
+      },
+      "da": {
+        "title": "Mindst mulig selskabsform valgt",
+        "intent": "Tilpas strukturen til beviserne, ikke til ambitionerne.",
+        "evidence": "Et memo på én side: valgt form, triggeren der ændrer den, og modelprisen for begge veje.",
+        "dk": "IVS blev afskaffet i 2019 — valget står mellem ENK, I/S og ApS. Alle tre kan konverteres senere."
+      }
+    },
+    {
+      "id": "FK-5",
+      "group": "basic",
+      "en": {
+        "title": "Twelve months of runway modelled",
+        "intent": "Know the date you run out of money, and the number that makes this worth doing.",
+        "evidence": "A 12-month cash model including your living costs, plus a break-even formula.",
+        "dk": "As an ENK or I/S owner, include the personal tax you will owe — it arrives as a bill."
+      },
+      "da": {
+        "title": "Tolv måneders runway modelleret",
+        "intent": "Vid, hvornår pengene slipper op, og tallet der gør det værd at gøre.",
+        "evidence": "En 12-måneders likviditetsmodel med jeres leveomkostninger og en break-even-formel.",
+        "dk": "Som ejer af ENK eller I/S skal I medregne den personlige skat — den kommer som en regning."
+      }
+    },
+    {
+      "id": "FK-6",
+      "group": "basic",
+      "en": {
+        "title": "Money flows end-to-end",
+        "intent": "If you cannot take a payment within 48 hours, you are not a company yet.",
+        "evidence": "One invoice has travelled CVR → bank → invoice → payment → ledger, and one refund has been processed.",
+        "dk": "An I/S or ENK needs a NemKonto for VAT refunds — a Wise account cannot be one. Keep a Danish account for that."
+      },
+      "da": {
+        "title": "Penge kan flyde hele vejen",
+        "intent": "Kan I ikke tage imod en betaling inden for 48 timer, er I ikke en virksomhed endnu.",
+        "evidence": "Én faktura har været hele vejen: CVR → bank → faktura → betaling → bogholderi, og én kreditnota er kørt.",
+        "dk": "Et I/S eller ENK skal have en NemKonto til momsrefusion — en Wise-konto kan ikke være NemKonto. Behold en dansk konto til det."
+      }
+    },
+    {
+      "id": "FK-7",
+      "group": "found",
+      "en": {
+        "title": "Incorporated on a trigger",
+        "intent": "Form the company when the structure is needed, not when it is fashionable.",
+        "evidence": "ApS with CVR, capital paid and released, cap table documented, holding company formed at the same time if you will raise.",
+        "dk": "670 DKK fee, register within two weeks, capital fully paid into a blocked account at a Danish bank first."
+      },
+      "da": {
+        "title": "Stiftet på et trigger",
+        "intent": "Stift selskabet, når strukturen er nødvendig, ikke når det er på mode.",
+        "evidence": "ApS med CVR, kapital indbetalt og frigivet, captable dokumenteret, og holdingselskab stiftet samtidig, hvis I skal rejse kapital.",
+        "dk": "670 kr. i gebyr, anmeld inden to uger, og kapitalen skal være fuldt indbetalt på en spærret konto i en dansk bank først."
+      }
+    },
+    {
+      "id": "FK-8",
+      "group": "found",
+      "en": {
+        "title": "Contract spine in place",
+        "intent": "Every deal is a liability decision. Make it once, in advance, in writing.",
+        "evidence": "MSA, order form, DPA and SLA, with liability capped at 12 months' fees and one lawyer review on file.",
+        "dk": "A GDPR art. 28 data processing agreement is mandatory whenever you process personal data for a customer."
+      },
+      "da": {
+        "title": "Kontraktfundamentet er på plads",
+        "intent": "Hver aftale er en ansvarsbeslutning. Tag den én gang, på forhånd, på skrift.",
+        "evidence": "MSA, ordrebekræftelse, DPA og SLA med ansvar begrænset til 12 måneders betaling, og én advokatgennemgang på fil.",
+        "dk": "En databehandleraftale efter GDPR art. 28 er obligatorisk, når I behandler personoplysninger for en kunde."
+      }
+    },
+    {
+      "id": "FK-9",
+      "group": "found",
+      "en": {
+        "title": "VAT, reverse charge and OSS automated",
+        "intent": "Tax errors are the cheapest way to lose money and the fastest way to lose credibility.",
+        "evidence": "VAT position documented, VIES-validated VAT IDs stored, OSS registered before €10,000 EU B2C, monthly reconciliation.",
+        "dk": "Registration at 50,000 DKK per 12 months. EU B2B is reverse charge, EU B2C uses the buyer's VAT rate."
+      },
+      "da": {
+        "title": "Moms, reverse charge og OSS automatiseret",
+        "intent": "Momsfejl er den billigste måde at tabe penge på og den hurtigste måde at tabe troværdighed.",
+        "evidence": "Momsforhold dokumenteret, VIES-validerede momsnumre gemt, OSS registreret før 10.000 EUR i EU B2C, månedlig afstemning.",
+        "dk": "Registrering ved 50.000 kr. pr. 12 måneder. EU B2B er reverse charge, EU B2C bruger købers momssats."
+      }
+    },
+    {
+      "id": "FK-10",
+      "group": "found",
+      "en": {
+        "title": "Data protection baseline",
+        "intent": "You will be a data processor before you are a data controller.",
+        "evidence": "ROPA, public subprocessor list, DPA template, 72-hour breach process with a named owner, deletion implemented.",
+        "dk": "Datatilsynet enforces. If the product touches security telemetry, the buyer's DPO will read every line."
+      },
+      "da": {
+        "title": "Grundlaget for databeskyttelse",
+        "intent": "I bliver databehandlere, før I bliver dataansvarlige.",
+        "evidence": "Fortegnelse over behandlinger, offentlig liste over underdatabehandlere, DPA-skabelon, 72-timers brudproces med navngiven ansvarlig.",
+        "dk": "Datatilsynet fører tilsyn. Hvis produktet rører sikkerhedstelemetri, læser kundens DPO hver linje."
+      }
+    },
+    {
+      "id": "FK-11",
+      "group": "found",
+      "en": {
+        "title": "Product security instrumented",
+        "intent": "Your security posture is a sales asset, not overhead.",
+        "evidence": "MFA/SSO on admin surfaces, secrets manager, CI scanning with a triage SLA, SBOM, restore-tested backups, IR runbook.",
+        "dk": "NIS2 (lov nr. 434, in force 1 July 2025) covers cloud/SaaS by sector but attaches by size. You are out of scope; your buyers are not."
+      },
+      "da": {
+        "title": "Produktsikkerheden er instrumenteret",
+        "intent": "Jeres sikkerhedsniveau er et salgsaktiv, ikke en omkostning.",
+        "evidence": "MFA/SSO på alle admin-flader, secrets manager, scanning i CI med triage-SLA, SBOM, gendannelsestestede backups, IR-runbook.",
+        "dk": "NIS2 (lov nr. 434, i kraft 1. juli 2025) dækker cloud/SaaS sektorvist, men gælder efter størrelse. I er uden for; jeres kunder er ikke."
+      }
+    },
+    {
+      "id": "FK-12",
+      "group": "found",
+      "en": {
+        "title": "Risks you cannot carry, transferred",
+        "intent": "Insurance is cheaper than a lawsuit and faster than a lawyer.",
+        "evidence": "Professional indemnity and cyber cover bound, with limits matched to your contractual liability cap.",
+        "dk": "Danish enterprise buyers commonly require at least 5m DKK in cover. Promising more than you insure is selling a risk you cannot fund."
+      },
+      "da": {
+        "title": "Risici I ikke kan bære, er overdraget",
+        "intent": "Forsikring er billigere end en retssag og hurtigere end en advokat.",
+        "evidence": "Rådgiveransvar og cyberforsikring tegnet, med dækning der matcher ansvarsloftet i jeres kontrakter.",
+        "dk": "Danske erhvervskunder kræver ofte mindst 5 mio. kr. i dækning. At love mere, end I forsikrer, er at sælge en risiko, I ikke kan bære."
+      }
+    },
+    {
+      "id": "FK-13",
+      "group": "org",
+      "en": {
+        "title": "Cap table and option pool operated",
+        "intent": "Equity is a finite resource and a legal instrument. Run it like one.",
+        "evidence": "One source of truth with a signed instrument behind every row, pool reserved before the first term sheet, nothing promised verbally.",
+        "dk": "Warrant (tegningsoption) tax timing is set at grant. Take advice before you promise anything."
+      },
+      "da": {
+        "title": "Captable og optionspulje styret",
+        "intent": "Kapitalandele er en begrænset ressource og et juridisk instrument. Behandl dem sådan.",
+        "evidence": "Én sandhedskilde med et underskrevet dokument bag hver linje, pulje reserveret før første term sheet, intet lovet mundtligt.",
+        "dk": "Beskatningen af tegningsoptioner fastlægges ved tildelingen. Søg råd, før I lover noget."
+      }
+    },
+    {
+      "id": "FK-14",
+      "group": "org",
+      "en": {
+        "title": "Hiring on rails",
+        "intent": "The first hire turns a startup into a company with obligations.",
+        "evidence": "Employment contract, pension/ATP/feriepenge configured, IP assignment, onboarding checklist, payroll live before payday.",
+        "dk": "Employer obligations start with the first krone of salary, not with the first full month."
+      },
+      "da": {
+        "title": "Ansættelse på skinner",
+        "intent": "Den første ansættelse gør en startup til en virksomhed med forpligtelser.",
+        "evidence": "Ansættelseskontrakt, pension/ATP/feriepenge sat op, IP-overdragelse, onboarding-tjekliste, løn kørende før første lønningsdag.",
+        "dk": "Arbejdsgiverforpligtelser starter med den første krone i løn, ikke med den første hele måned."
+      }
+    },
+    {
+      "id": "FK-15",
+      "group": "org",
+      "en": {
+        "title": "Books closed monthly",
+        "intent": "You cannot manage what you only look at once a year.",
+        "evidence": "Close within 10 working days, P&L and MRR against budget, filings on a shared calendar.",
+        "dk": "An ApS must file an annual report. Small class B companies can waive the audit if they meet the thresholds."
+      },
+      "da": {
+        "title": "Regnskabet lukket hver måned",
+        "intent": "I kan ikke styre det, I kun ser én gang om året.",
+        "evidence": "Lukning inden for 10 arbejdsdage, resultat og MRR mod budget, indberetninger i en fælles kalender.",
+        "dk": "Et ApS skal indsende årsrapport. Små klasse B-selskaber kan fravælge revision, hvis de opfylder grænserne."
+      }
+    },
+    {
+      "id": "FK-16",
+      "group": "org",
+      "en": {
+        "title": "Security proven to buyers",
+        "intent": "Turn security from a blocker into a differentiator.",
+        "evidence": "Trust page, reusable questionnaire library, annual pen test, ISO 27001 or SOC 2 scoped with a date and a budget.",
+        "dk": "ISO 27001 in Denmark typically costs 60,000–150,000 DKK in year one. Do not start before five enterprise buyers ask."
+      },
+      "da": {
+        "title": "Sikkerheden bevist over for kunder",
+        "intent": "Gør sikkerhed fra en blokering til et konkurrenceparameter.",
+        "evidence": "Trust-side, genbrugeligt spørgeskema-bibliotek, årlig pentest, ISO 27001 eller SOC 2 med dato og budget.",
+        "dk": "ISO 27001 koster i Danmark typisk 60.000–150.000 kr. det første år. Start ikke, før fem enterprise-kunder spørger."
+      }
+    },
+    {
+      "id": "FK-17",
+      "group": "org",
+      "en": {
+        "title": "Governance on a fixed rhythm",
+        "intent": "Decisions compound. Undocumented decisions do not.",
+        "evidence": "Monthly metrics pack, quarterly strategy and risk review, a decision log, a board or named advisers with dates.",
+        "dk": "A five-minute annual generalforsamling minute prevents most cap-table disputes."
+      },
+      "da": {
+        "title": "Governance på en fast rytme",
+        "intent": "Beslutninger akkumulerer. Udokumenterede beslutninger gør ikke.",
+        "evidence": "Månedlig nøgletalspakke, kvartalsvis strategi- og risikogennemgang, beslutningslog, bestyrelse eller navngivne rådgivere med datoer.",
+        "dk": "Et referat på fem minutter fra den årlige generalforsamling forebygger de fleste captable-konflikter."
+      }
+    },
+    {
+      "id": "FK-18",
+      "group": "org",
+      "en": {
+        "title": "Exit-ready at all times",
+        "intent": "Optionality is the cheapest insurance a founder can buy.",
+        "evidence": "Quarterly-updated data room, no orphan IP, assignable contracts, diligence completable in a week.",
+        "dk": "Buyers of a Danish ApS buy shares and inherit everything, including your bookkeeping history."
+      },
+      "da": {
+        "title": "Klar til exit hele tiden",
+        "intent": "Fleksibilitet er den billigste forsikring, en founder kan købe.",
+        "evidence": "Dataroom opdateret hvert kvartal, ingen orphan IP, overdragelige kontrakter, due diligence på en uge.",
+        "dk": "Købere af et ApS køber aktier og overtager alt, også jeres bogføringshistorik."
+      }
+    }
+  ],
+  "vendors": [
+    {
+      "id": "wise",
+      "cat": "banking",
+      "url": "https://wise.com/dk/business/",
+      "affiliate": false,
+      "program": "https://wise.com/gb/affiliate-program/",
+      "en": {
+        "name": "Wise Business",
+        "why": "Multi-currency account, local details in 10+ countries, cheap FX, invoices and accounting sync. 0 DKK/month.",
+        "note": "An e-money institution, not a bank: no Danish deposit guarantee, and it cannot be your NemKonto. Confirm it accepts an I/S before relying on it."
+      },
+      "da": {
+        "name": "Wise Business",
+        "why": "Flervalutakonto, lokale bankoplysninger i 10+ lande, billig veksling, fakturaer og regnskabssynk. 0 kr./md.",
+        "note": "Et e-pengeinstitut, ikke en bank: ingen dansk indskydergaranti, og det kan ikke være jeres NemKonto. Bekræft at de accepterer I/S."
+      }
+    },
+    {
+      "id": "revolut",
+      "cat": "banking",
+      "url": "https://www.revolut.com/da-DK/business/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Revolut Business",
+        "why": "Multi-user access, cards with limits, multi-currency, expense controls. Around 85 DKK/month.",
+        "note": "Useful when two founders need shared access on day one. Check the entity type list for I/S at signup."
+      },
+      "da": {
+        "name": "Revolut Business",
+        "why": "Flere brugere, kort med begrænsninger, flervaluta og udgiftskontrol. Omkring 85 kr./md.",
+        "note": "Praktisk når to stiftere skal have fælles adgang fra dag et. Tjek listen over virksomhedstyper for I/S ved oprettelsen."
+      }
+    },
+    {
+      "id": "lunar",
+      "cat": "banking",
+      "url": "https://lunar.dk/erhverv/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Lunar Business",
+        "why": "Danish bank built for small businesses, Danish account details, MitID and NemKonto from the start.",
+        "note": "A Danish account is the one thing Wise cannot replace: NemKonto, MobilePay and VAT refunds all expect it."
+      },
+      "da": {
+        "name": "Lunar Erhverv",
+        "why": "Dansk bank bygget til små virksomheder, danske kontodetaljer, MitID og NemKonto fra start.",
+        "note": "En dansk konto er det, Wise ikke kan erstatte: NemKonto, MobilePay og momsrefusion forventer den."
+      }
+    },
+    {
+      "id": "danskebank",
+      "cat": "banking",
+      "url": "https://www.danskebank.dk/erhverv",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Danske Bank Business",
+        "why": "The traditional route. Required if you later form an ApS: the 20,000 DKK capital must sit in a blocked account at a Danish bank.",
+        "note": "Expect a business plan request and a slower onboarding. Budget two weeks."
+      },
+      "da": {
+        "name": "Danske Bank Erhverv",
+        "why": "Den traditionelle vej. Nødvendig hvis I senere stifter ApS: de 20.000 kr. skal stå på en spærret konto i en dansk bank.",
+        "note": "Forvent at skulle sende en forretningsplan og en langsommere onboarding. Regn med to uger."
+      }
+    },
+    {
+      "id": "stripe",
+      "cat": "payments",
+      "url": "https://stripe.com/dk",
+      "affiliate": false,
+      "program": "https://stripe.com/partners",
+      "en": {
+        "name": "Stripe",
+        "why": "Subscriptions, invoicing, tax handling and the best API in payments. Works out of the box with Danish CVR.",
+        "note": "You are the merchant of record: VAT compliance is yours. Fine for B2B, more work for EU B2C."
+      },
+      "da": {
+        "name": "Stripe",
+        "why": "Abonnementer, fakturering, moms og den bedste API i betalingsbranchen. Virker direkte med dansk CVR.",
+        "note": "I er merchant of record: momsansvaret er jeres. Fint til B2B, mere arbejde ved EU B2C."
+      }
+    },
+    {
+      "id": "paddle",
+      "cat": "payments",
+      "url": "https://www.paddle.com/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Paddle",
+        "why": "Merchant of record: they handle global VAT and sales tax for you, at the cost of a larger cut.",
+        "note": "Trades margin for simplicity. Sensible for self-serve international SaaS, overkill for ten B2B customers."
+      },
+      "da": {
+        "name": "Paddle",
+        "why": "Merchant of record: de håndterer moms globalt for jer, mod en større andel af omsætningen.",
+        "note": "Bytter margin for enkelhed. Fornuftigt til self-serve international SaaS, overkill til ti B2B-kunder."
+      }
+    },
+    {
+      "id": "dinero",
+      "cat": "accounting",
+      "url": "https://dinero.dk/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Dinero",
+        "why": "Danish bookkeeping with automatic bank reconciliation, VAT reports and invoicing. The default for small Danish companies.",
+        "note": "An I/S can use it like any other business. Hand your accountant read-only access rather than exporting PDFs."
+      },
+      "da": {
+        "name": "Dinero",
+        "why": "Dansk bogholderi med automatisk bankafstemning, momsrapporter og fakturering. Standardvalget for små danske virksomheder.",
+        "note": "Et I/S kan bruge det som enhver anden virksomhed. Giv revisor læseadgang i stedet for at eksportere PDF'er."
+      }
+    },
+    {
+      "id": "billy",
+      "cat": "accounting",
+      "url": "https://www.billy.dk/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Billy",
+        "why": "Simpler bookkeeping aimed at founders who do it themselves, with a strong accountant network.",
+        "note": "Cheaper than a bookkeeper for the first year; switch when monthly close starts eating a day."
+      },
+      "da": {
+        "name": "Billy",
+        "why": "Enklere bogholderi til stiftere, der gør det selv, med et stærkt revisornetværk.",
+        "note": "Billigere end en bogholder det første år; skift når den månedlige lukning begynder at tage en dag."
+      }
+    },
+    {
+      "id": "legaldesk",
+      "cat": "legal",
+      "url": "https://www.legaldesk.dk/",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "Legal Desk",
+        "why": "Danish templates for founder agreements, I/S contracts, NDAs and terms, reviewed by lawyers.",
+        "note": "Buy the templates, then pay a lawyer once to read your first customer MSA. That second step is where the value is."
+      },
+      "da": {
+        "name": "Legal Desk",
+        "why": "Danske skabeloner til ejeraftaler, interessentskabskontrakter, NDA'er og vilkår, gennemgået af advokater.",
+        "note": "Køb skabelonerne, og betal derefter en advokat én gang for at læse jeres første kunde-MSA. Det er der, værdien ligger."
+      }
+    },
+    {
+      "id": "if",
+      "cat": "insurance",
+      "url": "https://www.if.dk/erhverv",
+      "affiliate": false,
+      "program": "",
+      "en": {
+        "name": "If Business Insurance",
+        "why": "Professional indemnity and cyber cover for small Danish companies, usually quotable online.",
+        "note": "Match the cover limit to the liability cap in your contracts. They are the same number, or one of them is wrong."
+      },
+      "da": {
+        "name": "If Erhvervsforsikring",
+        "why": "Rådgiveransvar og cyberdækning til små danske virksomheder, ofte med online tilbud.",
+        "note": "Dækningssummen skal matche ansvarsloftet i jeres kontrakter. Det er det samme tal, ellers er et af dem forkert."
+      }
+    }
+  ],
+  "entity": {
+    "en": {
+      "title": "ENK, I/S or ApS?",
+      "intro": "An I/S genuinely costs nothing to start and takes a day. That part of your instinct is right. What it also does is put every partner's personal assets behind every customer contract — jointly and severally, meaning one partner's mistake can be collected from the other.",
+      "cols": [
+        "ENK",
+        "I/S",
+        "ApS"
+      ],
+      "rows": [
+        [
+          "Liability",
+          "Unlimited, personal",
+          "Unlimited, personal and joint",
+          "Limited to invested capital"
+        ],
+        [
+          "Capital required",
+          "0 DKK",
+          "0 DKK",
+          "20,000 DKK, fully paid"
+        ],
+        [
+          "Setup cost",
+          "0 DKK",
+          "0 DKK",
+          "670 DKK + documents"
+        ],
+        [
+          "Taxed as",
+          "Personal income",
+          "Personal income, per partner",
+          "22% corporate, then dividend"
+        ],
+        [
+          "Annual report",
+          "No",
+          "Not if a partner is a person",
+          "Yes, always"
+        ],
+        [
+          "Can issue shares",
+          "No",
+          "No",
+          "Yes"
+        ],
+        [
+          "Investors or options",
+          "No",
+          "Very hard",
+          "Yes"
+        ],
+        [
+          "Convert later",
+          "Yes, tax-free",
+          "Yes, per partner",
+          "—"
+        ]
+      ],
+      "triggers": [
+        "A customer's procurement or DPA asks for a legal entity or a liability cap you cannot personally honour.",
+        "You are issuing equity: co-founder, adviser, option pool, or anyone investing.",
+        "You carry real liability: customer data, telemetry, production systems.",
+        "You are hiring.",
+        "Profit is predictable enough that 22% corporate beats personal marginal rates."
+      ],
+      "verdict": "For the next 90 days an I/S is a defensible, free vehicle — provided you sign an interessentskabskontrakt that covers vesting, exits and deadlock, and you convert before you sign an enterprise contract. An I/S has no shares, so 'equity' in an I/S is a contract, not a cap table. That is fine for a validation sprint and fatal for a fundraise."
+    },
+    "da": {
+      "title": "ENK, I/S eller ApS?",
+      "intro": "Et I/S koster reelt intet at starte og tager en dag. Den del af mavefornemmelsen er rigtig. Til gengæld stiller det hver interessents private formue bag hver kundekontrakt — solidarisk, hvilket betyder, at den enes fejl kan blive opkrævet hos den anden.",
+      "cols": [
+        "ENK",
+        "I/S",
+        "ApS"
+      ],
+      "rows": [
+        [
+          "Hæftelse",
+          "Ubegrænset, personlig",
+          "Ubegrænset, personlig og solidarisk",
+          "Begrænset til indskudt kapital"
+        ],
+        [
+          "Kapitalkrav",
+          "0 kr.",
+          "0 kr.",
+          "20.000 kr., fuldt indbetalt"
+        ],
+        [
+          "Etableringsomkostning",
+          "0 kr.",
+          "0 kr.",
+          "670 kr. + dokumenter"
+        ],
+        [
+          "Beskatning",
+          "Personlig indkomst",
+          "Personlig indkomst pr. interessent",
+          "22% selskabsskat, derefter udbytte"
+        ],
+        [
+          "Årsrapport",
+          "Nej",
+          "Ikke hvis en interessent er en person",
+          "Ja, altid"
+        ],
+        [
+          "Kan udstede aktier",
+          "Nej",
+          "Nej",
+          "Ja"
+        ],
+        [
+          "Investorer eller optioner",
+          "Nej",
+          "Meget svært",
+          "Ja"
+        ],
+        [
+          "Konvertere senere",
+          "Ja, skattefrit",
+          "Ja, pr. interessent",
+          "—"
+        ]
+      ],
+      "triggers": [
+        "En kundes indkøb eller DPA kræver en juridisk enhed eller et ansvarsloft, I ikke kan bære personligt.",
+        "I udsteder ejerskab: medstifter, rådgiver, optionspulje eller nogen, der investerer.",
+        "I bærer en reel risiko: kundedata, telemetri, produktionssystemer.",
+        "I ansætter.",
+        "Overskuddet er forudsigeligt nok til, at 22% selskabsskat slår den personlige marginalskat."
+      ],
+      "verdict": "De næste 90 dage er et I/S et forsvarligt og gratis køretøj — forudsat at I underskriver en interessentskabskontrakt, der dækker vesting, exit og deadlock, og konverterer før I underskriver en enterprise-kontrakt. Et I/S har ingen aktier, så 'ejerskab' er en kontrakt, ikke en captable. Det er fint til en valideringssprint og fatalt for en kapitalrejsning."
+    }
+  },
+  "demo_hint": true,
+  "version": "1.0",
+  "repo": "",
+  "journey": [
+    {
+      "id": "root",
+      "parent": null,
+      "kind": "root",
+      "en": {
+        "label": "An idea, no customers",
+        "detail": "Every startup starts here. Nothing you register at this point makes the idea any better."
+      },
+      "da": {
+        "label": "En idé, ingen kunder",
+        "detail": "Alle startups starter her. Intet, du registrerer nu, gør idéen bedre."
+      }
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "kind": "decision",
+      "en": {
+        "label": "Has anyone paid for it?",
+        "detail": "Not \"would you pay\" — paid. That is the only evidence that survives contact with reality."
+      },
+      "da": {
+        "label": "Har nogen betalt for det?",
+        "detail": "Ikke \"ville du betale\" — betalt. Det er det eneste bevis, der holder."
+      }
+    },
+    {
+      "id": "proof_no",
+      "parent": "proof",
+      "kind": "dead",
+      "en": {
+        "label": "No — only kind words",
+        "detail": "Polite interest is the most expensive feedback there is. It funds nothing and proves nothing."
+      },
+      "da": {
+        "label": "Nej — kun venlige ord",
+        "detail": "Høflig interesse er den dyreste feedback, der findes. Den finansierer intet og beviser intet."
+      },
+      "control": "FK-3",
+      "group": "basic"
+    },
+    {
+      "id": "paid",
+      "parent": "proof",
+      "kind": "decision",
+      "en": {
+        "label": "Yes — but can you do it again?",
+        "detail": "One customer can be luck, a favour or a friendship. The next one tells you which."
+      },
+      "da": {
+        "label": "Ja — men kan I gøre det igen?",
+        "detail": "Én kunde kan være held, en tjeneste eller et venskab. Den næste afgør hvilken."
+      }
+    },
+    {
+      "id": "luck",
+      "parent": "paid",
+      "kind": "dead",
+      "en": {
+        "label": "No — every win is luck",
+        "detail": "If every sale is a different story, you own a pile of one-offs, not a business."
+      },
+      "da": {
+        "label": "Nej — hvert salg er held",
+        "detail": "Hvis hvert salg er en ny historie, ejer I en bunke enkelttilfælde, ikke en forretning."
+      }
+    },
+    {
+      "id": "repeat",
+      "parent": "paid",
+      "kind": "safe",
+      "en": {
+        "label": "Yes — it's repeatable",
+        "detail": "You can describe how the last customer was won and then do it again. That is a machine."
+      },
+      "da": {
+        "label": "Ja — det kan gentages",
+        "detail": "I kan beskrive, hvordan den sidste kunde blev vundet, og gøre det igen. Det er en maskine."
+      }
+    },
+    {
+      "id": "owners",
+      "parent": "root",
+      "kind": "decision",
+      "en": {
+        "label": "Is the ownership written down?",
+        "detail": "The co-founder split you will \"sort out later\" is the most common startup death there is."
+      },
+      "da": {
+        "label": "Er ejerskabet skrevet ned?",
+        "detail": "Den ejerfordeling, I \"finder ud af senere\", er den mest almindelige startup-død."
+      }
+    },
+    {
+      "id": "owners_no",
+      "parent": "owners",
+      "kind": "dead",
+      "en": {
+        "label": "No — we'll sort it later",
+        "detail": "Agreement is easiest the day you start and nearly impossible the day you disagree."
+      },
+      "da": {
+        "label": "Nej — vi finder ud af det senere",
+        "detail": "Enighed er lettest den dag, I starter, og næsten umulig den dag, I er uenige."
+      },
+      "control": "FK-1",
+      "group": "basic"
+    },
+    {
+      "id": "owners_yes",
+      "parent": "owners",
+      "kind": "safe",
+      "en": {
+        "label": "Yes — on paper, with roles",
+        "detail": "Split, vesting and who decides what, signed before any of it matters."
+      },
+      "da": {
+        "label": "Ja — på papir og med roller",
+        "detail": "Fordeling, vesting og hvem der beslutter hvad — underskrevet før det betyder noget."
+      },
+      "control": "FK-1",
+      "group": "basic"
+    },
+    {
+      "id": "cash",
+      "parent": "root",
+      "kind": "decision",
+      "en": {
+        "label": "Can you afford to be wrong for a year?",
+        "detail": "Being wrong is the job. The only question is whether you can afford to find out slowly."
+      },
+      "da": {
+        "label": "Har I råd til at tage fejl i et år?",
+        "detail": "At tage fejl er selve arbejdet. Spørgsmålet er, om I har råd til at finde ud af det i ro."
+      }
+    },
+    {
+      "id": "cash_no",
+      "parent": "cash",
+      "kind": "decision",
+      "en": {
+        "label": "No — month to month",
+        "detail": "Then survival is the strategy, and every choice is made by next month's invoice."
+      },
+      "da": {
+        "label": "Nej — vi lever måned til måned",
+        "detail": "Så er overlevelse strategien, og hvert valg træffes af næste måneds regning."
+      }
+    },
+    {
+      "id": "raise",
+      "parent": "cash_no",
+      "kind": "safe",
+      "en": {
+        "label": "We raise from investors",
+        "detail": "Someone else's money buys speed and hands them a seat at the table."
+      },
+      "da": {
+        "label": "Vi rejser penge",
+        "detail": "Andres penge køber fart og giver dem en plads ved bordet."
+      },
+      "control": "FK-5",
+      "group": "basic"
+    },
+    {
+      "id": "boot",
+      "parent": "cash_no",
+      "kind": "safe",
+      "en": {
+        "label": "We sell our way there",
+        "detail": "Slower, and nobody gets to tell you what to do with your own company."
+      },
+      "da": {
+        "label": "Vi sælger os frem",
+        "detail": "Langsommere, og ingen får lov at bestemme over jeres eget selskab."
+      },
+      "control": "FK-6",
+      "group": "basic"
+    },
+    {
+      "id": "cash_yes",
+      "parent": "cash",
+      "kind": "safe",
+      "en": {
+        "label": "Yes — room to be wrong",
+        "detail": "Then time, not money, is the constraint. Spend it on the riskiest assumption you have."
+      },
+      "da": {
+        "label": "Ja — luft til at fejle",
+        "detail": "Så er tiden, ikke pengene, begrænsningen. Brug den på den antagelse, der er farligst."
+      }
+    }
+  ],
+  "maze": "<svg class=\"maze-svg\" viewBox=\"0 0 422 302\" role=\"img\" aria-label=\"A maze: one route through, three dead ends\"><path class=\"mz-wall\" d=\"M16,16H46M16,16V46M46,16H76M46,16V46M76,16H106M76,16V46M106,16H136M136,16H166M166,16H196M196,16H226M226,16H256M226,16V46M256,16H286M256,16V46M286,16H316M316,16H346M346,16H376M346,16V46M376,16H406M406,16V46M16,46V76M46,46V76M106,46H136M136,46H166M166,46V76M196,46V76M226,46V76M286,46V76M316,46V76M346,46V76M376,46V76M406,46V76M16,76V106M46,76H76M46,76V106M76,76H106M106,76H136M106,76V106M136,76H166M196,76V106M226,76H256M256,76V106M286,76V106M316,76V106M346,76V106M376,76V106M406,76V106M16,106V136M76,106V136M136,106H166M136,106V136M166,106H196M196,106H226M226,106V136M256,106H286M286,106V136M316,106V136M346,106H376M376,106V136M406,106V136M16,136H46M16,136V166M46,136H76M76,136H106M106,136H136M106,136V166M166,136H196M166,136V166M196,136H226M226,136H256M256,136V166M316,136H346M316,136V166M346,136V166M406,136V166M16,166V196M46,166V196M76,166H106M106,166V196M136,166V196M196,166V196M226,166H256M256,166H286M286,166H316M346,166H376M346,166V196M406,166V196M16,196V226M46,196H76M76,196V226M136,196H166M136,196V226M166,196H196M196,196H226M226,196H256M256,196H286M286,196H316M316,196V226M376,196H406M376,196V226M406,196V226M16,226H46M16,226V256M46,226V256M76,226H106M106,226H136M136,226H166M166,226H196M196,226H226M226,226V256M256,226H286M256,226V256M316,226H346M316,226V256M346,226H376M406,226V256M16,256V286M16,286H46M46,256H76M46,286H76M76,256H106M76,286H106M106,256H136M106,286H136M136,256H166M136,286H166M166,256H196M166,286H196M196,286H226M226,256H256M226,286H256M256,286H286M286,256V286M286,286H316M316,286H346M346,256H376M346,256V286M346,286H376M406,256V286M376,286H406\"/><path class=\"mz-dead\" d=\"M31.0,31.0L31.0,61.0L31.0,91.0L31.0,121.0L61.0,121.0L61.0,91.0L91.0,91.0L91.0,121.0L121.0,121.0L121.0,91.0L151.0,91.0L181.0,91.0L181.0,61.0L181.0,31.0M361.0,91.0L361.0,61.0L361.0,31.0L391.0,31.0M211.0,121.0L181.0,121.0L151.0,121.0L151.0,151.0\"/><path class=\"mz-route\" d=\"M31.0,271.0L61.0,271.0L91.0,271.0L121.0,271.0L151.0,271.0L181.0,271.0L211.0,271.0L211.0,241.0L181.0,241.0L151.0,241.0L121.0,241.0L91.0,241.0L61.0,241.0L61.0,211.0L31.0,211.0L31.0,181.0L31.0,151.0L61.0,151.0L61.0,181.0L91.0,181.0L91.0,211.0L121.0,211.0L121.0,181.0L121.0,151.0L151.0,151.0L151.0,181.0L181.0,181.0L181.0,151.0L211.0,151.0L211.0,181.0L241.0,181.0L271.0,181.0L301.0,181.0L331.0,181.0L331.0,211.0L361.0,211.0L361.0,181.0L391.0,181.0L391.0,151.0L391.0,121.0L391.0,91.0L391.0,61.0L391.0,31.0\"/><circle class=\"mz-start\" cx=\"31.0\" cy=\"271.0\" r=\"6\"/><g class=\"mz-goal\"><circle cx=\"391.0\" cy=\"31.0\" r=\"9\"/><circle cx=\"391.0\" cy=\"31.0\" r=\"4\"/></g></svg>"
+}
