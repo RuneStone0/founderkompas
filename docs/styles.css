@@ -630,7 +630,9 @@ body p, body li{text-wrap: pretty}
 .cmp-link:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
 
 /* a control page: the guide is the product, the tick is the receipt */
-.guide{max-width:760px;padding-bottom:96px}
+/* the feedback button floats bottom-right; the page keeps clear of it */
+main.wrap{padding-bottom:84px}
+.guide{max-width:760px;padding-bottom:20px}
 .back{display:inline-block;margin-bottom:14px;font-size:12.4px;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--teal-ink)}
 .g-top{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
