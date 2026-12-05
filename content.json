@@ -22,7 +22,7 @@
       "step1": "Pick the stage you are in",
       "step1d": "Idea, first revenue, or first hires. Each stage has its own controls and its own failure modes.",
       "step2": "Run the evidence test",
-      "step2d": "Every control is pass or fail. No partial credit, no \"mostly done\". If you cannot show the artefact, it is not done.",
+      "step2d": "Every control is pass or fail. No partial credit, no “mostly done”. If you cannot show the artefact, it is not done.",
       "step3": "Fix the cheapest blocker first",
       "step3d": "The site shows the next control that matters, not the list of everything. One at a time.",
       "step4": "Do the expensive things once",
@@ -88,7 +88,7 @@
       "offer_title": "Three things you get",
       "offer_sub": "The same three artefacts a good advisor would hand you in the first week.",
       "offer1_t": "A checklist that passes or fails",
-      "offer1_d": "18 controls in three stages. Each one has an evidence test: not \"do you have a contract\" but \"can you show the signed PDF to a buyer\". Done means done.",
+      "offer1_d": "18 controls in three stages. Each one has an evidence test: not “do you have a contract” but “can you show the signed PDF to a buyer”. Done means done.",
       "offer1_cta": "Open the checklist",
       "offer2_t": "A guide in the right order",
       "offer2_d": "Evidence before money, money before structure, structure before scale. The order is the advice: forming a company is step four, not step one.",
@@ -113,14 +113,14 @@
       "maze_title": "Every maze has a route through it",
       "maze_sub": "The walls never move. What changes is whether anyone tells you where they are — and three of these are the ones that end most Danish startups before the first customer.",
       "maze_caption": "One route, three dead ends. The tree below is the same maze drawn as decisions.",
-      "compass_alt": "Compass: N is your north star, E is expenses, S is sunk cost, W is a wrong turn.",
+      "compass_alt": "Compass: N is the north star, E is drifting while chasing something new, S is going south, W is carrying something old.",
       "title_home": "fewer dead ends on the way to your first customer",
       "nf_title": "That page does not exist",
       "nf_sub": "The link is broken or the page moved. Start from the checklist, or from the top.",
       "nf_cta": "Back to the start",
       "auth_signup_sub": "Free, no card. Email and password now — you name the project on the next screen.",
       "board_title": "All 18 controls",
-      "board_sub": "No account, no email. Every control and its evidence test is readable right now — an account only adds remembering which ones you passed.",
+      "board_sub": "No account, no email. Every control and its evidence test is readable right now — an account only adds a memory of which ones you passed.",
       "board_cta": "Open the checklist with the evidence tests",
       "compass_points": [
         {
@@ -224,7 +224,12 @@
       "vendors_all": "The full list",
       "vendors_free": "Nobody on this list pays us.",
       "vendors_disclosure_none": "Nothing on this page pays us: no affiliate links, no sponsorship, no referral fees. The order is our own, and if that ever changes the card will say so.",
-      "vendors_no_reviews": "No founder reviews yet — these are our picks, not a consensus."
+      "vendors_no_reviews": "No founder reviews yet — these are our picks, not a consensus.",
+      "meta_desc": "Founderkompas is the checklist, decision tree and vendor stack for launching a Danish startup — 18 controls that keep you out of the dead ends, free and in English and Danish.",
+      "og_title": "Founderkompas — fewer dead ends on the way to your first customer",
+      "og_desc": "The 18 controls, decision tree and vendor stack for launching a Danish startup. Free, in English and Danish.",
+      "offline_not_saved": "Offline — not saved",
+      "maze_alt": "A maze: one route through, three dead ends"
     },
     "da": {
       "brand": "Founderkompas",
@@ -236,7 +241,7 @@
       "nav_logout": "Log ud",
       "hero_kicker": "Founderkompas · Open source",
       "hero_title": "De fleste startups dør af beslutninger, ingen advarede dem om.",
-      "hero_sub": "Ikke af en dårlig idé. Men af et selskab stiftet for tidligt, kode ingen ejer, en kontrakt underskrevet før nogen læste ansvarsklausulen. Founderkompas er 18 kontroller, hver med en evidensprøve — beslutningerne der er dyre at fortryde, i den rækkefølge I møder dem. Den er for to eller tre personer, en idé I tror på, og ingen advokat på speed dial.",
+      "hero_sub": "Ikke af en dårlig idé. Men af et selskab stiftet for tidligt, kode ingen ejer, en kontrakt underskrevet før nogen læste ansvarsklausulen. Founderkompas er 18 kontroller, hver med en evidensprøve — beslutningerne, der er dyre at fortryde, i den rækkefølge I møder dem. Den er for to eller tre personer, en idé I tror på, og ingen advokat på speed dial.",
       "hero_cta": "Start tjeklisten",
       "hero_cta2": "Se beslutningstræet",
       "hero_note": "Gratis · open source · engelsk og dansk",
@@ -248,7 +253,7 @@
       "step1": "Vælg den fase, I er i",
       "step1d": "Idé, første omsætning eller første ansatte. Hver fase har sine egne kontroller og sine egne måder at fejle på.",
       "step2": "Kør evidensprøven",
-      "step2d": "Hver kontrol er bestået eller ikke bestået. Ingen delvis credit, ingen \"næsten færdig\". Kan I ikke vise artefaktet, er den ikke i hus.",
+      "step2d": "Hver kontrol er bestået eller ikke bestået. Ingen delvis godkendelse, ingen »næsten færdig«. Kan I ikke vise artefaktet, er den ikke i hus.",
       "step3": "Løs den billigste blokering først",
       "step3d": "Siden viser den næste kontrol, der betyder noget — ikke hele listen. Én ad gangen.",
       "step4": "Gør de dyre ting én gang",
@@ -265,7 +270,7 @@
       "progress_done": "Klaret",
       "progress_all": "Alle kontroller er klaret. Revider hvert kvartal.",
       "vendors_title": "Stacken",
-      "vendors_sub": "Det danske founders faktisk bruger fra nul til første faktura. Vi lister det, vi selv ville bruge.",
+      "vendors_sub": "Det, danske founders faktisk bruger, fra nul til første faktura. Vi lister det, vi selv ville bruge.",
       "vendors_disclosure": "Oplysning: nogle links er affiliate-links. De ændrer aldrig rækkefølgen, de koster jer intet, og hvert enkelt er markeret.",
       "vendors_visit": "Besøg",
       "vendors_affiliate": "Affiliate",
@@ -295,7 +300,7 @@
       "auth_demo_hint": "Demoopsætning — log ind med",
       "feedback_open": "Feedback",
       "feedback_title": "Send feedback",
-      "feedback_sub": "Forkert pris, dødt link eller en kontrol der mangler? Skriv til os — det går direkte til dem, der vedligeholder listen.",
+      "feedback_sub": "Forkert pris, dødt link eller en kontrol, der mangler? Skriv til os — det går direkte til dem, der vedligeholder listen.",
       "feedback_placeholder": "Hvad skal ændres?",
       "feedback_email": "Din e-mail (valgfri, så vi kan svare)",
       "feedback_send": "Send",
@@ -314,13 +319,13 @@
       "offer_title": "Tre ting I får",
       "offer_sub": "De samme tre ting, en god rådgiver ville give jer i den første uge.",
       "offer1_t": "En tjekliste med bestået eller ikke bestået",
-      "offer1_d": "18 kontroller i tre faser. Hver har en evidensprøve: ikke \"har I en kontrakt\", men \"kan I vise den underskrevne PDF til en køber\". Bestået er bestået.",
+      "offer1_d": "18 kontroller i tre faser. Hver har en evidensprøve: ikke »har I en kontrakt«, men »kan I vise den underskrevne PDF til en køber«. Bestået er bestået.",
       "offer1_cta": "Åbn tjeklisten",
       "offer2_t": "En guide i den rigtige rækkefølge",
       "offer2_d": "Evidens før penge, penge før struktur, struktur før skala. Rækkefølgen er rådet: at stifte selskab er trin fire, ikke trin et.",
       "offer2_cta": "Læs faserne",
-      "offer3_t": "En leverandørstak og en selskabssammenligning",
-      "offer3_d": "Sammenligning af selskabsformer med rigtige danske tal, og de banker, betalings-, bogholderi-, jura- og forsikringsleverandører, der får et team fra første faktura til første år.",
+      "offer3_t": "En leverandøroversigt og en selskabssammenligning",
+      "offer3_d": "Sammenligning af selskabsformer med rigtige danske tal, og de bank-, betalings-, bogholderi-, jura- og forsikringsleverandører, der får et team fra første faktura til første år.",
       "offer3_cta": "Sammenlign selskaber",
       "tree_title": "Beslutningstræet",
       "tree_sub": "Alle startups går gennem de samme skilleveje, i en eller anden rækkefølge: betaler nogen, er ejerskabet skrevet ned, og har I råd til at tage fejl, mens I finder ud af det. Hver gren her har kostet nogen deres selskab.",
@@ -330,16 +335,16 @@
       "tree_root": "Start",
       "tree_cta": "Åbn de tilhørende kontroller",
       "mistakes_title": "De fem, der fanger næsten alle",
-      "mistakes_sub": "Hver af dem er en beslutning, ikke en blanket. Det er de fem, der stille og roligt ender selskaber, som ellers fik papirerne i orden.",
+      "mistakes_sub": "Hver af dem er en beslutning, ikke en blanket. Det er de fem, der stille og roligt dræber selskaber, som ellers fik papirerne i orden.",
       "mistake1": "Piloten, der aldrig bliver en kontrakt. Seks måneder med “vi elsker det, bare lige en runde feedback mere” og ingen faktura. En pilot uden slutdato er et gratis abonnement.",
-      "mistake2": "En rabat, der bliver jeres pris. Den første kunde får 40 % for at sige ja — og hver fornyelse derefter starter på 40 %.",
+      "mistake2": "En rabat, der bliver jeres pris. Den første kunde får 40 % for at sige ja — og hver fornyelse derefter starter fra 40 % rabat.",
       "mistake3": "Ansættelser før salgsmaskinen findes. I køber en omkostningsstruktur for at løse et problem, I ikke har diagnosticeret, og den runway, der skulle betale for diagnosen, er væk.",
-      "mistake4": "Én kunde bliver jeres roadmap. De er 60 % af omsætningen, så deres ønske er jeres næste kvartal — og produktet, I satte ud for at bygge, er nu deres.",
-      "mistake5": "En medstifter der stopper i måned fire og stadig ejer en tredjedel. Ingen vesting, ingen tilbagekøbsret — selskabet betaler for den beslutning i ti år.",
+      "mistake4": "Én kunde bliver jeres roadmap. Den er 60 % af omsætningen, så dens ønske er jeres næste kvartal — og produktet, I gik i gang med at bygge, er nu dens.",
+      "mistake5": "En medstifter, der stopper i måned fire og stadig ejer en tredjedel. Ingen vesting, ingen tilbagekøbsret — selskabet betaler for den beslutning i ti år.",
       "maze_title": "Enhver labyrint har en vej igennem",
-      "maze_sub": "Væggene flytter sig aldrig. Det, der ændrer sig, er, om nogen fortæller dig, hvor de er — og tre af dem er dem, der stopper de fleste danske startups før den første kunde.",
-      "maze_caption": "Én rute, tre blindgyder. Træet nedenfor er samme labyrint, tegnet som beslutninger.",
-      "compass_alt": "Kompas: N er nordstjernen, Ø er økonomien, S er sunk cost, V er et vildspor.",
+      "maze_sub": "Væggene flytter sig aldrig. Det, der ændrer sig, er, om nogen fortæller jer, hvor de er — og tre af dem er dem, der stopper de fleste danske startups før den første kunde.",
+      "maze_caption": "Én rute, tre blindgyder. Træet nedenfor er den samme labyrint, tegnet som beslutninger.",
+      "compass_alt": "Kompasset: N er nordstjernen, Ø er at drive, mens man jagter noget nyt, S er at gå sydpå, V er at slæbe på noget gammelt.",
       "title_home": "færre blindgyder på vejen til den første kunde",
       "nf_title": "Den side findes ikke",
       "nf_sub": "Linket er brudt, eller siden er flyttet. Start ved tjeklisten — eller fra toppen.",
@@ -380,7 +385,7 @@
       "account_project": "Projekt",
       "account_project_sub": "Alle på projektet ser dette navn.",
       "account_members": "Personer på projektet",
-      "account_members_sub": "Alle I tilføjer er admin — samme rettigheder som jer, ikke en læser.",
+      "account_members_sub": "Alle, I tilføjer, er admin — samme rettigheder som jer, ikke en læser.",
       "account_invite": "Inviter en person",
       "account_invite_ph": "navn@virksomhed.dk",
       "account_invite_btn": "Send invitation",
@@ -393,7 +398,7 @@
       "admin_badge": "admin",
       "join_title": "Du er inviteret",
       "join_sub": "Du er blevet tilføjet til",
-      "join_rights": "Du får samme rettigheder som alle andre på projektet.",
+      "join_rights": "I får samme rettigheder som alle andre på projektet.",
       "join_cta": "Deltag i projektet",
       "join_signin": "Log ind — eller opret en konto — for at deltage",
       "join_invalid": "Dette invitationslink virker ikke længere.",
@@ -402,8 +407,8 @@
       "already_member": "Den person er allerede på projektet.",
       "bad_email": "Det ligner ikke en e-mailadresse.",
       "tree_caption": "Tegningen stopper her med vilje. Hvert svar, I tager, åbner to nye spørgsmål, og ingen når nogensinde den sidste gren.",
-      "static_hint": "Statisk demo — kontoen findes kun i denne browser. Rydder du webstedsdata, er den væk.",
-      "invite_local_only": "Det er en browser-only udgave: linket virker kun i denne browser, og der sendes ingen mail.",
+      "static_hint": "Statisk demo — kontoen findes kun i denne browser. Rydder I webstedsdata, er den væk.",
+      "invite_local_only": "Det er demo-udgaven i browseren: linket virker kun her, og der sendes ingen mail.",
       "feedback_stored_local": "Gemt. Denne udgave har ingen server, så noten bliver i denne browser.",
       "compass_role_hint": "Vælg en stol, eller tryk på en retning",
       "report_kicker": "Statusrapport",
@@ -416,7 +421,7 @@
       "report_missing": "Dette link er ikke aktivt",
       "report_missing_sub": "Det kan være trukket tilbage, eller projektet er slettet. Bed teamet om et nyt.",
       "share_title": "Investorlink",
-      "share_sub": "En side kun til læsning, der viser hvilke kontroller I har gennemført og hvornår. Ingen mails, ingen noter, ingen medlemsnavne — og I kan trække den tilbage når som helst.",
+      "share_sub": "En side, der kun kan læses, og som viser hvilke kontroller I har gennemført og hvornår. Ingen mails, ingen noter, ingen medlemsnavne — og I kan trække den tilbage når som helst.",
       "share_create": "Opret link",
       "share_rotate": "Udskift link",
       "share_revoke": "Træk tilbage",
@@ -444,13 +449,18 @@
       "guide_no_path": "Svar på spørgsmålene, så viser en vej sig her.",
       "guide_template": "Skabelon",
       "guide_copy": "Kopiér",
-      "guide_mistakes": "De to fejl folk laver",
+      "guide_mistakes": "De to fejl, folk laver",
       "guide_missing": "Den dybdegående guide til denne kontrol er stadig under udarbejdelse.",
       "guide_tools": "Hvem kan gøre det",
       "vendors_all": "Hele listen",
       "vendors_free": "Ingen på listen betaler os.",
       "vendors_disclosure_none": "Intet på denne side betaler os: ingen affiliate-links, ingen sponsorater, ingen henvisningshonorarer. Rækkefølgen er vores egen, og hvis det ændrer sig, står det på kortet.",
-      "vendors_no_reviews": "Ingen anmeldelser fra founders endnu — det er vores valg, ikke en konsensus."
+      "vendors_no_reviews": "Ingen anmeldelser fra founders endnu — det er vores valg, ikke en konsensus.",
+      "meta_desc": "Founderkompas er tjeklisten, beslutningstræet og leverandøroversigten til at starte en dansk virksomhed — 18 kontroller, der holder jer ude af blindgyderne. Gratis og på dansk og engelsk.",
+      "og_title": "Founderkompas — færre blindgyder på vejen til den første kunde",
+      "og_desc": "De 18 kontroller, beslutningstræet og leverandøroversigten til at starte en dansk virksomhed. Gratis, på dansk og engelsk.",
+      "offline_not_saved": "Offline — ikke gemt",
+      "maze_alt": "En labyrint: én rute igennem, tre blindgyder"
     }
   },
   "groups": [
@@ -480,13 +490,13 @@
     },
     {
       "id": "org",
-      "name": "Organizational",
+      "name": "Organisational",
       "en": {
         "stage": "Repeatable revenue",
         "gate": "18/18 within 12 months of a hire or a raise"
       },
       "da": {
-        "stage": "Gentagelig omsætning",
+        "stage": "Gentagbar omsætning",
         "gate": "18/18 inden for 12 måneder efter ansættelse eller finansiering"
       }
     }
@@ -676,7 +686,7 @@
           "paths": {
             "standard": {
               "title": "Ejeraftale med et års cliff",
-              "body": "Fire år, månedligt efter cliffen, med en definition af good leaver / bad leaver og en selskabelig køberet. Underskriv før den første linje kode, du ikke vil miste.",
+              "body": "Fire år, månedligt efter cliffen, med en definition af good leaver / bad leaver og en tilbagekøbsret for selskabet. Underskriv før den første linje kode, du ikke vil miste.",
               "next": [
                 "FK-13"
               ]
@@ -690,7 +700,7 @@
               ]
             },
             "founder_heavy": {
-              "title": "Anerkend fortspringet, vest resten",
+              "title": "Anerkend forspringet, vest resten",
               "body": "Hvis du startede først, tag ekstra anparter for arbejdet der allerede er gjort, og vest resten normalt. At være »generøs« ved at springe vesting over ender som en genforhandling på det værst tænkelige tidspunkt.",
               "next": [
                 "FK-13"
@@ -852,7 +862,7 @@
                   "path": "waiver"
                 },
                 {
-                  "label": "Nej, unrelated",
+                  "label": "Nej, uden relation",
                   "path": "check"
                 }
               ]
@@ -959,7 +969,7 @@
               "body": "A pilot without an end date is a free subscription. Set a price, a duration, and what happens on day 31 — conversion, extension at a higher price, or stop. Write the conversion terms into the pilot agreement.",
               "next": [
                 "FK-8",
-                "FK-3"
+                "FK-4"
               ]
             }
           },
@@ -976,12 +986,12 @@
         }
       },
       "da": {
-        "title": "Efterspørgsel bevist med underskrevne LOIs",
+        "title": "Efterspørgsel bevist med underskrevne LOI'er",
         "intent": "Erstat holdninger med beviser, I kan tage i banken.",
-        "evidence": "Tre underskrevne LOIs med pris og startdato, fra fem designpartnere og tyve interviews.",
+        "evidence": "Tre underskrevne LOI'er med pris og startdato, fra fem designpartnere og tyve interviews.",
         "guide": {
           "why": [
-            "En hensigtserklæring er ikke omsætning, men den er forskellen på et marked og en mening. Den eneste version der tæller, nævner en pris og en startdato; alt andet er en kompliment.",
+            "En hensigtserklæring er ikke omsætning, men den er forskellen på et marked og en mening. Den eneste version der tæller, nævner en pris og en startdato; alt andet er et kompliment.",
             "Tre underskrevne LOI'er med pris fortæller hvad du skal bygge, hvad du kan tage, og om problemet haster. Færre end tre betyder som regel at segmentet er forkert — ikke at du mangler møder."
           ],
           "options": [
@@ -1043,7 +1053,7 @@
               "body": "En pilot uden slutdato er et gratis abonnement. Sæt pris, varighed og hvad der sker på dag 31 — konvertering, forlængelse til højere pris eller stop. Skriv konverteringsvilkårene ind i aftalen.",
               "next": [
                 "FK-8",
-                "FK-3"
+                "FK-4"
               ]
             }
           },
@@ -1070,7 +1080,7 @@
         "guide": {
           "why": [
             "The legal form decides three things at once: who is liable if it goes wrong, how much of your own money is at stake, and what an investor can buy. Choosing it before you have evidence usually means choosing it twice.",
-            "The old entry-level Danish form, IVS, was abolished in 2019. What is left is a real choice between personal liability and 20,000 DKK of locked capital — and every one of them can be converted later, so the decision is reversible, just not free."
+            "The old entry-level Danish form, IVS, was abolished in 2019. What is left is a real choice between personal liability and 20,000 DKK of locked capital — and the forms can be changed later, except the ENK, which cannot be converted: the business is transferred into a new company. The decision is reversible, just not free."
           ],
           "options": [
             {
@@ -1234,11 +1244,11 @@
       "da": {
         "title": "Mindst mulig selskabsform valgt",
         "intent": "Tilpas strukturen til beviserne, ikke til ambitionerne.",
-        "evidence": "Et memo på én side: valgt form, triggeren der ændrer den, og modelprisen for begge veje.",
+        "evidence": "Et memo på én side: valgt form, triggeren, der ændrer den, og modelprisen for begge veje.",
         "guide": {
           "why": [
-            "Selskabsformen afgør tre ting på én gang: hvem der hæfter hvis det går galt, hvor meget af dine egne penge der er i spil, og hvad en investor overhovedet kan købe. Vælger man før man har beviserne, vælger man som regel to gange.",
-            "Den gamle iværksætterselskab (IVS) blev afskaffet i 2019. Tilbage er et reelt valg mellem personlig hæftelse og 20.000 kr. i bundet kapital — og alle formerne kan konverteres senere, så beslutningen kan vendes, bare ikke gratis."
+            "Selskabsformen afgør tre ting på én gang: hvem der hæfter, hvis det går galt, hvor meget af dine egne penge der er i spil, og hvad en investor overhovedet kan købe. Vælger man før man har beviserne, vælger man som regel to gange.",
+            "Det gamle iværksætterselskab (IVS) blev afskaffet i 2019. Tilbage er et reelt valg mellem personlig hæftelse og 20.000 kr. i bundet kapital — og formerne kan skiftes senere, undtagen ENK'en, som ikke kan konverteres: forretningen overføres til et nyt selskab. Beslutningen kan vendes, bare ikke gratis."
           ],
           "options": [
             {
@@ -1259,7 +1269,7 @@
             {
               "name": "ApS med holdingselskab over",
               "for": "Foundere der forventer at sælge anparter, reinvestere udbytte eller få investorer ind",
-              "cost": "Et ekstra selskab at administrere og en lille opstart, men rene anpartsalg senere"
+              "cost": "Et ekstra selskab at administrere og en lille opstart, men rene anpartssalg senere"
             }
           ],
           "questions": [
@@ -1281,7 +1291,7 @@
               ]
             },
             {
-              "q": "Vil du hæfte personligt for selskabets gæld?",
+              "q": "Vil I hæfte personligt for selskabets gæld?",
               "a": [
                 {
                   "label": "Nej, bestemt ikke",
@@ -1310,7 +1320,7 @@
           "paths": {
             "enk": {
               "title": "Start som ENK, og sæt en dato på skiftet",
-              "body": "Registrér enkeltmandsvirksomheden, kør forretningen der, og skriv triggeren ned: første kontrakt over 50.000 kr., første ansatte, første investorsamtale eller første kunde der spørger efter et CVR. ENK kan ikke konverteres direkte — du stifter et ApS og overfører forretningen, hvilket er ligetil hvis bogføringen er ren.",
+              "body": "Registrér enkeltmandsvirksomheden, kør forretningen der, og skriv triggeren ned: første kontrakt over 50.000 kr., første ansatte, første investorsamtale eller første kunde, der spørger efter et CVR. ENK kan ikke konverteres direkte — I stifter et ApS og overfører forretningen, hvilket er ligetil, hvis bogføringen er ren.",
               "next": [
                 "FK-6",
                 "FK-7",
@@ -1319,7 +1329,7 @@
             },
             "aps": {
               "title": "Stift et ApS nu",
-              "body": "20.000 kr. i kapital, registreret på Virk, indbetalt til en bundet konto først og derefter frigivet. Det er standarden for alt der fakturerer, ansætter eller underskriver kontrakter med et ansvarsloft — den begrænsede hæftelse er det, du køber.",
+              "body": "20.000 kr. i kapital, registreret på Virk, indbetalt til en bundet konto først og derefter frigivet. Det er standarden for alt, der fakturerer, ansætter eller underskriver kontrakter med et ansvarsloft — den begrænsede hæftelse er det, du køber.",
               "next": [
                 "FK-5",
                 "FK-7",
@@ -1544,7 +1554,7 @@
           "paths": {
             "model": {
               "title": "Ét ark, tolv måneder, tre scenarier",
-              "body": "Base, langsom og død. Opdatér det den samme dag du lukker bøgerne. Tallet der betyder noget er ikke saldoen, det er datoen — og den rejsning du skal have før den.",
+              "body": "Base, langsom og død. Opdatér det den samme dag du lukker bøgerne. Tallet der betyder noget er ikke saldoen, det er datoen — og den kapitalrejsning, du skal have før den.",
               "next": [
                 "FK-6",
                 "FK-15"
@@ -1552,7 +1562,7 @@
             },
             "model_personal": {
               "title": "Betal dig selv først, i modellen",
-              "body": "Sæt en rigtig løn ind i modellen, også selvom du ikke tager den endnu. Den dag du skal begynde at trække den ud, er en runway-skrent, og at skjule den gør to års runway til seks måneder fra den ene dag til den anden.",
+              "body": "Sæt en rigtig løn ind i modellen, også selvom du ikke tager den endnu. Den dag du skal begynde at trække den ud, er en runway-skrænt, og at skjule den gør to års runway til seks måneder fra den ene dag til den anden.",
               "next": [
                 "FK-6",
                 "FK-15"
@@ -1567,7 +1577,7 @@
           ],
           "pitfalls": [
             "At udelade egne leveomkostninger.",
-            "At regne underskrevne, men ikke fakturerede aftaler som likvide midler."
+            "At regne aftaler, der er aftalt, men ikke underskrevet, som likvide midler."
           ]
         }
       }
@@ -1672,8 +1682,8 @@
         "evidence": "Én faktura har været hele vejen: CVR → bank → faktura → betaling → bogholderi, og én kreditnota er kørt.",
         "guide": {
           "why": [
-            "En virksomhed der ikke kan tage imod en betaling, er et projekt. Hele vejen — fra CVR til penge i banken til en linje i bogføringen — er kort, og hvert led fejler på sin egen måde første gang.",
-            "Test den én gang, ende til ende, med en rigtig faktura og en rigtig tilbagebetaling, før en kunde venter. Tilbagebetalingen er den del folk springer over, og det er den der knækker."
+            "En virksomhed, der ikke kan tage imod en betaling, er et projekt. Hele vejen — fra CVR til penge i banken til en linje i bogføringen — er kort, og hvert led fejler på sin egen måde første gang.",
+            "Test den én gang, ende til ende, med en rigtig faktura og en rigtig tilbagebetaling, før en kunde venter. Tilbagebetalingen er den del, folk springer over, og det er den, der knækker."
           ],
           "options": [
             {
@@ -1852,9 +1862,9 @@
         }
       },
       "da": {
-        "title": "Stiftet på et trigger",
+        "title": "Stiftet på en trigger",
         "intent": "Stift selskabet, når strukturen er nødvendig, ikke når det er på mode.",
-        "evidence": "ApS med CVR, kapital indbetalt og frigivet, captable dokumenteret, og holdingselskab stiftet samtidig, hvis I skal rejse kapital.",
+        "evidence": "ApS med CVR, kapital indbetalt og frigivet, cap table dokumenteret, og holdingselskab stiftet samtidig, hvis I skal rejse kapital.",
         "guide": {
           "why": [
             "Stiftelse er en trigger, ikke en milepæl. At registrere den dag du har brug for begrænset hæftelse, en bankkonto og et CVR er rent; at registrere fordi det føles som fremskridt koster et år med årsrapporter på et selskab uden omsætning.",
@@ -1923,7 +1933,7 @@
             },
             "ask": {
               "title": "Spørg banken før du har brug for den",
-              "body": "Banker er langsomme med nye selskaber og endnu langsommere med usædvanlige brancher. Spørg nu hvad de skal bruge, så ved du om stiftelse tager en uge eller to måneder.",
+              "body": "Banker er langsomme med nye selskaber og endnu langsommere med usædvanlige brancher. Spørg nu, hvad de skal bruge, så ved I, om stiftelse tager en uge eller to måneder.",
               "next": [
                 "FK-6"
               ]
@@ -2002,7 +2012,7 @@
           "paths": {
             "cap": {
               "title": "Add the DPA and you are done",
-              "body": "Data processing agreement as an appendix, 72-hour breach notification, subprocessor list attached. One template, versioned, reused for every customer.",
+              "body": "Data processing agreement as an appendix, breach notification without undue delay, subprocessor list attached. One template, versioned, reused for every customer.",
               "next": [
                 "FK-10",
                 "FK-12"
@@ -2038,11 +2048,11 @@
       "da": {
         "title": "Kontraktfundamentet er på plads",
         "intent": "Hver aftale er en ansvarsbeslutning. Tag den én gang, på forhånd, på skrift.",
-        "evidence": "MSA, ordrebekræftelse, DPA og SLA med ansvar begrænset til 12 måneders betaling, og én advokatgennemgang på fil.",
+        "evidence": "MSA, ordrebekræftelse, DPA og SLA med ansvar begrænset til 12 måneders betaling, og én advokatgennemgang på skrift.",
         "guide": {
           "why": [
-            "Hver kundeaftale er en ansvarsbeslutning, der træffes i hast. En MSA med ansvarsloft, en ordrebekræftelse der henviser til den, og en databehandleraftale du kan sende uden at tænke, betyder at du forhandler én gang og genbruger resten.",
-            "Loft ansvaret ved 12 måneders vederlag. Ubegrænset ansvar på en kontrakt til 50.000 kr. er et væddemål selskabet ikke overlever, og enterprise-kunder insisterer sjældent på det — de insisterer på databehandleraftalen, SLA'en og sikkerhedsbilaget."
+            "Hver kundeaftale er en ansvarsbeslutning, der træffes i hast. En MSA med ansvarsloft, en ordrebekræftelse, der henviser til den, og en databehandleraftale, du kan sende uden at tænke, betyder, at du forhandler én gang og genbruger resten.",
+            "Begræns ansvaret til 12 måneders vederlag. Ubegrænset ansvar på en kontrakt til 50.000 kr. er et væddemål selskabet ikke overlever, og enterprise-kunder insisterer sjældent på det — de insisterer på databehandleraftalen, SLA'en og sikkerhedsbilaget."
           ],
           "options": [
             {
@@ -2051,7 +2061,7 @@
               "cost": "Ét advokatgennemsyn, derefter genbrug"
             },
             {
-              "name": "Kundens papir",
+              "name": "Kundens papirer",
               "for": "Enterprise, uanset hvad du synes",
               "cost": "Juridisk gennemsyn pr. aftale; budgettér med det"
             },
@@ -2092,7 +2102,7 @@
           "paths": {
             "cap": {
               "title": "Tilføj databehandleraftalen, så er du færdig",
-              "body": "Databehandleraftale som bilag, underretning om brud inden 72 timer, liste over underleverandører vedhæftet. Én skabelon, versioneret, genbrugt til hver kunde.",
+              "body": "Databehandleraftale som bilag, underretning om brud uden unødig forsinkelse, liste over underdatabehandlere vedhæftet. Én skabelon, versioneret, genbrugt til hver kunde.",
               "next": [
                 "FK-10",
                 "FK-12"
@@ -2107,7 +2117,7 @@
             },
             "dpa": {
               "title": "Send databehandleraftalen før fakturaen",
-              "body": "En databehandleraftale underskrevet efter go-live er et hul du ikke kan lukke bagud. Send den med ordrebekræftelsen, og hold listen over underleverandører opdateret.",
+              "body": "En databehandleraftale underskrevet efter go-live er et hul du ikke kan lukke bagud. Send den med ordrebekræftelsen, og hold listen over underdatabehandlere opdateret.",
               "next": [
                 "FK-10"
               ]
@@ -2121,7 +2131,7 @@
           ],
           "pitfalls": [
             "At underskrive kundens 30-siders MSA uden at læse ansvarsafsnittet.",
-            "At love sikkerhed eller oppetid i en kontrakt som produktet ikke kan levere."
+            "At love sikkerhed eller oppetid i en kontrakt, som produktet ikke kan levere."
           ]
         }
       }
@@ -2220,11 +2230,11 @@
       },
       "da": {
         "title": "Moms, reverse charge og OSS automatiseret",
-        "intent": "Momsfejl er den billigste måde at tabe penge på og den hurtigste måde at tabe troværdighed.",
+        "intent": "Momsfejl er den billigste måde at tabe penge på og den hurtigste måde at tabe troværdighed på.",
         "evidence": "Momsforhold dokumenteret, VIES-validerede momsnumre gemt, OSS registreret før 10.000 EUR i EU B2C, månedlig afstemning.",
         "guide": {
           "why": [
-            "Moms er den billigste måde at tabe penge og den hurtigste måde at tabe troværdighed. De tre regler der fanger folk: registrering ved 50.000 kr. i omsætning over tolv måneder, reverse charge til erhvervskunder i EU, og købers momssats til forbrugere i EU.",
+            "Moms er den billigste måde at tabe penge og den hurtigste måde at tabe troværdighed på. De tre regler der fanger folk: registrering ved 50.000 kr. i omsætning over tolv måneder, reverse charge til erhvervskunder i EU, og købers momssats til forbrugere i EU.",
             "Gem momsnummeret på hver erhvervskunde, validér det i VIES, og gem valideringsresultatet — bevisbyrden er din, ikke deres."
           ],
           "options": [
@@ -2262,7 +2272,7 @@
               "q": "Sælger du til forbrugere i andre EU-lande?",
               "a": [
                 {
-                  "label": "Ja, over 10.000 € om året",
+                  "label": "Ja, over 10.000 EUR om året",
                   "path": "oss"
                 },
                 {
@@ -2281,7 +2291,7 @@
               ]
             },
             "oss": {
-              "title": "Tilmeld OSS før du passerer 10.000 €",
+              "title": "Tilmeld OSS før du passerer 10.000 EUR",
               "body": "Én angivelse, én betaling, købers sats pr. land. At tilmelde sig sent betyder at betale differencen plus renter i hvert land for sig.",
               "next": [
                 "FK-15"
@@ -2289,7 +2299,7 @@
             },
             "domestic": {
               "title": "Én sats, én rubrik på angivelsen",
-              "body": "Dansk moms på 25%, indberettet kvartalsvist eller månedligt. Sæt fristen i kalenderen og angiv også i en måned uden aktivitet.",
+              "body": "Dansk moms på 25 %, indberettet kvartalsvist eller månedligt. Sæt fristen i kalenderen og angiv også i en måned uden aktivitet.",
               "next": [
                 "FK-15"
               ]
@@ -2298,7 +2308,7 @@
           "templates": [
             {
               "name": "Momslinje på fakturaen",
-              "body": "Ydelse: ______\nMoms: ______ (25% / 0% reverse charge, momsnummer ______ / OSS, købers landesats)\nReverse charge: moms afregnes af modtageren. Kundens momsnummer valideret i VIES den ______."
+              "body": "Ydelse: ______\nMoms: ______ (25 % / 0 % reverse charge, momsnummer ______ / OSS, købers landesats)\nReverse charge: moms afregnes af modtageren. Kundens momsnummer valideret i VIES den ______."
             }
           ],
           "pitfalls": [
@@ -2318,7 +2328,7 @@
         "guide": {
           "why": [
             "If you touch personal data for a customer, you are a processor, and the obligations arrive with the first signed DPA: a record of processing, a subprocessor list, a breach process with a named owner, and deletion that actually deletes.",
-            "The 72-hour breach clock starts when you become aware, not when you finish investigating. Write down who decides that you are aware, and how they would reach the customer at 3am."
+            "The 72-hour clock is the controller's: you notify Datatilsynet within 72 hours of becoming aware, and the people affected without undue delay when the breach is high risk. It starts when you are aware, not when you finish investigating. Write down who decides that you are aware, and how they would reach the customer at 3am. A processor owes you notice without undue delay — no fixed clock."
           ],
           "options": [
             {
@@ -2408,8 +2418,8 @@
         "evidence": "Fortegnelse over behandlinger, offentlig liste over underdatabehandlere, DPA-skabelon, 72-timers brudproces med navngiven ansvarlig.",
         "guide": {
           "why": [
-            "Rører du personoplysninger for en kunde, er du databehandler, og forpligtelserne kommer med den første underskrevne databehandleraftale: fortegnelse over behandlinger, liste over underleverandører, en proces for brud med en navngiven ansvarlig, og sletning der faktisk sletter.",
-            "72-timers uret ved brud starter når du bliver bekendt med det, ikke når du er færdig med at undersøge det. Skriv ned hvem der afgør at I er bekendt, og hvordan de får fat i kunden klokken tre om natten."
+            "Rører du personoplysninger for en kunde, er du databehandler, og forpligtelserne kommer med den første underskrevne databehandleraftale: fortegnelse over behandlinger, liste over underdatabehandlere, en proces for brud med en navngiven ansvarlig, og sletning der faktisk sletter.",
+            "De 72 timer er den dataansvarliges frist: I underretter Datatilsynet inden 72 timer efter at være blevet bekendt med bruddet, og de berørte uden unødig forsinkelse, hvis risikoen er høj. Uret starter, når I er bekendt med det, ikke når I er færdige med at undersøge det. Skriv ned, hvem der afgør, at I er bekendt, og hvordan de får fat i kunden klokken tre om natten. En databehandler skylder jer underretning uden unødig forsinkelse — ingen fast frist."
           ],
           "options": [
             {
@@ -2459,7 +2469,7 @@
           "paths": {
             "processor": {
               "title": "Byg de fire dokumenter",
-              "body": "Fortegnelse, liste over underleverandører på en offentlig side, DPA-skabelon og en beredskabsplan for brud med et navn og et telefonnummer i. Versionér dem med dato.",
+              "body": "Fortegnelse, liste over underdatabehandlere på en offentlig side, DPA-skabelon og en beredskabsplan for brud med et navn og et telefonnummer i. Versionér dem med dato.",
               "next": [
                 "FK-11",
                 "FK-8"
@@ -2554,7 +2564,7 @@
           "paths": {
             "restore": {
               "title": "Write the four lines down and move on",
-              "body": "MFA enforced, secrets in a manager, dependency scan on every merge, quarterly restore drill with a date. That is a defensible answers sheet for most questionnaires.",
+              "body": "MFA enforced, secrets in a manager, dependency scan on every merge, quarterly restore drill with a date. That is a defensible answer sheet for most questionnaires.",
               "next": [
                 "FK-16"
               ]
@@ -2593,7 +2603,7 @@
         "guide": {
           "why": [
             "Sikkerhed holder op med at være en personlig vane og bliver instrumenteret den dag andre skriver kode. MFA på alle admin-flader, hemmeligheder i en vault i stedet for en .env-fil, afhængighedsscanning i CI og en gendannelse du faktisk har gennemført.",
-            "Du skal ikke have en certificering for at svare på et sikkerhedsspørgeskema — du skal have bevis. En backup du gendannede i sidste måned er bevis; et politikdokument er et håb."
+            "Du behøver ikke en certificering for at svare på et sikkerhedsspørgeskema — du skal have bevis. En backup du gendannede i sidste måned er bevis; et politikdokument er et håb."
           ],
           "options": [
             {
@@ -2671,7 +2681,7 @@
           ],
           "pitfalls": [
             "At købe en certificering før du har kunder der kræver den.",
-            "At opbevare kundeoplysninger i en delt notesbog."
+            "At opbevare kundeoplysninger i en delt notes-app."
           ]
         }
       }
@@ -2956,13 +2966,13 @@
         }
       },
       "da": {
-        "title": "Captable og optionspulje styret",
+        "title": "Cap table og optionspulje styret",
         "intent": "Kapitalandele er en begrænset ressource og et juridisk instrument. Behandl dem sådan.",
         "evidence": "Én sandhedskilde med et underskrevet dokument bag hver linje, pulje reserveret før første term sheet, intet lovet mundtligt.",
         "guide": {
           "why": [
             "Ejerskab er det dyreste du nogensinde giver væk, og det eneste du ikke kan tjene tilbage. En cap table med et underskrevet dokument bag hver linje er det, der gør næste runde, næste ansættelse og det eventuelle salg kedeligt på den gode måde.",
-            "Reservér optionspuljen før runden, ikke under den — investorer prissætter udvanding, og en pulje der oprettes bagefter tages af din andel, ikke deres."
+            "Reservér optionspuljen før runden, ikke under den — investorer prissætter udvanding, og en pulje der oprettes bagefter tages fra din andel, ikke deres."
           ],
           "options": [
             {
@@ -3054,7 +3064,7 @@
       "en": {
         "title": "Hiring on rails",
         "intent": "The first hire turns a startup into a company with obligations.",
-        "evidence": "Employment contract, pension/ATP/feriepenge configured, IP assignment, onboarding checklist, payroll live before payday.",
+        "evidence": "Employment contract, pension/ATP/holiday pay configured, IP assignment, onboarding checklist, payroll live before payday.",
         "guide": {
           "why": [
             "The first hire turns a startup into a company with obligations: a contract, pension and ATP, holiday pay, an IP assignment, and a tax registration that starts with the first krone of salary — not the first full month.",
@@ -3163,7 +3173,7 @@
               "cost": "Billigere nu, og en risiko for omklassificering senere"
             },
             {
-              "name": "Ansæt via en EOR",
+              "name": "Ansæt via en EOR (employer of record)",
               "for": "Et andet land, hurtigt",
               "cost": "Et månedligt gebyr pr. person"
             }
@@ -3214,7 +3224,7 @@
               ]
             },
             "eor": {
-              "title": "Brug en EOR til den første ansatte i udlandet",
+              "title": "Brug en employer of record (EOR) til den første ansatte i udlandet",
               "body": "Billigere end at åbne en enhed, og den flytter den lokale compliance-risiko. Læs hvem der ejer IP'en, og hvordan forholdet slutter, før du onboarder.",
               "next": [
                 "FK-10"
@@ -3243,7 +3253,7 @@
         "evidence": "Close within 10 working days, P&L and MRR against budget, filings on a shared calendar.",
         "guide": {
           "why": [
-            "Books closed within ten working days of the month ending, every month. Not because anyone asks, but because a month old P&L is a decision tool and a twelve month old one is a history lesson.",
+            "Books closed within ten working days of the month ending, every month. Not because anyone asks, but because a month-old P&L is a decision tool and a twelve-month-old one is a history lesson.",
             "An ApS must file an annual report; small companies can waive the audit if they stay under the thresholds. Filing late costs fees that grow, and eventually a forced dissolution order."
           ],
           "options": [
@@ -3383,7 +3393,7 @@
           ],
           "paths": {
             "close": {
-              "title": "Læg lukket på en fast dag",
+              "title": "Læg lukningen på en fast dag",
               "body": "Tiende arbejdsdag, samme dag hver måned, med en tjekliste: bank afstemt, fakturaer sendt, løn bogført, momsforhold tjekket, P&L læst mod budget.",
               "next": [
                 "FK-5",
@@ -3514,7 +3524,7 @@
       },
       "da": {
         "title": "Sikkerheden bevist over for kunder",
-        "intent": "Gør sikkerhed fra en blokering til et konkurrenceparameter.",
+        "intent": "Gør sikkerhed til et konkurrenceparameter i stedet for en blokering.",
         "evidence": "Trust-side, genbrugeligt spørgeskema-bibliotek, årlig pentest, ISO 27001 eller SOC 2 med dato og budget.",
         "guide": {
           "why": [
@@ -3584,7 +3594,7 @@
             },
             "build": {
               "title": "Byg trust-siden først",
-              "body": "Hosting, underleverandører, kryptering, backup, MFA, kontakt ved hændelser, planlagte certificeringer. Kunder læser den, før de skriver til dig.",
+              "body": "Hosting, underdatabehandlere, kryptering, backup, MFA, kontakt ved hændelser, planlagte certificeringer. Kunder læser den, før de skriver til dig.",
               "next": [
                 "FK-10",
                 "FK-11"
@@ -3594,7 +3604,7 @@
           "templates": [
             {
               "name": "Afsnit på trust-siden",
-              "body": "Hvor data hostes | Underleverandører | Kryptering under transport og i hvile | Backup og gendannelsestest | MFA og adgangsstyring | Hændelseshåndtering og kontakt | Certificeringer og planlagte | Dato for pentest"
+              "body": "Hvor data hostes | Underdatabehandlere | Kryptering under transport og i hvile | Backup og gendannelsestest | MFA og adgangsstyring | Hændelseshåndtering og kontakt | Certificeringer og planlagte | Dato for pentest"
             }
           ],
           "pitfalls": [
@@ -3610,7 +3620,7 @@
       "en": {
         "title": "Governance on a fixed rhythm",
         "intent": "Decisions compound. Undocumented decisions do not.",
-        "evidence": "Monthly metrics pack, quarterly strategy and risk review, a decision log, a board or named advisers with dates.",
+        "evidence": "Monthly metrics pack, quarterly strategy and risk review, a decision log, a board or named advisors with dates.",
         "guide": {
           "why": [
             "Governance is not a board; it is a rhythm. Monthly numbers, quarterly strategy and risk review, and a decision log that records what was decided, by whom, and what would change it.",
@@ -3879,11 +3889,11 @@
       "da": {
         "title": "Klar til exit hele tiden",
         "intent": "Fleksibilitet er den billigste forsikring, en founder kan købe.",
-        "evidence": "Dataroom opdateret hvert kvartal, ingen orphan IP, overdragelige kontrakter, due diligence på en uge.",
+        "evidence": "Data room opdateret hvert kvartal, ingen IP uden ejer, overdragelige kontrakter, due diligence på en uge.",
         "guide": {
           "why": [
-            "Exit-ready betyder ikke til salg. Det betyder at hvis nogen tilbød en god pris en tirsdag, kunne du svare fredag — ren IP, overdragelige kontrakter, bøger der stemmer, og et data room der allerede findes.",
-            "Købere af et ApS køber anparterne og arver alt, inklusive bogføringshistorikken og ethvert løfte en founder gav mundtligt. Det er i diligence de løfter findes."
+            "Exit-ready betyder ikke til salg. Det betyder, at hvis nogen tilbød en god pris en tirsdag, kunne du svare fredag — ren IP, overdragelige kontrakter, bøger der stemmer, og et data room der allerede findes.",
+            "Købere af et ApS køber anparterne og arver alt, inklusive bogføringshistorikken og ethvert løfte en founder gav mundtligt. Det er i diligence, at løfterne findes."
           ],
           "options": [
             {
@@ -4026,7 +4036,7 @@
       },
       "da": {
         "name": "Danske Bank Erhverv",
-        "why": "Den traditionelle vej. Nødvendig hvis I senere stifter ApS: de 20.000 kr. skal stå på en spærret konto i en dansk bank.",
+        "why": "Den traditionelle vej. Nødvendig hvis I senere stifter ApS: de 20.000 kr. skal stå på en bundet konto i en dansk bank.",
         "note": "Forvent at skulle sende en forretningsplan og en langsommere onboarding. Regn med to uger."
       }
     },
@@ -4186,20 +4196,20 @@
           "Yes"
         ],
         [
-          "Convert later",
+          "Change form later",
+          "No — the business is transferred",
           "Yes, tax-free",
-          "Yes, per partner",
           "—"
         ]
       ],
       "triggers": [
         "A customer's procurement or DPA asks for a legal entity or a liability cap you cannot personally honour.",
-        "You are issuing equity: co-founder, adviser, option pool, or anyone investing.",
+        "You are issuing equity: co-founder, advisor, option pool, or anyone investing.",
         "You carry real liability: customer data, telemetry, production systems.",
         "You are hiring.",
         "Profit is predictable enough that 22% corporate beats personal marginal rates."
       ],
-      "verdict": "For the next 90 days an I/S is a defensible, free vehicle — provided you sign an interessentskabskontrakt that covers vesting, exits and deadlock, and you convert before you sign an enterprise contract. An I/S has no shares, so 'equity' in an I/S is a contract, not a cap table. That is fine for a validation sprint and fatal for a fundraise."
+      "verdict": "For the next 90 days an I/S is a defensible, free option — provided you sign an interessentskabskontrakt that covers vesting, exits and deadlock, and you convert before you sign an enterprise contract. An I/S has no shares, so 'equity' in an I/S is a contract, not a cap table. That is fine for a validation sprint and fatal for a fundraise."
     },
     "da": {
       "title": "ENK, I/S eller ApS?",
@@ -4232,7 +4242,7 @@
           "Beskatning",
           "Personlig indkomst",
           "Personlig indkomst pr. interessent",
-          "22% selskabsskat, derefter udbytte"
+          "22 % selskabsskat, derefter udbytte"
         ],
         [
           "Årsrapport",
@@ -4241,10 +4251,10 @@
           "Ja, altid"
         ],
         [
-          "Kan udstede aktier",
+          "Kan udstede anparter",
           "Nej",
           "Nej",
-          "Ja"
+          "Ja, anparter"
         ],
         [
           "Investorer eller optioner",
@@ -4253,9 +4263,9 @@
           "Ja"
         ],
         [
-          "Konvertere senere",
+          "Kan skifte form senere",
+          "Nej — virksomheden overføres",
           "Ja, skattefrit",
-          "Ja, pr. interessent",
           "—"
         ]
       ],
@@ -4264,9 +4274,9 @@
         "I udsteder ejerskab: medstifter, rådgiver, optionspulje eller nogen, der investerer.",
         "I bærer en reel risiko: kundedata, telemetri, produktionssystemer.",
         "I ansætter.",
-        "Overskuddet er forudsigeligt nok til, at 22% selskabsskat slår den personlige marginalskat."
+        "Overskuddet er forudsigeligt nok til, at 22 % selskabsskat slår den personlige marginalskat."
       ],
-      "verdict": "De næste 90 dage er et I/S et forsvarligt og gratis køretøj — forudsat at I underskriver en interessentskabskontrakt, der dækker vesting, exit og deadlock, og konverterer før I underskriver en enterprise-kontrakt. Et I/S har ingen aktier, så 'ejerskab' er en kontrakt, ikke en captable. Det er fint til en valideringssprint og fatalt for en kapitalrejsning."
+      "verdict": "De næste 90 dage er et I/S en forsvarlig og gratis løsning — forudsat at I underskriver en interessentskabskontrakt, der dækker vesting, exit og deadlock, og konverterer før I underskriver en enterprise-kontrakt. Et I/S har ingen aktier, så 'ejerskab' er en kontrakt, ikke en cap table. Det er fint til en valideringssprint og fatalt for en kapitalrejsning."
     }
   },
   "demo_hint": true,
@@ -4292,11 +4302,11 @@
       "kind": "decision",
       "en": {
         "label": "Has anyone paid for it?",
-        "detail": "Not \"would you pay\" — paid. That is the only evidence that survives contact with reality."
+        "detail": "Not “would you pay” — paid. That is the only evidence that survives contact with reality."
       },
       "da": {
         "label": "Har nogen betalt for det?",
-        "detail": "Ikke \"ville du betale\" — betalt. Det er det eneste bevis, der holder."
+        "detail": "Ikke »ville du betale« — betalt. Det er det eneste bevis, der holder."
       }
     },
     {
@@ -4359,11 +4369,11 @@
       "kind": "decision",
       "en": {
         "label": "Is the ownership written down?",
-        "detail": "The co-founder split you will \"sort out later\" is the most common startup death there is."
+        "detail": "The co-founder split you will “sort out later” is the most common startup death there is."
       },
       "da": {
         "label": "Er ejerskabet skrevet ned?",
-        "detail": "Den ejerfordeling, I \"finder ud af senere\", er den mest almindelige startup-død."
+        "detail": "Den ejerfordeling, I »finder ud af senere«, er den mest almindelige startup-død."
       }
     },
     {
@@ -4492,9 +4502,9 @@
         "line": "Du bærer det hele, også det du har delegeret. Tre ting kun du kan eje: betaler nogen faktisk, hvor længe har vi råd til at tage fejl, og er vi et selskab endnu.",
         "lines": {
           "n": "Kunder der betaler, en pris du kan forsvare, og et runway-tal du ikke behøvede at gætte.",
-          "e": "En lancering, et rebrand, et nyt marked — alt undtaget de tolv samtaler der ville lukke den første aftale.",
+          "e": "En lancering, et rebrand, et nyt marked — alt andet end de tolv samtaler, der ville lukke den første aftale.",
           "s": "Du opdager i måned ni, at ingen ville betale. Det er en kontrol du sprang over i måned et, ikke uheld.",
-          "w": "Du bliver hos kunden du allerede har, fordi at miste den er utænkeligt, og produktet der vinder bliver aldrig bygget."
+          "w": "Du bliver hos kunden, du allerede har, fordi det er utænkeligt at miste den, og produktet, der vinder, bliver aldrig bygget."
         }
       },
       "dir": "n"
@@ -4520,12 +4530,12 @@
       "da": {
         "label": "CTO",
         "hint": "den der bygger det",
-        "line": "Du bygger det, og arver derfor hver licens, hver linje en freelancer skrev, og hvert spørgsmål en kundes sikkerhedsfolk før eller siden stiller.",
+        "line": "Du bygger det, og arver derfor hver licens, hver linje en freelancer skrev, og hvert spørgsmål, en kundes sikkerhedsfolk før eller siden stiller.",
         "lines": {
-          "n": "Et repo, én måde at udgive på, og en rollback du faktisk har kørt.",
-          "e": "En omskrivning der er næsten færdig, mens det gamle system holder kunderne i live.",
-          "s": "Produktion kører på én bærbar og et løfte, og personen der vidste hvorfor, er stoppet.",
-          "w": "Tjenesten ingen tør røre, freelanceren der skrev den er væk, og hver ny funktion betaler husleje til den."
+          "n": "Et repo, én måde at udgive på, og en rollback, du faktisk har kørt.",
+          "e": "En omskrivning, der er næsten færdig, mens det gamle system holder kunderne i live.",
+          "s": "Produktion kører på én bærbar og et løfte, og personen, der vidste hvorfor, er stoppet.",
+          "w": "Tjenesten, ingen tør røre, freelanceren, der skrev den, er væk, og hver ny funktion betaler husleje til den."
         }
       },
       "dir": "e"
@@ -4551,7 +4561,7 @@
       "da": {
         "label": "CFO",
         "hint": "den der tæller det",
-        "line": "Du får tallene til at overleve mødet med virkeligheden: moms og OSS før den første udenlandske faktura, bøgerne lukket hver måned, og en runway ingen skal gætte.",
+        "line": "Du får tallene til at overleve mødet med virkeligheden: moms og OSS før den første udenlandske faktura, bøgerne lukket hver måned, og en runway, ingen skal gætte.",
         "lines": {
           "n": "Bøger lukket hver måned, moms og OSS på plads før den første udenlandske faktura, og et burn-tal tre personer kan sige udenad.",
           "e": "Et nyt værktøj, et nyt regneark, en ny prismodel — mens bankkontoen ikke bliver læst.",
@@ -4582,11 +4592,11 @@
       "da": {
         "label": "Ansat",
         "hint": "den der kommer til",
-        "line": "Du er ved at satse et år på en andens idé. Tjek at ejerskabet står skrevet ned, at din egen kontrakt er rigtig, og at selskabet behandler data ordentligt.",
+        "line": "Du er ved at satse et år på en andens idé. Tjek, at ejerskabet står skrevet ned, at din egen kontrakt er rigtig, og at selskabet behandler data ordentligt.",
         "lines": {
           "n": "Dit ejerskab står på papir, din kontrakt er rigtig, og du ved hvem der bestemmer hvad.",
-          "e": "Du tager marketing, support og ansættelser — og ingen ved hvad dit job egentlig er.",
-          "s": "Ved exit'et opdager du, at aktierne blev lovet, aldrig udstedt, og at løftet ikke havde en underskrift.",
+          "e": "Du tager marketing, support og ansættelser — og ingen ved, hvad dit job egentlig er.",
+          "s": "Ved exitten opdager du, at anparterne blev lovet, aldrig udstedt, og at løftet ikke havde en underskrift.",
           "w": "Du holder fast i en rolle der stoppede for otte måneder siden, fordi at gå føles som at svigte dem."
         }
       },

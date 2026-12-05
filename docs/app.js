@@ -1664,6 +1664,7 @@ function render() {
       .finally(() => { state.joinLoading = false; state.joinKnown = true; render(); });
   }
   document.documentElement.lang = state.lang;
+  applyHead();
   document.title = controlId
     ? `${controlId} · ${esc((controls().find((k) => k.id === controlId) || { [state.lang]: { title: "" } })[state.lang].title)} · ${t("brand")}`
     : joinToken
@@ -1674,6 +1675,10 @@ function render() {
     : (pages[r] || pageNotFound)();
   app.innerHTML = header() + body + footer() +
     `<button class="fab" data-action="feedback" aria-label="${t("feedback_open")}">${t("feedback_open")}</button>`;
+  // the maze is raw SVG in the content file, so its accessible name is applied here, in the
+  // visitor's language, rather than baked into the markup
+  const mz = app.querySelector(".maze-svg");
+  if (mz) mz.setAttribute("aria-label", t("maze_alt"));
   window.scrollTo(0, 0);
 
   // the compass carousel only exists on the landing page, and stops the moment it is touched
@@ -1716,7 +1721,22 @@ async function toggle(id) {
   else delete state.progress[id];
   render();
   try { await store.setProgress(id, done); }
-  catch { toast("Offline — not saved"); }
+  catch { toast(t("offline_not_saved")); }
+}
+
+/* the shell is one HTML file: language lives in documentElement.lang, and the crawler/OG tags
+   follow the language switch instead of staying English forever */
+function applyHead() {
+  document.documentElement.lang = state.lang;
+  const set = (sel, attr, val) => {
+    const el = document.querySelector(sel);
+    if (el && val) el.setAttribute(attr, val);
+  };
+  set('meta[name="description"]', "content", t("meta_desc"));
+  set('meta[property="og:title"]', "content", t("og_title"));
+  set('meta[property="og:description"]', "content", t("og_desc"));
+  set('meta[property="og:locale"]', "content", state.lang === "da" ? "da_DK" : "en_GB");
+  set('meta[name="twitter:description"]', "content", t("og_desc"));
 }
 
 function applyAccount(res) {
