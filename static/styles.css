@@ -584,13 +584,18 @@ body p, body li{text-wrap: pretty}
 .cmp-mark{cursor:pointer}
 /* The 90° band that owns each direction: invisible, but the whole sector is a target and a
    preview surface, so the dial does not require lining up a 34px dot. */
-.cmp-wedge{fill:transparent;pointer-events:all;cursor:pointer;transition:fill .15s ease,fill-opacity .15s ease}
-/* The hovered band takes the direction's own colour — a grey wash on a white dial reads as
-   nothing at all, and the colour is the same signal the needle and the panel use. */
-.cmp-wedge:hover,.cmp-wedge:focus-visible,.cmp-wedge.hov{fill-opacity:1}
-.cmp-wedge.n:hover,.cmp-wedge.n.hov{fill:var(--teal-soft)}
-.cmp-wedge.e:hover,.cmp-wedge.e.hov,.cmp-wedge.w:hover,.cmp-wedge.w.hov{fill:var(--amber-soft)}
-.cmp-wedge.s:hover,.cmp-wedge.s.hov{fill:var(--danger-soft)}
+/* The hovered quadrant takes the direction's own colour — a grey wash on a white dial reads as
+   nothing at all, and the colour is the same signal the needle and the panel use. The pie fades
+   to nothing at the hub (see the radial gradients in compassArt) so it never looks like a pie chart. */
+.cmp-pie{pointer-events:none;opacity:0;transition:opacity .18s ease}
+.cmp-pie.hov{opacity:1}
+.cmp-pie.n{fill:url(#cmp-g-n)}
+.cmp-pie.e,.cmp-pie.w{fill:url(#cmp-g-ew)}
+.cmp-pie.s{fill:url(#cmp-g-s)}
+/* the whole face is the hit area, right down to the hub */
+.cmp-face{fill:transparent;pointer-events:all;cursor:pointer}
+.compass-art{cursor:default;touch-action:manipulation}
+.cmp-face:hover{cursor:pointer}
 .cmp-sethint{margin-top:10px;font-size:10.4px;font-weight:600;letter-spacing:.02em;color:var(--cap);
   text-align:center;transition:opacity .3s ease}
 .cmp-sethint.off{opacity:0}

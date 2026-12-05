@@ -562,13 +562,14 @@ function compassArt(bearing) {
      which is both the thing you click and the thing you hover to preview. */
   const pt = (deg, rad) => [(C + Math.sin((deg * Math.PI) / 180) * rad).toFixed(1),
                             (C - Math.cos((deg * Math.PI) / 180) * rad).toFixed(1)];
-  const RO = 129, RI = 96;
-  const wedges = dirs.map((d) => {
-    const [x1, y1] = pt(d.bearing - 45, RO), [x2, y2] = pt(d.bearing + 45, RO);
-    const [x3, y3] = pt(d.bearing + 45, RI), [x4, y4] = pt(d.bearing - 45, RI);
-    return `<path class="cmp-wedge ${d.id}" data-dir="${d.id}" aria-hidden="true"
-      d="M${x1} ${y1} A${RO} ${RO} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${RI} ${RI} 0 0 0 ${x4} ${y4} Z"/>`;
-  }).join("");
+  /* The whole quadrant is the target now, centre included: the tint is drawn as a pie that fades
+     out towards the hub, so hovering one pixel from the middle still reads as that direction. */
+  const RO = 129;
+  const pie = (bearing) => {
+    const [x1, y1] = pt(bearing - 45, RO), [x2, y2] = pt(bearing + 45, RO);
+    return `M${C} ${C} L${x1} ${y1} A${RO} ${RO} 0 0 1 ${x2} ${y2} Z`;
+  };
+  const glows = dirs.map((d) => `<path class="cmp-pie ${d.id}" data-dir="${d.id}" d="${pie(d.bearing)}"/>`).join("");
   const marks = dirs.map((d, k) => {
     const x = d[state.lang] || d.en;
     const a = (d.bearing * Math.PI) / 180, on = k === (state.dir || 0);
@@ -582,10 +583,27 @@ function compassArt(bearing) {
     </g>`;
   }).join("");
   return `<svg viewBox="0 0 260 260" class="compass-art" role="img" aria-label="${esc(t("compass_alt"))}">
+    <defs>
+      <radialGradient id="cmp-g-n" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
+        <stop offset="0" style="stop-color:var(--teal-soft);stop-opacity:0"/>
+        <stop offset=".55" style="stop-color:var(--teal-soft);stop-opacity:.45"/>
+        <stop offset="1" style="stop-color:var(--teal-soft);stop-opacity:1"/>
+      </radialGradient>
+      <radialGradient id="cmp-g-ew" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
+        <stop offset="0" style="stop-color:var(--amber-soft);stop-opacity:0"/>
+        <stop offset=".55" style="stop-color:var(--amber-soft);stop-opacity:.45"/>
+        <stop offset="1" style="stop-color:var(--amber-soft);stop-opacity:1"/>
+      </radialGradient>
+      <radialGradient id="cmp-g-s" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${RO}">
+        <stop offset="0" style="stop-color:var(--danger-soft);stop-opacity:0"/>
+        <stop offset=".55" style="stop-color:var(--danger-soft);stop-opacity:.45"/>
+        <stop offset="1" style="stop-color:var(--danger-soft);stop-opacity:1"/>
+      </radialGradient>
+    </defs>
     <circle cx="${C}" cy="${C}" r="104" class="ring outer"/>
     <circle cx="${C}" cy="${C}" r="68" class="ring inner"/>
     ${ticks}
-    ${wedges}
+    ${glows}
     ${marks}
     <path class="rose cross" d="M52 130 130 114 208 130 130 146Z"/>
     <path class="rose" d="M130 52 146 130 130 208 114 130Z"/>
@@ -594,6 +612,7 @@ function compassArt(bearing) {
       <path class="needle bright" d="M130 72 139 130 130 130Z"/>
     </g>
     <circle cx="${C}" cy="${C}" r="4.6" class="hub"/>
+    <circle class="cmp-face" cx="${C}" cy="${C}" r="${RO}"/>
   </svg>`;
 }
 
@@ -1976,16 +1995,36 @@ app.addEventListener("mouseout", (e) => {
   if (to) return;
   if (!state.dirTouched && !state.rolePicked && route() === "home") startRoles();
 });
-app.addEventListener("pointerover", (e) => {
-  const hit = e.target.closest && e.target.closest("[data-dir]");
-  if (!hit || !e.target.closest(".cmp")) return;
-  previewDir(hit.dataset.dir);
+/* One angle for the whole dial. The four quadrants meet at the hub, so a pointer two pixels off
+   centre still has a direction and there is no seam between the rings to fall into. */
+function dirAtPoint(e) {
+  const svg = e.target.closest && e.target.closest(".compass-art");
+  if (!svg) return null;
+  const r = svg.getBoundingClientRect();
+  const x = e.clientX - (r.left + r.width / 2);
+  const y = e.clientY - (r.top + r.height / 2);
+  if (Math.hypot(x, y) > (r.width / 2) * 1.02) return null;
+  const deg = (Math.atan2(x, -y) * 180) / Math.PI + 360;
+  let best = null, bestDiff = 361;
+  (state.content.dirs || []).forEach((d) => {
+    let diff = Math.abs((deg % 360) - d.bearing) % 360;
+    if (diff > 180) diff = 360 - diff;
+    if (diff < bestDiff) { bestDiff = diff; best = d; }
+  });
+  return best ? best.id : null;
+}
+app.addEventListener("pointermove", (e) => {
+  if (!e.target.closest || !e.target.closest(".compass-art")) return;
+  const id = dirAtPoint(e);
+  if (!id) return;
+  const cur = state.dirPreview === null || state.dirPreview === undefined ? null : (state.content.dirs[state.dirPreview] || {}).id;
+  if (cur === id) return;
+  previewDir(id);
 });
 app.addEventListener("pointerout", (e) => {
-  const hit = e.target.closest && e.target.closest("[data-dir]");
-  if (!hit) return;
-  const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-dir]") : null;
-  if (to && to.dataset.dir === hit.dataset.dir) return;   // wedge <-> letter is one target
+  if (!e.target.closest || !e.target.closest(".compass-art")) return;
+  const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".compass-art") : null;
+  if (to) return;
   clearPreview();
 });
 app.addEventListener("focusin", (e) => {
@@ -2038,8 +2077,9 @@ app.addEventListener("click", (e) => {
   const copyBtn = e.target.closest("[data-copy]");
   if (copyBtn) { copyText(copyBtn.dataset.copy); return; }
   const dirHit = e.target.closest("[data-dir]");
-  if (dirHit) {
-    const i = (state.content.dirs || []).findIndex((d) => d.id === dirHit.dataset.dir);
+  const overDial = dirHit || (e.target.closest(".compass-art") ? { dataset: { dir: dirAtPoint(e) } } : null);
+  if (overDial) {
+    const i = (state.content.dirs || []).findIndex((d) => d.id === overDial.dataset.dir);
     state.dirPreview = null;
     document.querySelectorAll("[data-dir]").forEach((m) => m.classList.remove("hov"));
     if (i >= 0) setDir(i, true);
