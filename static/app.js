@@ -210,13 +210,18 @@ const demo = {
 
   /* first visit: one seeded account so the sign-in screen has something to try */
   async seed() {
+    /* an earlier build called the seeded project "Demo Startup", and the header prints the project
+       name — so a returning visitor would keep seeing the old label. */
+    const existing = this.projects();
+    const stale = Object.values(existing).find((p) => p.name === "Demo Startup");
+    if (stale) { stale.name = "Demo Account"; this.write(this.K.projects, existing); }
     if (localStorage.getItem(this.K.users)) return;
     const email = "demo@founderkompas.dk";
     const id = this.nextId();
     this.saveUsers({ [email]: { id, email, pw: await sha(`${email}:demo1234`), lang: "en" } });
     const pid = this.nextId();
     const now = new Date().toISOString();
-    this.write(this.K.projects, { [pid]: { id: pid, name: "Demo Startup", created_at: now } });
+    this.write(this.K.projects, { [pid]: { id: pid, name: "Demo Account", created_at: now } });
     this.write(this.K.members, [{ project_id: pid, user_id: id, email, role: "admin", joined_at: now }]);
     const t1 = now.slice(0, 19) + "Z";
     this.write(this.K.progress, { [pid]: { "FK-1": t1, "FK-3": t1 } });
@@ -475,7 +480,6 @@ function header() {
     <a class="brand" href="#/">${mark}<span>${t("brand")}</span></a>
     <nav class="main">${link("controls", "nav_controls", "controls")}${link("entity", "nav_entity", "entity")}</nav>
     <div class="spacer"></div>
-    ${state.demo ? `<span class="pill" title="No backend — data stays in this browser">Demo</span>` : ""}
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="en" class="${state.lang === "en" ? "on" : ""}" aria-pressed="${state.lang === "en"}">EN</button>
       <button data-lang="da" class="${state.lang === "da" ? "on" : ""}" aria-pressed="${state.lang === "da"}">DA</button>

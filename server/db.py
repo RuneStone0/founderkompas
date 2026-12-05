@@ -155,6 +155,15 @@ def migrate() -> None:
         conn.execute("DELETE FROM project_progress WHERE control_id LIKE 'SC-%'")
         conn.execute("DELETE FROM progress WHERE control_id LIKE 'SC-%'")
 
+        # the seeded demo project used to be called "Demo Startup", and the header prints the project
+        # name — so a database seeded by an older build keeps showing a label we no longer use.
+        # Scoped to the demo account's own membership: a real customer may have used that name.
+        conn.execute(
+            "UPDATE projects SET name = 'Demo Account' WHERE name = 'Demo Startup' "
+            "AND id IN (SELECT m.project_id FROM members m JOIN users u ON u.id = m.user_id "
+            "WHERE u.email IN ('demo', 'demo@founderkompas.dk'))"
+        )
+
         # a project with nobody in it is dead weight
         conn.execute("DELETE FROM projects WHERE id NOT IN (SELECT project_id FROM members)")
 

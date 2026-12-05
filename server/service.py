@@ -486,4 +486,4 @@ def seed_demo() -> None:
             "INSERT INTO users (email, pw_hash, lang, created_at) VALUES (?,?,?,?)",
             ("demo", hash_password("demo"), "en", now()),
         )
-        _new_project(conn, cur.lastrowid, "Demo Startup")
+        _new_project(conn, cur.lastrowid, "Demo Account")

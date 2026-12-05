@@ -62,8 +62,6 @@ nav.main a.on{color:var(--ink);background:var(--nav-on)}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);flex:0 0 auto}
 .lang button{border:0;background:transparent;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);cursor:pointer}
 .lang button.on{background:var(--ink);color:var(--bg)}
-.pill{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);padding:3px 7px;border-radius:99px}
 
 /* ── buttons ─────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:9px 15px;

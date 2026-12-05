@@ -217,3 +217,40 @@ def test_share_requires_auth():
     assert anon.post("/api/v1/share").status_code == 401
     assert anon.delete("/api/v1/share").status_code == 401
     assert anon.get("/api/v1/public/nope").status_code == 404
+
+def test_migrate_renames_the_old_demo_project():
+    """The seeded project used to be called "Demo Startup" and the header prints the project name, so a
+    database seeded by an older build has to be renamed on boot — but only the demo account's project,
+    because a real customer may have used that name for their own."""
+    from server import db
+
+    stamp = "2026-01-01T00:00:00Z"
+    with db.connect() as conn:
+        def user(email):
+            row = conn.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
+            if row:
+                return row["id"]
+            return conn.execute(
+                "INSERT INTO users (email, pw_hash, lang, created_at) VALUES (?, 'x', 'en', ?)", (email, stamp)
+            ).lastrowid
+
+        def project(name, owner):
+            pid = conn.execute(
+                "INSERT INTO projects (name, created_by, created_at) VALUES (?, ?, ?)", (name, owner, stamp)
+            ).lastrowid
+            conn.execute(
+                "INSERT INTO members (project_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)",
+                (pid, owner, stamp),
+            )
+            conn.execute("UPDATE users SET project_id = ? WHERE id = ?", (pid, owner))
+            return pid
+
+        seeded = project("Demo Startup", user("demo"))
+        customer = project("Demo Startup", user("real@example.com"))
+
+    db.migrate()
+
+    with db.connect() as conn:
+        rows = {r["id"]: r["name"] for r in conn.execute("SELECT id, name FROM projects").fetchall()}
+    assert rows[seeded] == "Demo Account"
+    assert rows[customer] == "Demo Startup", "a customer's project must keep its name"
