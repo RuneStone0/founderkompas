@@ -39,6 +39,8 @@ const state = {
   role: 0,
   dir: null,
   seatDirs: {},
+  dirPinned: null,
+  dirTouched: (typeof localStorage !== "undefined" && localStorage.getItem("sc_dir_touched") === "1"),
   focus: "",
   error: "",
   saved: false,
@@ -554,6 +556,17 @@ function compassArt(bearing) {
   const dirs = state.content.dirs || [];
   /* The letters are not decoration: the needle points at one of them, and each one has a
      meaning of its own. North is where you want to be, south is where it went wrong. */
+  /* A 34px dot was a needle to thread. Each direction now owns a 90° band of the outer ring,
+     which is both the thing you click and the thing you hover to preview. */
+  const pt = (deg, rad) => [(C + Math.sin((deg * Math.PI) / 180) * rad).toFixed(1),
+                            (C - Math.cos((deg * Math.PI) / 180) * rad).toFixed(1)];
+  const RO = 129, RI = 96;
+  const wedges = dirs.map((d) => {
+    const [x1, y1] = pt(d.bearing - 45, RO), [x2, y2] = pt(d.bearing + 45, RO);
+    const [x3, y3] = pt(d.bearing + 45, RI), [x4, y4] = pt(d.bearing - 45, RI);
+    return `<path class="cmp-wedge ${d.id}" data-dir="${d.id}" aria-hidden="true"
+      d="M${x1} ${y1} A${RO} ${RO} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${RI} ${RI} 0 0 0 ${x4} ${y4} Z"/>`;
+  }).join("");
   const marks = dirs.map((d, k) => {
     const x = d[state.lang] || d.en;
     const a = (d.bearing * Math.PI) / 180, on = k === (state.dir || 0);
@@ -570,6 +583,7 @@ function compassArt(bearing) {
     <circle cx="${C}" cy="${C}" r="104" class="ring outer"/>
     <circle cx="${C}" cy="${C}" r="68" class="ring inner"/>
     ${ticks}
+    ${wedges}
     ${marks}
     <path class="rose cross" d="M52 130 130 114 208 130 130 146Z"/>
     <path class="rose" d="M130 52 146 130 130 208 114 130Z"/>
@@ -610,11 +624,13 @@ function heroCompass() {
   if (state.dir === null || state.dir === undefined) {
     const dk0 = dirs.findIndex((d) => d.id === r.dir);
     state.dir = dk0 >= 0 ? dk0 : 0;
+    if (state.dirPinned === null || state.dirPinned === undefined) state.dirPinned = state.dir;
   }
   state.dir = Math.min(Math.max(state.dir, 0), Math.max(dirs.length - 1, 0));
   const bearing = dirs.length ? dirs[state.dir].bearing : 0;
   return `<div class="cmp invite">
     ${compassArt(bearing)}
+    <div class="cmp-sethint${state.dirTouched ? " off" : ""}">${t("compass_set_hint")}</div>
     <div class="cmp-hint">${t("compass_role_hint")}</div>
     <div class="cmp-tabs" role="tablist" aria-label="${esc(t("compass_role_hint"))}">
       ${roles.map((x, k) => `<button class="cmp-tab ${k === state.role ? "on" : ""}" data-role="${x.id}"
@@ -700,12 +716,14 @@ function setRole(id, fromUser) {
   }
 }
 
-function setDir(k, fromUser) {
+function setDir(k, fromUser, preview) {
   const dirs = state.content.dirs || [];
   const roles = state.content.roles || [];
   if (!dirs.length) return;
   state.dir = ((k % dirs.length) + dirs.length) % dirs.length;
-  if (fromUser) stopRoles();
+  // a hover only previews: the pinned course is what the dial falls back to when the pointer leaves
+  if (!preview) state.dirPinned = state.dir;
+  if (fromUser) { stopRoles(); state.dirTouched = true; localStorage.setItem("sc_dir_touched", "1"); }
   turnNeedle(dirs[state.dir].bearing);
   dirs.forEach((d, i) => {
     const on = i === state.dir;
@@ -718,6 +736,25 @@ function setDir(k, fromUser) {
   });
   const panel = document.getElementById("cmp-panel");
   if (panel && roles.length) panel.innerHTML = compassPanel(roles[state.role] || roles[0]);
+}
+
+/* Hovering a direction turns the needle there without committing it: the dial answers the
+   question before you click, which is what makes it read as a control rather than a drawing. */
+function previewDir(id) {
+  const i = (state.content.dirs || []).findIndex((d) => d.id === id);
+  if (i < 0) return;
+  state.dirPreview = i;
+  setDir(i, false, true);
+  document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.toggle("hov", m.dataset.dir === id));
+}
+
+function clearPreview() {
+  if (state.dirPreview === null || state.dirPreview === undefined) return;
+  state.dirPreview = null;
+  document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.remove("hov"));
+  setDir(state.dirPinned ?? state.dir, false, true);
+  const panel = document.getElementById("cmp-panel");
+  if (panel) panel.innerHTML = compassPanel(state.content.roles[state.role] || state.content.roles[0]);
 }
 
 function startRoles() {
@@ -1924,6 +1961,25 @@ app.addEventListener("keydown", (e) => {
   if (i >= 0) setDir(i, true);
 });
 app.addEventListener("mouseover", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
+app.addEventListener("pointerover", (e) => {
+  const hit = e.target.closest && e.target.closest("[data-dir]");
+  if (!hit || !e.target.closest(".cmp")) return;
+  previewDir(hit.dataset.dir);
+});
+app.addEventListener("pointerout", (e) => {
+  const hit = e.target.closest && e.target.closest("[data-dir]");
+  if (!hit) return;
+  const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-dir]") : null;
+  if (to && to.dataset.dir === hit.dataset.dir) return;   // wedge <-> letter is one target
+  clearPreview();
+});
+app.addEventListener("focusin", (e) => {
+  const hit = e.target.closest && e.target.closest("[data-dir]");
+  if (hit) previewDir(hit.dataset.dir);
+});
+app.addEventListener("focusout", (e) => {
+  if (e.target.closest && e.target.closest("[data-dir]")) clearPreview();
+});
 app.addEventListener("focusin", (e) => { if (e.target.closest(".cmp")) stopRoles(); });
 
 app.addEventListener("click", (e) => {
@@ -1969,7 +2025,11 @@ app.addEventListener("click", (e) => {
   const dirHit = e.target.closest("[data-dir]");
   if (dirHit) {
     const i = (state.content.dirs || []).findIndex((d) => d.id === dirHit.dataset.dir);
+    state.dirPreview = null;
+    document.querySelectorAll(".cmp-mark").forEach((m) => m.classList.remove("hov"));
     if (i >= 0) setDir(i, true);
+    const hint = document.querySelector(".cmp-sethint");
+    if (hint) hint.classList.add("off");
     return;
   }
   const roleTab = e.target.closest("[data-role]");

@@ -582,11 +582,20 @@ body p, body li{text-wrap: pretty}
 .cmp-halo.on.e,.cmp-halo.on.w{fill:var(--amber-soft)}
 .cmp-halo.on.s{fill:var(--danger-soft)}
 .cmp-mark{cursor:pointer}
+/* The 90° band that owns each direction: invisible, but the whole sector is a target and a
+   preview surface, so the dial does not require lining up a 34px dot. */
+.cmp-wedge{fill:transparent;pointer-events:all;cursor:pointer;transition:fill .15s ease,fill-opacity .15s ease}
+.cmp-wedge:hover,.cmp-wedge:focus-visible{fill:var(--soft);fill-opacity:.55}
+.cmp-sethint{margin-top:10px;font-size:10.4px;font-weight:600;letter-spacing:.02em;color:var(--cap);
+  text-align:center;transition:opacity .3s ease}
+.cmp-sethint.off{opacity:0}
 .cmp-hit{fill:transparent}
 .cmp-mark:focus-visible .cmp-hit{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1}
 .cmp-letter{font:700 12.2px/1 inherit;fill:var(--muted);text-anchor:middle;
   letter-spacing:.02em;transition:fill .3s ease;pointer-events:none;user-select:none}
-.cmp-mark:hover .cmp-letter{fill:var(--body-2)}
+.cmp-mark:hover .cmp-letter,.cmp-mark.hov .cmp-letter{fill:var(--ink)}
+.cmp-mark.hov .cmp-halo:not(.on){fill:var(--soft)}
+.cmp-mark.hov{transform:none}
 .cmp-mark:hover .cmp-halo:not(.on),.cmp-mark:focus-visible .cmp-halo:not(.on){fill:var(--soft)}
 .cmp-mark:active .cmp-halo{fill:var(--teal-soft)}
 /* one slow breath on arrival: the dial is a thing you can turn, not a logo */
