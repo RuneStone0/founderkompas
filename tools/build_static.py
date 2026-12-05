@@ -11,6 +11,7 @@ serves the site from /<repo>/ and absolute paths would 404.
 
 Usage: python3 tools/build_static.py [--base-url https://user.github.io/repo/]
 """
+import hashlib
 import json
 import os
 import shutil
@@ -58,6 +59,13 @@ html = html.replace('<link rel="canonical" href="https://founderkompas.dk/">',
                     f'<link rel="canonical" href="{SITE}">')
 html = html.replace('<meta property="og:url" content="https://founderkompas.dk/">',
                     f'<meta property="og:url" content="{SITE}">')
+# GitHub Pages serves static assets with a ten minute cache, so app.js must change its URL on
+# every build or a visitor keeps running last week's code until their cache expires.
+ver = hashlib.sha256((read("app.js") + read("content.js") + read("styles.css")).encode()).hexdigest()[:10]
+html = (html
+        .replace('href="styles.css"', f'href="styles.css?v={ver}"')
+        .replace('src="content.js"', f'src="content.js?v={ver}"')
+        .replace('src="app.js"', f'src="app.js?v={ver}"'))
 write("index.html", html)
 # Pages has no rewrites; every route is in the hash, but a stray path still lands on the app
 write("404.html", html)
